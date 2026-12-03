@@ -138,7 +138,7 @@ footer{margin-top:16px;color:var(--mut);font-size:11px;line-height:1.6}
   <div class="brand"><span class="inf">INFINITE AI</span><span class="x">×</span><img src="alive-white.png" alt="ALIVE"><span class="pill theirs">ALIVE's own</span><span class="fm">Force Multiplier</span></div>
   <nav class="topnav">
     <a href="index.html" class="on">Dashboard</a>
-    <a href="#deliverable">The Plan</a>
+    <a href="plan.html">The Plan</a>
     <a href="package.html">The Package</a>
   </nav>
   <div class="agent"><span class="live"></span><div><b>ALIVE Growth Agent</b><small>Own computer · Las Colinas · Day <span id="dayn">1</span></small></div><span class="mono" id="clock" style="color:var(--mut);font-size:12px"></span><span class="pill made">Made by Infinite AI</span><span class="demo">DEMO</span></div>
@@ -214,169 +214,10 @@ footer{margin-top:16px;color:var(--mut);font-size:11px;line-height:1.6}
   <div class="card"><h3>Mailer proof · Neighbor perk <span class="pill made">Made by Infinite AI</span></h3><div class="pc"><img src="postcard-front.jpg" alt="Postcard front"><img src="postcard-back.jpg" alt="Postcard back"></div></div>
 </div>
 
-<style>
-.topnav a{white-space:nowrap}
-.dlv{margin:18px 0 6px;background:linear-gradient(180deg,rgba(30,95,59,.18),rgba(15,17,20,.9) 40%);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;position:relative;overflow:hidden}
-.dlv:before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(255,215,0,.10),transparent 65%);pointer-events:none}
-.dlv-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.dlv-k{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}
-.dlv h2{margin:6px 0 4px;font-size:26px;letter-spacing:-.4px}.dlv h2 span{color:var(--gold)}
-.dlv .lede{color:var(--mut);font-size:14px;margin:0;max-width:760px}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 20px;position:relative}
-.fs{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
-.fs:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;z-index:2;background:var(--bg);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:12px}
-.fs .n{font-family:'Geist Mono',monospace;font-size:11px;color:var(--gold)}.fs b{display:block;font-size:16px;margin:4px 0}.fs small{color:var(--mut);font-size:12px;line-height:1.45;display:block}
-.fs.brain{border-color:rgba(61,220,132,.45);box-shadow:0 0 0 1px rgba(61,220,132,.12) inset}
-.dlv-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px}
-.sec-t{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:600;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
-.pl{display:grid;grid-template-columns:26px 1fr 86px;gap:9px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.pl .ic{font-size:16px;text-align:center}.pl b{font-size:13px;display:block}.pl small{color:var(--mut);font-size:11px}
-.wt{display:flex;gap:3px;justify-content:flex-end}.wt i{width:12px;height:6px;border-radius:2px;background:#1f242a}.wt i.on{background:var(--gold)}
-.stack{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px}
-.core{border:1px solid rgba(255,215,0,.5);background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,215,0,.02));border-radius:14px;padding:14px;position:relative}
-.core .k{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}.core b{display:block;font-size:17px;margin:4px 0}.core small{color:#cfd3d8;font-size:12px;line-height:1.5}
-.plus{text-align:center;color:var(--mut);font-size:11px;letter-spacing:2px;margin:10px 0 8px;text-transform:uppercase}
-.layers{display:grid;gap:7px;position:relative;padding-left:16px}
-.layers:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--green))}
-.ly{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px}
-.ly:before{content:"";position:absolute;left:-15px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px rgba(61,220,132,.15)}
-.ly b{font-size:13px}.ly small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
-.ly .t{float:right;font-family:'Geist Mono',monospace;font-size:10px;color:var(--gold);border:1px solid rgba(255,215,0,.35);border-radius:6px;padding:1px 6px}
-.result{margin-top:12px;border-radius:12px;padding:11px 13px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.35);font-size:12.5px;color:#d9f5e5}
-.ends{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
-.end{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:#cfd3d8}.end b{display:block;color:var(--txt);font-size:13px;margin-bottom:2px}
-@media(max-width:1100px){.flow,.dlv-grid,.ends{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.fs:not(:last-child):after{display:none}}
-</style>
-<section class="dlv" id="deliverable">
-  <div class="dlv-h">
-    <div>
-      <div class="dlv-k">The 90-day deliverable · everything identified, everything built</div>
-      <h2>Find every pillar. <span>Weigh it. Build it. Stack it.</span></h2>
-      <p class="lede">A studio grows from a short list of channels. We put every one of them on the table, score which ones are worth the most and why, build the system to run the winners, and stack them so each one makes the next one work harder. Then a brain watches all of it, every day.</p>
-    </div>
-    <span class="pill made">Made by Infinite AI</span>
-  </div>
-
-  <div class="flow">
-    <div class="fs"><span class="n">01 · DISCOVER</span><b>Every pillar on the table</b><small>Ads, social, video, email, mail, doors, calls, events, sponsorships, partners, win-backs. Nothing left out.</small></div>
-    <div class="fs"><span class="n">02 · QUANTIFY</span><b>Weigh each one</b><small>Swarm agents research every option: what it costs, what it brings in, how fast. The best become scored experiments.</small></div>
-    <div class="fs"><span class="n">03 · BUILD</span><b>A system around the winners</b><small>Agents, campaigns, creative, scripts and playbooks, in ALIVE's own accounts.</small></div>
-    <div class="fs brain"><span class="n">04 · RUN</span><b>The brain watches daily</b><small>What's working, what to cut, where the next dollar goes. Email or a caller? Meta, Google or TikTok?</small></div>
-  </div>
-
-  <div class="dlv-grid">
-    <div>
-      <div class="sec-t">Every available pillar <span class="tag dm">EXAMPLE WEIGHTING · SCORED IN MONTH 1</span></div>
-      <p class="lede" style="font-size:12.5px;margin:-4px 0 10px">Options, not a to-do list. Swarm agents test each one: is it viable, is it worth trying, what would it bring in? Just because we can cold call doesn't mean we should. But nothing stays hidden, because the one we never looked at could be the one that triples sales.</p>
-      <div class="pillars">
-        <div class="pl"><span class="ic">🎯</span><div><b>Paid ads</b><small>Meta, Google, TikTok, geo-targeted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
-        <div class="pl"><span class="ic">🎬</span><div><b>Video creative</b><small>Fresh ads every month, 3 studios</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">📱</span><div><b>Organic social</b><small>Weekly posts on 4–5 channels, boosted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">✉️</span><div><b>Cold email</b><small>Local businesses, ring by ring</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">📬</span><div><b>Direct mail</b><small>Neighbor-perk postcards, EDDM</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-        <div class="pl"><span class="ic">🚪</span><div><b>Door knocking</b><small>1–2 people, part time</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">📞</span><div><b>Cold calling</b><small>AI caller plus temp human callers</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-        <div class="pl"><span class="ic">⚡</span><div><b>Speed to lead</b><small>AI calls and texts every inquiry fast</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
-        <div class="pl"><span class="ic">🔁</span><div><b>Win-backs</b><small>Cancelled and lapsed members</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-        <div class="pl"><span class="ic">🤝</span><div><b>Corporate partners</b><small>Team classes, employee perks</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">🎟️</span><div><b>First-visit conversion</b><small>Turn every first class into a member</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
-        <div class="pl"><span class="ic">⭐</span><div><b>Reviews + referrals</b><small>Happy members bring the next ones</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">🛡️</span><div><b>Retention</b><small>Catch members before they cancel</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">🧪</span><div><b>New ad channels</b><small>Snapchat, Nextdoor, AI chat ads, streaming</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
-        <div class="pl"><span class="ic">🎪</span><div><b>Local events</b><small>Pop-ups, community classes</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
-        <div class="pl"><span class="ic">🏅</span><div><b>Sponsorships</b><small>Schools, teams, races, causes</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
-      </div>
-    </div>
-
-    <div class="stack">
-      <div class="sec-t">Example play · stacked marketing <span class="tag dm">EXAMPLE</span></div>
-      <div class="core"><span class="k">PRIMARY PILLAR</span><b>Cold email to local businesses</b><small>Every business inside the 1-mile ring around Las Colinas gets a short 3–4 email series offering a free team class for its employees. Warmed inboxes, steady daily caps, and any reply stops the sequence.</small></div>
-      <div class="plus">＋ stacked with</div>
-      <div class="layers">
-        <div class="ly"><span class="t">WEEK 0</span><b>📬 Postcard lands first</b><small>The approved neighbor-perk mailer hits the same businesses before the first email.</small></div>
-        <div class="ly"><span class="t">SAME RADIUS</span><b>🎯 Laser-targeted ads</b><small>Ads aimed at the same streets and offices, so the email feels familiar.</small></div>
-        <div class="ly"><span class="t">1 DAY / WEEK</span><b>🚪 Part-time door knocker</b><small>One or two people, temporary, walking the businesses that opened the email.</small></div>
-        <div class="ly"><span class="t">ON REPLIES</span><b>📞 Temp cold callers</b><small>Human or AI callers follow up on every open, click and reply.</small></div>
-        <div class="ly"><span class="t">WEEKLY</span><b>📱 Boosted social posts</b><small>A few dollars behind the posts that perform, to keep ALIVE in front of the same people.</small></div>
-      </div>
-      <div class="result"><b>Why stack:</b> one channel alone is a cold touch. Five channels on the same street feel like ALIVE is everywhere. Each layer makes the next one cheaper and more likely to convert.</div>
-    </div>
-  </div>
-
-  <style>
-.top3{margin:16px 0 4px;display:grid;grid-template-columns:230px repeat(3,1fr);gap:10px;align-items:stretch}
-.t3h{display:flex;flex-direction:column;justify-content:center;padding:0 8px 0 2px;max-width:230px}.t3h b{font-size:18px;color:var(--gold)}.t3h small{color:var(--mut);font-size:12px}
-.t3{background:linear-gradient(135deg,rgba(255,215,0,.12),var(--panel2) 60%);border:1px solid rgba(255,215,0,.45);border-radius:14px;padding:12px 14px}
-.t3 .r{font-family:'Geist Mono',monospace;font-size:11px;color:var(--gold)}.t3 b{display:block;font-size:15px;margin:3px 0}.t3 small{color:#cfd3d8;font-size:12px;line-height:1.45}
-.proof{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:#cfd3d8}.proof b{color:var(--txt)}
-.proof a{color:var(--txt);text-decoration:none;border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.08);border-radius:999px;padding:4px 10px;font-size:12px}
-@media(max-width:1100px){.top3{grid-template-columns:1fr}}
-.prop{margin-top:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
-.pp{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:18px}
-.pp.offer{border-color:rgba(255,215,0,.45);background:linear-gradient(160deg,rgba(255,215,0,.09),var(--panel2) 55%)}
-.pp h4{margin:0 0 4px;font-size:20px;letter-spacing:-.3px}.pp h4 span{color:var(--gold)}
-.pp p{color:#cfd3d8;font-size:13px;line-height:1.55;margin:6px 0}
-.role{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.role span{font-size:11px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px;color:#dfe3e7}
-.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.mo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;overflow:hidden}
-.mo .m{font-family:'Geist Mono',monospace;font-size:10px;color:var(--mut);letter-spacing:1px}
-.mo .a{font-size:24px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
-.mo small{color:var(--mut);font-size:11.5px;line-height:1.4;display:block}
-.mo i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold)}
-.tot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;color:var(--mut)}.tot b{color:var(--gold);font-size:18px}
-.terms{display:grid;gap:7px;margin-top:8px}
-.tm{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:12.5px;color:#cfd3d8;line-height:1.45}.tm b{color:var(--txt)}
-.d90{margin-top:12px;border-radius:12px;padding:12px 13px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.35);font-size:12.5px;color:#d9f5e5;line-height:1.5}
-@media(max-width:1100px){.prop,.pay{grid-template-columns:1fr}}
-</style>
-<div class="top3">
-    <div class="t3h"><b>Start with the top 3</b><small>16 options mapped. We start where the money is closest, then add the next pillar.</small></div>
-    <div class="t3"><span class="r">#1 · FIX THE LEAKS</span><b>Speed to lead + first-visit conversion</b><small>Every inquiry answered fast, every first class followed up. More members from traffic you already pay for.</small></div>
-    <div class="t3"><span class="r">#2 · TURN UP AWARENESS</span><b>Video ads + paid social</b><small>Fresh creative for all three studios, aimed tight around each one, boosted where it works.</small></div>
-    <div class="t3"><span class="r">#3 · OWN THE NEIGHBORHOOD</span><b>Local business outreach</b><small>Postcard, cold email and a part-time knocker, stacked on the same streets, ring by ring.</small></div>
-  </div>
-  <div class="proof"><b>Already started, so you can see it:</b> <a href="#map">217 real businesses mapped</a><a href="package.html#ad-a">5 ads cut from your footage</a><a href="package.html#why-alive">2 brand films</a><a href="package.html#demo">Agent demo</a><a href="#package">Neighbor-perk postcard</a></div>
-  <div class="prop" id="proposal">
-  <div class="pp offer">
-    <div class="dlv-k">The proposal</div>
-    <h4>The 90-Day Growth Build Partnership. <span>Fractional CAIO.</span></h4>
-    <p>You asked for someone who takes responsibility and figures it out. For 90 days, Chase is your force multiplier and strong number two: he finds every pillar, builds the engine, and helps launch the campaigns. He brings voice agents and systems he has already built and proven, so there's no learning curve. Your team owns running each channel and decides what to do next. Results are measured by both of us, on the same board. Every major decision stays with you, the owner.</p>
-    <div class="role"><span style="border-color:rgba(255,215,0,.5);color:var(--gold)">Force multiplier</span><span>Growth partner</span><span>AI architect</span><span>Fractional CAIO</span><span>Creative engine</span></div>
-    <div class="pay">
-      <div class="mo"><span class="m">MONTH 1 · MAP + SCAFFOLD</span><div class="a">$10,000</div><small>Every pillar found and scored. Agents, data, first creative and campaigns built.</small><i style="width:100%"></i></div>
-      <div class="mo"><span class="m">MONTH 2 · BUILD + LAUNCH</span><div class="a">$10,000</div><small>Pillars go live one by one and get stacked on each other.</small><i style="width:100%"></i></div>
-      <div class="mo"><span class="m">MONTH 3 · TUNE + HAND OFF</span><div class="a">$5,000</div><small>Cut what's weak, double what works, playbooks written.</small><i style="width:50%"></i></div>
-    </div>
-    <div class="tot"><span>Total for the 90-day build</span><b>$25,000</b></div>
-  </div>
-  <div class="pp">
-    <div class="sec-t">How we work</div>
-    <div class="terms">
-      <div class="tm"><span>🗓️</span><div><b>One weekly meeting.</b> Chase sends the agenda ahead. You approve the build list.</div></div>
-      <div class="tm"><span>📊</span><div><b>One weekly scorecard.</b> What's running, what it cost, and what it brought in.</div></div>
-      <div class="tm"><span>⏱️</span><div><b>Up to 12 focused hours a week</b> of hands-on work with your team.</div></div>
-      <div class="tm"><span>💳</span><div><b>Ad spend and tools</b> (postage, inboxes, phone minutes) run on ALIVE's own accounts, billed to you directly.</div></div>
-      <div class="tm"><span>🔑</span><div><b>You own what we build for ALIVE.</b> Chase's existing tools are licensed to ALIVE's studios for as long as you use them.</div></div>
-    </div>
-    <div class="d90"><b>What you're left with:</b> a monster growth machine you own outright, plus high-level AI and growth consulting to keep ALIVE on its best foot going forward.<br><br><b>Day 90:</b> we sit down with the scorecard. If the system is bringing in members, Chase stays on at a lower monthly to keep it tuned. If you'd rather run it yourselves, everything we built is yours and keeps running.</div>
-  </div>
-</div>
-
-  <div class="sec-t" style="margin-top:20px">The engine at day 90 · built into ALIVE's stack, all on one board</div>
-  <div class="ends eng">
-    <div class="end"><b>📬 Mailer system</b>Picks the photos and offer, builds the postcard, sends on your approval</div>
-    <div class="end"><b>✉️ Cold email</b>Inboxes always warming, separate angles for each area and audience</div>
-    <div class="end"><b>🎯 Intent targeting</b>Hashed (SHA-256) audiences of people near each studio showing yoga and fitness intent</div>
-    <div class="end"><b>👂 Social listening</b>Finds local groups and posts where people ask about yoga, fitness and stress</div>
-    <div class="end"><b>📞 Light cold calling</b>A part-time caller working the highest-probability local lists</div>
-    <div class="end"><b>🤖 Inbound voice agent</b>Answers every call, books first classes, 24/7</div>
-    <div class="end"><b>📲 Outbound voice agent</b>Follows up on leads, no-shows and win-backs</div>
-    <div class="end"><b>💬 Website widget</b>Chat and call-me-now on the site, booking on the spot</div>
-    <div class="end"><b>🎬 Video ads</b>Fresh creative every month for all three studios</div>
-    <div class="end"><b>🧠 The brain</b>Checks the pulse daily and keeps finding the next thing to improve</div>
-  </div>
-  </section>
+<style>.topnav a{white-space:nowrap}
+.tease{margin:18px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(255,215,0,.12),rgba(30,95,59,.25));border:1px solid rgba(255,215,0,.45);border-radius:20px;padding:20px 22px}
+.tease .k{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700}.tease h2{margin:6px 0 4px;font-size:24px}.tease h2 span{color:var(--gold)}.tease p{margin:0;color:#cfd3d8;font-size:14px;max-width:760px}</style>
+<div class="tease"><div><span class="k">NEXT · THE PLAN</span><h2>This agent is one pillar. <span>See the whole engine.</span></h2><p>Every pillar ALIVE can grow through, the top 3 to start, Jamie's disruptor call, the 90 days, and the proposal. Five-minute narrated walkthrough.</p></div><a class="btn-pack" href="plan.html">Open the plan →</a></div>
 
 <div class="pack-band" id="package">
   <div class="band-h">

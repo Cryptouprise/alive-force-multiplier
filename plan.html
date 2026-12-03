@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infinite AI × ALIVE — The Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--panel:#0f1114;--panel2:#14171b;--line:#22262c;--gold:#FFD700;--green:#1E5F3B;--live:#3ddc84;--txt:#eef0f2;--mut:#8a929c;--pink:#ff4fb8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Geist,system-ui,sans-serif}html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 20% -10%,rgba(30,95,59,.35),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(255,215,0,.08),transparent 60%),var(--bg);min-height:100vh}
+.wrap{max-width:1440px;margin:0 auto;padding:22px 26px 40px}
+header{display:flex;align-items:center;gap:18px;justify-content:space-between;margin-bottom:18px;position:sticky;top:0;z-index:20;padding:10px 0;backdrop-filter:blur(10px);background:linear-gradient(var(--bg),rgba(7,8,10,.7));flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}.brand img{height:34px}.x{color:var(--mut);font-weight:300;font-size:22px}.inf{font-weight:800;letter-spacing:.5px;font-size:20px}
+.fm{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,215,0,.4);padding:5px 10px;border-radius:999px}
+.topnav{display:flex;gap:8px;align-items:center}.topnav a{color:var(--mut);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;padding:7px 14px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.topnav a:hover{color:var(--txt);border-color:var(--line);background:var(--panel)}.topnav a.on{color:#fff;border-color:rgba(30,95,59,.7);background:rgba(30,95,59,.4)}
+.pill{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.25;vertical-align:middle}
+.pill.made{background:var(--green);color:#fff;border:1px solid rgba(61,220,132,.5)}.pill.theirs{background:transparent;color:#c5c9ce;border:1px solid #7a818a}
+.tag{font-size:9px;font-weight:700;letter-spacing:1px;padding:2px 6px;border-radius:5px;vertical-align:middle}.tag.real{background:rgba(61,220,132,.15);color:var(--live);border:1px solid rgba(61,220,132,.4)}.tag.dm{background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.35)}
+.btn-pack{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#2a7a4c,var(--green));color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 16px;border-radius:12px;border:1px solid rgba(61,220,132,.35);box-shadow:0 10px 30px -16px rgba(61,220,132,.6);cursor:pointer;font-family:inherit}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card h3{margin:0 0 10px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mono{font-family:'Geist Mono',monospace}
+/* walkthrough player */
+.player{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid rgba(255,215,0,.35);padding:8px 10px 8px 8px;border-radius:14px}
+.play{width:40px;height:40px;border-radius:50%;border:0;background:var(--gold);color:#111;font-size:16px;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,215,0,.6);animation:pg 2.2s infinite}
+@keyframes pg{70%{box-shadow:0 0 0 12px rgba(255,215,0,0)}100%{box-shadow:0 0 0 0 rgba(255,215,0,0)}}
+.player b{font-size:13px;display:block}.player small{color:var(--mut);font-size:11px}
+.cc{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.35s;z-index:30;max-width:860px;width:calc(100% - 40px);background:rgba(10,12,14,.92);border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.5;box-shadow:0 20px 60px -20px #000;backdrop-filter:blur(8px)}
+.cc.on{opacity:1;transform:translateX(-50%) translateY(0)}.cc .k{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px}
+.cc .bar{height:3px;background:#1f242a;border-radius:3px;margin-top:10px;overflow:hidden}.cc .bar i{display:block;height:100%;background:var(--gold);width:0}
+.scene{scroll-margin-top:110px;transition:box-shadow .5s}.scene.lit{box-shadow:0 0 0 2px rgba(255,215,0,.55),0 30px 80px -30px rgba(255,215,0,.35)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}
+.hero h1{font-size:44px;line-height:1.04;letter-spacing:-1.2px;margin:6px 0 10px}.hero h1 span{color:var(--gold)}
+.hero .k{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700;text-transform:uppercase}
+.hero p{color:#c9ced3;font-size:15px;line-height:1.6;max-width:620px}
+.from1{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.studios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:100%}
+.studios figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:220px}
+.studios img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) brightness(.8);transform:scale(1.04);animation:kb 14s ease-in-out infinite alternate}
+.studios figure:nth-child(2) img{animation-delay:-5s}.studios figure:nth-child(3) img{animation-delay:-9s}
+@keyframes kb{to{transform:scale(1.14) translate(-2%,-2%)}}
+.studios figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.15)}
+.studios figcaption i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:6px;box-shadow:0 0 8px var(--live)}
+/* page 1 recap flow */
+.flow1{position:relative;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:6px}
+.f1{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;position:relative;transition:.4s}
+.f1 .e{font-size:22px;display:block;filter:grayscale(1);opacity:.6;transition:.4s}.f1 b{display:block;font-size:12.5px;margin-top:6px}.f1 small{color:var(--mut);font-size:11px;display:block;margin-top:2px;min-height:28px}
+.f1 .n{font-family:'Geist Mono',monospace;font-size:13px;color:var(--gold);margin-top:6px;display:block;min-height:16px}
+.f1.on{border-color:rgba(255,215,0,.6);background:linear-gradient(180deg,rgba(255,215,0,.12),var(--panel2));transform:translateY(-3px)}.f1.on .e{filter:none;opacity:1}
+.f1.done{border-color:rgba(61,220,132,.45)}.f1.done .e{filter:none;opacity:1}
+.f1:not(:last-child):after{content:"";position:absolute;right:-9px;top:50%;width:10px;height:2px;background:var(--line)}
+.f1.done:not(:last-child):after{background:var(--live)}
+.mult{margin-top:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:15px;color:#cfd3d8}
+.mult .x{font-size:34px;font-weight:800;color:var(--gold);line-height:1}
+/* brain */
+.brainwrap{display:grid;grid-template-columns:1fr 340px;gap:14px}
+#brain{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 50%,#121528,#07080a 70%);border-radius:14px}
+.hubl{font:700 13px Geist;letter-spacing:1.5px;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+.pl-l{font:600 11.5px Geist;fill:#eef0f2}.pl-s{font:400 9.5px 'Geist Mono';fill:#8a929c}
+.orb{fill:none;stroke:rgba(255,255,255,.06)}.lk{stroke:rgba(110,200,255,.22);stroke-width:1}.lk.top{stroke:rgba(255,215,0,.45);stroke-dasharray:3 4;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.brainpulse{animation:bp 2.4s ease-in-out infinite;transform-origin:450px 330px;transform-box:view-box}@keyframes bp{50%{transform:scale(1.08);opacity:.6}}
+.spin{animation:spn 40s linear infinite;transform-origin:450px 330px;transform-box:view-box}@keyframes spn{to{transform:rotate(360deg)}}
+.legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}.legend2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.swarm{display:grid;gap:6px;max-height:520px;overflow:hidden}
+.sw{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;animation:swin .4s ease both}
+@keyframes swin{from{opacity:0;transform:translateY(-6px)}}
+.sw .v{font-family:'Geist Mono',monospace;font-size:10.5px;padding:2px 7px;border-radius:6px}
+.v.go{color:var(--live);background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.35)}.v.test{color:var(--gold);background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.35)}.v.later{color:#9aa3ad;background:#1a1e23;border:1px solid var(--line)}
+.sw .dots i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold);margin:0 1px;animation:dt 1s infinite}.sw .dots i:nth-child(2){animation-delay:.15s}.sw .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{opacity:.2}}
+/* timeline */
+.tl{position:relative;margin:8px 0 4px}
+.tlbar{height:10px;background:#1a1e23;border-radius:6px;overflow:hidden;border:1px solid var(--line)}.tlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--live),var(--gold));transition:width 1.2s}
+.tlm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.tm3{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;transition:.4s}.tm3.on{border-color:rgba(255,215,0,.55)}
+.tm3 .w{font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--gold)}.tm3 b{display:block;font-size:15px;margin:4px 0 6px}
+.tm3 ul{margin:0;padding-left:16px;color:#cfd3d8;font-size:12.5px;line-height:1.55}
+.today{position:absolute;top:-22px;font-family:'Geist Mono',monospace;font-size:10px;color:var(--gold);transform:translateX(-50%);transition:left 1.2s;left:0}
+.jam{display:grid;gap:12px}
+.jcard{display:flex;align-items:center;gap:14px}.jcard b{font-size:18px;display:block}.jcard small{color:var(--mut);font-size:12px}
+.javatar{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ff8fd3,#b0177a);display:grid;place-items:center;font-weight:800;font-size:22px;position:relative}
+.javatar i{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,79,184,.5);animation:ring 1.8s infinite}@keyframes ring{to{transform:scale(1.35);opacity:0}}
+.wave{display:flex;gap:3px;align-items:center;height:44px}.wave i{flex:1;background:linear-gradient(var(--pink),var(--gold));border-radius:3px;height:6px;transition:height .12s}
+.jscript p{margin:0 0 8px;padding:10px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.5;color:#9aa3ad;transition:.3s}
+.jscript p.on{color:#fff;border-color:rgba(255,79,184,.55);background:linear-gradient(90deg,rgba(255,79,184,.12),var(--panel2))}
+.code{font-family:'Geist Mono',monospace;color:#111;background:var(--gold);padding:1px 7px;border-radius:6px;font-weight:700}
+.jgame{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.jgame>div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.jgame .k{font-size:10px;letter-spacing:2px;color:var(--pink);font-weight:700}.jgame b{display:block;font-size:20px;margin:4px 0;color:var(--gold);font-family:'Geist Mono',monospace}.jgame small{color:#cfd3d8;font-size:12.5px;line-height:1.45;display:block;margin-top:4px}
+.fund{height:12px;background:#1a1e23;border-radius:8px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}.fund i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .6s}
+@media(max-width:1100px){.jgame{grid-template-columns:1fr}}
+.sec{margin-top:16px}
+@media(max-width:1100px){.hero,.brainwrap{grid-template-columns:1fr}.flow1{grid-template-columns:repeat(4,1fr)}.tlm{grid-template-columns:1fr}.hero h1{font-size:32px}.f1:after{display:none}}
+</style></head><body><div class="wrap">
+<header>
+  <div class="brand"><span class="inf">INFINITE AI</span><span class="x">×</span><img src="alive-white.png" alt="ALIVE"><span class="pill theirs">ALIVE's own</span><span class="fm">Force Multiplier</span></div>
+  <nav class="topnav"><a href="index.html">Dashboard</a><a href="plan.html" class="on">The Plan</a><a href="package.html">The Package</a></nav>
+  <div class="player"><button class="play" id="play" aria-label="Play walkthrough">▶</button><div><b>Play the 5-minute walkthrough</b><small id="pstate">Narrated tour of this page</small></div></div>
+</header>
+
+<section class="hero scene" id="s-hero">
+  <div class="card" style="padding:24px">
+    <span class="k">The Plan · 90 days</span>
+    <h1>Page one is the homing beacon.<br><span>This page is the whole engine.</span></h1>
+    <p>On the dashboard, one agent locks onto the neighborhood around Las Colinas: it finds every business, skip traces the owner, finds their email, socials and SHA-256 match, then warms them up with likes, a cold email, a postcard, a knock, and a friendly call from Jamie. ALIVE can grow through about sixteen pillars. In 90 days we find all of them, test which ones are worth it, build the winners into your stack, and put every one of them on one board. You make the calls. We multiply them.</p>
+    <div class="from1"><a class="btn-pack" href="#s-brain">See the engine ↓</a><a class="btn-pack" style="background:transparent;border-color:var(--line);box-shadow:none" href="index.html">← Back to the agent on page one</a><span class="pill made">Made by Infinite AI</span></div>
+  </div>
+  <div class="studios">
+    <figure><img src="thumbs/02-ext-lascolinas.jpg" alt="Las Colinas"><figcaption><i></i>Las Colinas</figcaption></figure>
+    <figure><img src="thumbs/03-ext-plano.jpg" alt="Plano"><figcaption><i></i>Plano</figcaption></figure>
+    <figure><img src="thumbs/04-ext-southlake.jpg" alt="Southlake"><figcaption><i></i>Southlake</figcaption></figure>
+  </div>
+</section>
+
+<section class="card scene sec" id="s-one">
+  <h3>Page one, step by step · the homing beacon agent <span class="pill made">Made by Infinite AI</span> <span class="tag real">REAL SCRAPE</span> <span class="tag dm">DEMO SENDS</span></h3>
+  <div class="flow1" id="flow1"></div>
+  <div class="mult"><span class="x">× 16</span><span>That's one agent on one pillar: the businesses and neighbors around one studio. Same concept for every pillar worth running: find them, learn them, warm them up from every angle, then give them a reason to walk in.</span></div>
+</section>
+
+<section class="card scene sec" id="s-brain">
+  <h3>The ALIVE brain · every pillar on one map <span class="pill made">Made by Infinite AI</span> <span class="tag dm">CONCEPT</span></h3>
+  <div class="brainwrap">
+    <div><svg id="brain" viewBox="-70 0 1040 660"></svg>
+      <div class="legend2"><span><i style="background:var(--live)"></i>Already built, shown on page one</span><span><i style="background:var(--gold)"></i>Top 3 to start</span><span><i style="background:#5b8cff"></i>Option to test</span><span><i style="background:var(--pink)"></i>The brain</span></div></div>
+    <div class="card" style="background:var(--panel2)"><h3>Swarm agents · testing every option <span class="tag dm">LIVE PREVIEW</span></h3><div class="swarm" id="swarm"></div></div>
+  </div>
+</section>
+
+<section class="card scene sec" id="s-jamie">
+  <h3>The disruptor · two weeks later, Jamie calls <span class="pill made">Made by Infinite AI</span> <span class="tag dm">SAMPLE SCRIPT</span></h3>
+  <div class="jam">
+    <div class="jcard">
+      <div class="javatar"><span>J</span><i></i></div>
+      <div><b>Jamie</b><small>ALIVE's AI assistant · code name on every call</small></div>
+      <button class="btn-pack" id="jplay" style="margin-left:auto">▶ Hear Jamie</button>
+    </div>
+    <div class="wave" id="wave"></div>
+    <div class="jscript" id="jscript">
+      <p data-i="0">“Hey, this is Jamie, the AI assistant over at ALIVE Hot Yoga, right down the street from you. Quick one: did your team get our postcard?”</p>
+      <p data-i="1">“I'm designed for exactly one thing: getting your whole team a free class. No catch.”</p>
+      <p data-i="2">“And here's the fun part. If you book with code <span class="code">JAMIE</span>, I get a little bonus. I'm saving up for a vacation.”</p>
+      <p data-i="3">“So, want me to hold a spot for your team this week?”</p>
+    </div>
+    <div class="jgame">
+      <div><span class="k">THE GAME</span><b>Code JAMIE</b><small>Every booking with Jamie's code is tracked on the board, so you see exactly which calls turn into members.</small></div>
+      <div><span class="k">JAMIE'S VACATION FUND</span><div class="fund"><i id="fund"></i></div><small id="fundtx">0 of 40 bookings toward Cabo</small></div>
+      <div><span class="k">WHY IT WORKS</span><small>It's not a cold call. They've seen the like, the email and the postcard. Jamie is the friendly nudge that gets them in the door.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="card scene sec" id="s-90">
+  <h3>The 90 days <span class="pill made">Made by Infinite AI</span></h3>
+  <div class="tl"><span class="today" id="today">DAY 0</span><div class="tlbar"><i id="tlfill"></i></div></div>
+  <div class="tlm">
+    <div class="tm3" id="m1"><span class="w">DAYS 1–30 · MAP + SCAFFOLD</span><b>Find everything</b><ul><li>All 16 pillars researched and scored</li><li>Top 3 picked with you</li><li>Agents, data and first creative built</li><li>Inboxes start warming</li></ul></div>
+    <div class="tm3" id="m2"><span class="w">DAYS 31–60 · BUILD + LAUNCH</span><b>Turn it on</b><ul><li>Top 3 pillars go live, stacked</li><li>Voice agents answering and calling</li><li>New ads every month, 3 studios</li><li>Weekly scorecard on the board</li></ul></div>
+    <div class="tm3" id="m3"><span class="w">DAYS 61–90 · TUNE + HAND OFF</span><b>Make it yours</b><ul><li>Cut what's weak, double what works</li><li>Add the next pillar</li><li>Playbooks for your team</li><li>Day-90 review on the numbers</li></ul></div>
+  </div>
+</section>
+
+<style>
+.topnav a{white-space:nowrap}
+.dlv{margin:18px 0 6px;background:linear-gradient(180deg,rgba(30,95,59,.18),rgba(15,17,20,.9) 40%);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;position:relative;overflow:hidden}
+.dlv:before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(255,215,0,.10),transparent 65%);pointer-events:none}
+.dlv-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.dlv-k{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.dlv h2{margin:6px 0 4px;font-size:26px;letter-spacing:-.4px}.dlv h2 span{color:var(--gold)}
+.dlv .lede{color:var(--mut);font-size:14px;margin:0;max-width:760px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 20px;position:relative}
+.fs{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.fs:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;z-index:2;background:var(--bg);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:12px}
+.fs .n{font-family:'Geist Mono',monospace;font-size:11px;color:var(--gold)}.fs b{display:block;font-size:16px;margin:4px 0}.fs small{color:var(--mut);font-size:12px;line-height:1.45;display:block}
+.fs.brain{border-color:rgba(61,220,132,.45);box-shadow:0 0 0 1px rgba(61,220,132,.12) inset}
+.dlv-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px}
+.sec-t{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:600;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.pl{display:grid;grid-template-columns:26px 1fr 86px;gap:9px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.pl .ic{font-size:16px;text-align:center}.pl b{font-size:13px;display:block}.pl small{color:var(--mut);font-size:11px}
+.wt{display:flex;gap:3px;justify-content:flex-end}.wt i{width:12px;height:6px;border-radius:2px;background:#1f242a}.wt i.on{background:var(--gold)}
+.stack{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.core{border:1px solid rgba(255,215,0,.5);background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,215,0,.02));border-radius:14px;padding:14px;position:relative}
+.core .k{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}.core b{display:block;font-size:17px;margin:4px 0}.core small{color:#cfd3d8;font-size:12px;line-height:1.5}
+.plus{text-align:center;color:var(--mut);font-size:11px;letter-spacing:2px;margin:10px 0 8px;text-transform:uppercase}
+.layers{display:grid;gap:7px;position:relative;padding-left:16px}
+.layers:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--green))}
+.ly{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px}
+.ly:before{content:"";position:absolute;left:-15px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px rgba(61,220,132,.15)}
+.ly b{font-size:13px}.ly small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.ly .t{float:right;font-family:'Geist Mono',monospace;font-size:10px;color:var(--gold);border:1px solid rgba(255,215,0,.35);border-radius:6px;padding:1px 6px}
+.result{margin-top:12px;border-radius:12px;padding:11px 13px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.35);font-size:12.5px;color:#d9f5e5}
+.ends{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.end{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:#cfd3d8}.end b{display:block;color:var(--txt);font-size:13px;margin-bottom:2px}
+@media(max-width:1100px){.flow,.dlv-grid,.ends{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.fs:not(:last-child):after{display:none}}
+</style>
+<section class="dlv scene" id="deliverable">
+  <div class="dlv-h">
+    <div>
+      <div class="dlv-k">The 90-day deliverable · everything identified, everything built</div>
+      <h2>Find every pillar. <span>Weigh it. Build it. Stack it.</span></h2>
+      <p class="lede">A studio grows from a short list of channels. We put every one of them on the table, score which ones are worth the most and why, build the system to run the winners, and stack them so each one makes the next one work harder. Then a brain watches all of it, every day.</p>
+    </div>
+    <span class="pill made">Made by Infinite AI</span>
+  </div>
+
+  <div class="flow">
+    <div class="fs"><span class="n">01 · DISCOVER</span><b>Every pillar on the table</b><small>Ads, social, video, email, mail, doors, calls, events, sponsorships, partners, win-backs. Nothing left out.</small></div>
+    <div class="fs"><span class="n">02 · QUANTIFY</span><b>Weigh each one</b><small>Swarm agents research every option: what it costs, what it brings in, how fast. The best become scored experiments.</small></div>
+    <div class="fs"><span class="n">03 · BUILD</span><b>A system around the winners</b><small>Agents, campaigns, creative, scripts and playbooks, in ALIVE's own accounts.</small></div>
+    <div class="fs brain"><span class="n">04 · RUN</span><b>The brain watches daily</b><small>What's working, what to cut, where the next dollar goes. Email or a caller? Meta, Google or TikTok?</small></div>
+  </div>
+
+  <div class="dlv-grid">
+    <div>
+      <div class="sec-t">Every available pillar <span class="tag dm">EXAMPLE WEIGHTING · SCORED IN MONTH 1</span></div>
+      <p class="lede" style="font-size:12.5px;margin:-4px 0 10px">Options, not a to-do list. Swarm agents test each one: is it viable, is it worth trying, what would it bring in? Just because we can cold call doesn't mean we should. But nothing stays hidden, because the one we never looked at could be the one that triples sales.</p>
+      <div class="pillars">
+        <div class="pl"><span class="ic">🎯</span><div><b>Paid ads</b><small>Meta, Google, TikTok, geo-targeted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="pl"><span class="ic">🎬</span><div><b>Video creative</b><small>Fresh ads every month, 3 studios</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl"><span class="ic">📱</span><div><b>Organic social</b><small>Weekly posts on 4–5 channels, boosted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl"><span class="ic">✉️</span><div><b>Cold email</b><small>Local businesses, ring by ring</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl"><span class="ic">📬</span><div><b>Direct mail</b><small>Neighbor-perk postcards, EDDM</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="pl"><span class="ic">🚪</span><div><b>Door knocking</b><small>1–2 people, part time</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl"><span class="ic">📞</span><div><b>Cold calling</b><small>AI caller plus temp human callers</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="pl"><span class="ic">⚡</span><div><b>Speed to lead</b><small>AI calls and texts every inquiry fast</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="pl"><span class="ic">🔁</span><div><b>Win-backs</b><small>Cancelled and lapsed members</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="pl"><span class="ic">🤝</span><div><b>Corporate partners</b><small>Team classes, employee perks</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl"><span class="ic">🎟️</span><div><b>First-visit conversion</b><small>Turn every first class into a member</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="pl"><span class="ic">⭐</span><div><b>Reviews + referrals</b><small>Happy members bring the next ones</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl"><span class="ic">🛡️</span><div><b>Retention</b><small>Catch members before they cancel</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl"><span class="ic">🧪</span><div><b>New ad channels</b><small>Snapchat, Nextdoor, AI chat ads, streaming</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <div class="pl"><span class="ic">🎪</span><div><b>Local events</b><small>Pop-ups, community classes</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <div class="pl"><span class="ic">🏅</span><div><b>Sponsorships</b><small>Schools, teams, races, causes</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="sec-t">Example play · stacked marketing <span class="tag dm">EXAMPLE</span></div>
+      <div class="core"><span class="k">PRIMARY PILLAR</span><b>Cold email to local businesses</b><small>Every business inside the 1-mile ring around Las Colinas gets a short 3–4 email series offering a free team class for its employees. Warmed inboxes, steady daily caps, and any reply stops the sequence.</small></div>
+      <div class="plus">＋ stacked with</div>
+      <div class="layers">
+        <div class="ly"><span class="t">WEEK 0</span><b>📬 Postcard lands first</b><small>The approved neighbor-perk mailer hits the same businesses before the first email.</small></div>
+        <div class="ly"><span class="t">SAME RADIUS</span><b>🎯 Laser-targeted ads</b><small>Ads aimed at the same streets and offices, so the email feels familiar.</small></div>
+        <div class="ly"><span class="t">1 DAY / WEEK</span><b>🚪 Part-time door knocker</b><small>One or two people, temporary, walking the businesses that opened the email.</small></div>
+        <div class="ly"><span class="t">ON REPLIES</span><b>📞 Temp cold callers</b><small>Human or AI callers follow up on every open, click and reply.</small></div>
+        <div class="ly"><span class="t">WEEKLY</span><b>📱 Boosted social posts</b><small>A few dollars behind the posts that perform, to keep ALIVE in front of the same people.</small></div>
+      </div>
+      <div class="result"><b>Why stack:</b> one channel alone is a cold touch. Five channels on the same street feel like ALIVE is everywhere. Each layer makes the next one cheaper and more likely to convert.</div>
+    </div>
+  </div>
+
+  <style>
+.top3{margin:16px 0 4px;display:grid;grid-template-columns:230px repeat(3,1fr);gap:10px;align-items:stretch}
+.t3h{display:flex;flex-direction:column;justify-content:center;padding:0 8px 0 2px;max-width:230px}.t3h b{font-size:18px;color:var(--gold)}.t3h small{color:var(--mut);font-size:12px}
+.t3{background:linear-gradient(135deg,rgba(255,215,0,.12),var(--panel2) 60%);border:1px solid rgba(255,215,0,.45);border-radius:14px;padding:12px 14px}
+.t3 .r{font-family:'Geist Mono',monospace;font-size:11px;color:var(--gold)}.t3 b{display:block;font-size:15px;margin:3px 0}.t3 small{color:#cfd3d8;font-size:12px;line-height:1.45}
+.proof{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:#cfd3d8}.proof b{color:var(--txt)}
+.proof a{color:var(--txt);text-decoration:none;border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.08);border-radius:999px;padding:4px 10px;font-size:12px}
+@media(max-width:1100px){.top3{grid-template-columns:1fr}}
+.prop{margin-top:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.pp{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pp.offer{border-color:rgba(255,215,0,.45);background:linear-gradient(160deg,rgba(255,215,0,.09),var(--panel2) 55%)}
+.pp h4{margin:0 0 4px;font-size:20px;letter-spacing:-.3px}.pp h4 span{color:var(--gold)}
+.pp p{color:#cfd3d8;font-size:13px;line-height:1.55;margin:6px 0}
+.role{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.role span{font-size:11px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px;color:#dfe3e7}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.mo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;overflow:hidden}
+.mo .m{font-family:'Geist Mono',monospace;font-size:10px;color:var(--mut);letter-spacing:1px}
+.mo .a{font-size:24px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
+.mo small{color:var(--mut);font-size:11.5px;line-height:1.4;display:block}
+.mo i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold)}
+.tot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;color:var(--mut)}.tot b{color:var(--gold);font-size:18px}
+.terms{display:grid;gap:7px;margin-top:8px}
+.tm{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:12.5px;color:#cfd3d8;line-height:1.45}.tm b{color:var(--txt)}
+.d90{margin-top:12px;border-radius:12px;padding:12px 13px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.35);font-size:12.5px;color:#d9f5e5;line-height:1.5}
+@media(max-width:1100px){.prop,.pay{grid-template-columns:1fr}}
+</style>
+<div class="top3">
+    <div class="t3h"><b>Start with the top 3</b><small>16 options mapped. We start where the money is closest, then add the next pillar.</small></div>
+    <div class="t3"><span class="r">#1 · FIX THE LEAKS</span><b>Speed to lead + first-visit conversion</b><small>Every inquiry answered fast, every first class followed up. More members from traffic you already pay for.</small></div>
+    <div class="t3"><span class="r">#2 · TURN UP AWARENESS</span><b>Video ads + paid social</b><small>Fresh creative for all three studios, aimed tight around each one, boosted where it works.</small></div>
+    <div class="t3"><span class="r">#3 · OWN THE NEIGHBORHOOD</span><b>Local business outreach</b><small>Postcard, cold email and a part-time knocker, stacked on the same streets, ring by ring.</small></div>
+  </div>
+  <div class="proof"><b>Already started, so you can see it:</b> <a href="#map">217 real businesses mapped</a><a href="package.html#ad-a">5 ads cut from your footage</a><a href="package.html#why-alive">2 brand films</a><a href="package.html#demo">Agent demo</a><a href="#package">Neighbor-perk postcard</a></div>
+  <div class="prop scene" id="proposal">
+  <div class="pp offer">
+    <div class="dlv-k">The proposal</div>
+    <h4>The 90-Day Growth Build Partnership. <span>Fractional CAIO.</span></h4>
+    <p>You asked for someone who takes responsibility and figures it out. For 90 days, Chase is your force multiplier and strong number two: he finds every pillar, builds the engine, and helps launch the campaigns. He brings voice agents and systems he has already built and proven, so there's no learning curve. Your team owns running each channel and decides what to do next. Results are measured by both of us, on the same board. Every major decision stays with you, the owner.</p>
+    <div class="role"><span style="border-color:rgba(255,215,0,.5);color:var(--gold)">Force multiplier</span><span>Growth partner</span><span>AI architect</span><span>Fractional CAIO</span><span>Creative engine</span></div>
+    <div class="pay">
+      <div class="mo"><span class="m">MONTH 1 · MAP + SCAFFOLD</span><div class="a">$10,000</div><small>Every pillar found and scored. Agents, data, first creative and campaigns built.</small><i style="width:100%"></i></div>
+      <div class="mo"><span class="m">MONTH 2 · BUILD + LAUNCH</span><div class="a">$10,000</div><small>Pillars go live one by one and get stacked on each other.</small><i style="width:100%"></i></div>
+      <div class="mo"><span class="m">MONTH 3 · TUNE + HAND OFF</span><div class="a">$5,000</div><small>Cut what's weak, double what works, playbooks written.</small><i style="width:50%"></i></div>
+    </div>
+    <div class="tot"><span>Total for the 90-day build</span><b>$25,000</b></div>
+  </div>
+  <div class="pp">
+    <div class="sec-t">How we work</div>
+    <div class="terms">
+      <div class="tm"><span>🗓️</span><div><b>One weekly meeting.</b> Chase sends the agenda ahead. You approve the build list.</div></div>
+      <div class="tm"><span>📊</span><div><b>One weekly scorecard.</b> What's running, what it cost, and what it brought in.</div></div>
+      <div class="tm"><span>⏱️</span><div><b>Up to 12 focused hours a week</b> of hands-on work with your team.</div></div>
+      <div class="tm"><span>💳</span><div><b>Ad spend and tools</b> (postage, inboxes, phone minutes) run on ALIVE's own accounts, billed to you directly.</div></div>
+      <div class="tm"><span>🔑</span><div><b>You own what we build for ALIVE.</b> Chase's existing tools are licensed to ALIVE's studios for as long as you use them.</div></div>
+    </div>
+    <div class="d90"><b>What you're left with:</b> a monster growth machine you own outright, plus high-level AI and growth consulting to keep ALIVE on its best foot going forward.<br><br><b>Day 90:</b> we sit down with the scorecard. If the system is bringing in members, Chase stays on at a lower monthly to keep it tuned. If you'd rather run it yourselves, everything we built is yours and keeps running.</div>
+  </div>
+</div>
+
+  <div class="sec-t" style="margin-top:20px">The engine at day 90 · built into ALIVE's stack, all on one board</div>
+  <div class="ends eng">
+    <div class="end"><b>📬 Mailer system</b>Picks the photos and offer, builds the postcard, sends on your approval</div>
+    <div class="end"><b>✉️ Cold email</b>Inboxes always warming, separate angles for each area and audience</div>
+    <div class="end"><b>🎯 Intent targeting</b>Hashed (SHA-256) audiences of people near each studio showing yoga and fitness intent</div>
+    <div class="end"><b>👂 Social listening</b>Finds local groups and posts where people ask about yoga, fitness and stress</div>
+    <div class="end"><b>📞 Light cold calling</b>A part-time caller working the highest-probability local lists</div>
+    <div class="end"><b>🤖 Inbound voice agent</b>Answers every call, books first classes, 24/7</div>
+    <div class="end"><b>📲 Outbound voice agent</b>Follows up on leads, no-shows and win-backs</div>
+    <div class="end"><b>💬 Website widget</b>Chat and call-me-now on the site, booking on the spot</div>
+    <div class="end"><b>🎬 Video ads</b>Fresh creative every month for all three studios</div>
+    <div class="end"><b>🧠 The brain</b>Checks the pulse daily and keeps finding the next thing to improve</div>
+  </div>
+  </section>
+<div class="cc" id="cc"><span class="k" id="cck">WALKTHROUGH</span><span id="cct"></span><div class="bar"><i id="ccb"></i></div></div>
+<footer style="margin-top:20px;color:var(--mut);font-size:11px;line-height:1.6">REAL: the Las Colinas business scrape counts. DEMO and CONCEPT: the sends, swarm verdicts, Jamie's call and the brain map illustrate the plan. Nothing has been sent. Built by Infinite AI · myinfinite.ai</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+/* ---------- page one flow ---------- */
+const F=[["📡","Homing beacon","Locks onto the area around the studio","217 found"],["🔎","Skip trace","Owner name and mailing address","216 valid"],["✉️","Find email","Work email for the decision maker","55 emails"],["#️⃣","SHA-256 match","Hashed so ads can find them too","ad audience"],["📱","Find socials","Instagram, Facebook, LinkedIn","profiles"],["❤️","Like + follow","A friendly first touch","day 1"],["📧","Cold email","Short series, free team class","day 3"],["📬","Postcard","Neighbor-perk mailer, you approve","day 5"],["🚪","Door knock","Later, one or two people part time","optional"],["📞","Jamie calls","Two weeks later: did you get it?","day 14"]];
+const fl=$('#flow1');F.forEach((f,i)=>{fl.insertAdjacentHTML('beforeend',`<div class="f1" id="f${i}"><span class="e">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small><span class="n"></span></div>`)});
+let fi=0;setInterval(()=>{const els=[...document.querySelectorAll('.f1')];if(fi===0)els.forEach(e=>{e.classList.remove('on','done');e.querySelector('.n').textContent=''});if(fi>0)els[fi-1].classList.replace('on','done');if(fi<els.length){els[fi].classList.add('on');els[fi].querySelector('.n').textContent=F[fi][3]}fi=(fi+1)%(els.length+2)},1100);
+
+/* ---------- brain map ---------- */
+const NS='http://www.w3.org/2000/svg',svg=$('#brain'),C={x:450,y:330};
+const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const hubs=[{n:'ATTRACT',a:-135,c:'#5b8cff'},{n:'REACH',a:-45,c:'#3ddc84'},{n:'CONVERT',a:45,c:'#FFD700'},{n:'KEEP',a:135,c:'#ff4fb8'}];
+const P=[['Paid ads','Meta · Google · TikTok',0,'t'],['Video creative','3 studios, monthly',0,'t'],['Organic social','4–5 channels',0,'o'],['New ad channels','Snap · Nextdoor · AI chat',0,'o'],
+['Local businesses','page one agent',1,'b'],['Cold email','warmed inboxes',1,'b'],['Direct mail','neighbor-perk postcard',1,'b'],['Door knocking','1–2 part time',1,'o'],['Jamie calls','AI disruptor',1,'b'],['Social listening','local groups',1,'o'],
+['Speed to lead','every inquiry, fast',2,'t'],['First-visit follow-up','class to member',2,'t'],['Corporate partners','team classes',2,'o'],['Events + sponsors','community',2,'o'],
+['Retention','catch cancels early',3,'o'],['Reviews + referrals','members bring members',3,'o']];
+const col={b:'#3ddc84',t:'#FFD700',o:'#5b8cff'};
+const defs=el('defs',{});const g=el('radialGradient',{id:'bg1'},defs);el('stop',{offset:'0%','stop-color':'#ff4fb8','stop-opacity':.9},g);el('stop',{offset:'100%','stop-color':'#ff4fb8','stop-opacity':0},g);
+for(let x=-90;x<990;x+=45)el('line',{x1:x,y1:0,x2:x,y2:660,stroke:'#ffffff06'});for(let y=0;y<660;y+=45)el('line',{x1:-70,y1:y,x2:970,y2:y,stroke:'#ffffff06'});
+[150,250].forEach(r=>el('circle',{cx:C.x,cy:C.y,r,class:'orb'}));
+const spin=el('g',{class:'spin'});el('circle',{cx:C.x,cy:C.y,r:300,fill:'none',stroke:'rgba(255,215,0,.12)','stroke-dasharray':'2 10'},spin);
+const rad=d=>d*Math.PI/180,pts=[];
+hubs.forEach((h,hi)=>{h.x=C.x+150*Math.cos(rad(h.a));h.y=C.y+150*Math.sin(rad(h.a));});
+hubs.forEach((h,hi)=>{const mine=P.map((p,i)=>[p,i]).filter(([p])=>p[2]===hi);const span=Math.min(88,22*(mine.length-1));mine.forEach(([p,i],k)=>{const a=h.a+(hi===1?14:0)+(mine.length>1?(-span/2+span*k/(mine.length-1)):0);const r=270;const x=C.x+r*Math.cos(rad(a))*1.25,y=C.y+r*Math.sin(rad(a))*1.0;pts.push({p,x,y,h,i});});});
+pts.forEach(o=>el('line',{x1:o.h.x,y1:o.h.y,x2:o.x,y2:o.y,class:'lk'+(o.p[3]!=='o'?' top':'')}));
+hubs.forEach(h=>el('line',{x1:C.x,y1:C.y,x2:h.x,y2:h.y,stroke:h.c,'stroke-opacity':.5,'stroke-width':1.5}));
+el('circle',{cx:C.x,cy:C.y,r:95,fill:'url(#bg1)',class:'brainpulse'});
+el('circle',{cx:C.x,cy:C.y,r:52,fill:'#140a14',stroke:'#ff4fb8','stroke-width':2.5});
+const bt=el('text',{x:C.x,y:C.y-6,class:'hubl',fill:'#ff4fb8'});bt.textContent='ALIVE BRAIN';bt.setAttribute('style','fill:#ff4fb8;font-size:13px');
+const bs=el('text',{x:C.x,y:C.y+12,class:'pl-s','text-anchor':'middle'});bs.textContent='watches daily';
+hubs.forEach(h=>{el('circle',{cx:h.x,cy:h.y,r:36,fill:'#0c0f12',stroke:h.c,'stroke-width':2});const t=el('text',{x:h.x,y:h.y,class:'hubl'});t.textContent=h.n;});
+pts.forEach(o=>{const c=col[o.p[3]];const right=o.x>=C.x;const gg=el('g',{});
+ if(o.p[3]!=='o'){el('circle',{cx:o.x,cy:o.y,r:13,fill:c,'fill-opacity':.15},gg).innerHTML='<animate attributeName="r" values="11;17;11" dur="2.4s" repeatCount="indefinite"/>';}
+ el('circle',{cx:o.x,cy:o.y,r:9,fill:o.p[3]==='o'?'#0c0f12':c,stroke:c,'stroke-width':2,'stroke-dasharray':o.p[3]==='o'?'3 2':''},gg);
+ const t=el('text',{x:o.x+(right?16:-16),y:o.y-2,class:'pl-l','text-anchor':right?'start':'end'},gg);t.textContent=o.p[0];
+ const s=el('text',{x:o.x+(right?16:-16),y:o.y+11,class:'pl-s','text-anchor':right?'start':'end'},gg);s.textContent=o.p[1];});
+function packet(){const o=pts[Math.floor(Math.random()*pts.length)];const c=col[o.p[3]];const d=el('circle',{r:3.2,fill:c});
+ const seq=[[o.x,o.y],[o.h.x,o.h.y],[C.x,C.y]];let t0=performance.now();const dur=1600;
+ (function step(now){const k=Math.min(1,(now-t0)/dur);const seg=k<.55?0:1;const kk=seg?(k-.55)/.45:k/.55;const [a,b]=[seq[seg],seq[seg+1]];d.setAttribute('cx',a[0]+(b[0]-a[0])*kk);d.setAttribute('cy',a[1]+(b[1]-a[1])*kk);if(k<1)requestAnimationFrame(step);else d.remove();})(t0);}
+setInterval(packet,260);
+
+/* ---------- swarm ---------- */
+const V={b:['go','BUILT'],t:['go','TOP 3'],o:['test','TESTING']};const later=['Events + sponsors','New ad channels'];
+const sw=$('#swarm');let si=0;
+function swarmTick(){const p=P[si%P.length];const id='sw'+si;sw.insertAdjacentHTML('afterbegin',`<div class="sw" id="${id}"><span>🛰️</span><span>${p[0]} <span class="dots"><i></i><i></i><i></i></span></span><span class="v test">CHECKING</span></div>`);
+ setTimeout(()=>{const e=document.getElementById(id);if(!e)return;let v=V[p[3]];if(later.includes(p[0]))v=['later','LATER'];e.querySelector('.dots').remove();const vv=e.querySelector('.v');vv.className='v '+v[0];vv.textContent=v[1];},900);
+ while(sw.children.length>14)sw.lastChild.remove();si++;}
+swarmTick();setInterval(swarmTick,1300);
+
+/* ---------- 90 days ---------- */
+let day=0;setInterval(()=>{day=(day+3)%96;const d=Math.min(day,90);$('#tlfill').style.width=(d/90*100)+'%';const td=$('#today');td.style.left=(d/90*100)+'%';td.textContent='DAY '+d;['m1','m2','m3'].forEach((m,i)=>$('#'+m).classList.toggle('on',d>i*30&&d<=(i+1)*30||(i==2&&d>60)));},400);
+
+/* ---------- Jamie ---------- */
+const wave=$('#wave');for(let i=0;i<64;i++)wave.insertAdjacentHTML('beforeend','<i></i>');
+let waving=null;function wv(on){clearInterval(waving);const b=[...wave.children];if(!on){b.forEach(x=>x.style.height='6px');return}waving=setInterval(()=>b.forEach(x=>x.style.height=(6+Math.random()*36)+'px'),110);}
+const jl=[...document.querySelectorAll('#jscript p')].map(p=>p.textContent.replace(/[“”]/g,''));
+let bookings=0;setInterval(()=>{bookings=(bookings+1)%41;$('#fund').style.width=(bookings/40*100)+'%';$('#fundtx').textContent=bookings+' of 40 bookings toward Cabo';},700);
+function voicePick(fem){const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const pref=fem?/samantha|aria|jenny|zira|female|google us english/i:/daniel|guy|davis|alex|google uk english male|male/i;return vs.find(v=>pref.test(v.name))||vs[0]}
+function say(txt,{fem=false,rate=1.02,pitch=1}={}){return new Promise(r=>{if(!('speechSynthesis'in window)){setTimeout(r,Math.max(2500,txt.length*55));return}const u=new SpeechSynthesisUtterance(txt);const v=voicePick(fem);if(v)u.voice=v;u.rate=rate;u.pitch=pitch;u.onend=r;u.onerror=r;speechSynthesis.speak(u);});}
+let jBusy=false;
+async function playJamie(){if(jBusy)return;jBusy=true;wv(true);const ps=[...document.querySelectorAll('#jscript p')];for(let i=0;i<ps.length;i++){ps.forEach(p=>p.classList.remove('on'));ps[i].classList.add('on');await say(jl[i],{fem:true,rate:1.06,pitch:1.15});}wv(false);ps.forEach(p=>p.classList.remove('on'));jBusy=false;}
+$('#jplay').onclick=()=>{speechSynthesis.cancel();playJamie()};
+
+/* ---------- narrated walkthrough ---------- */
+const TOUR=[
+['s-hero','THE IDEA',"Brandon, this is the plan. Page one showed you one agent working the neighborhood around Las Colinas. This page shows the whole engine we build in ninety days."],
+['s-one','PAGE ONE, STEP BY STEP',"Here's what that first agent does. It locks onto every business around the studio, skip traces the owner, finds their email, their socials and a hashed match for ads. Then it warms them up. A like on social, a short email, a postcard you approve, maybe a knock on the door, and two weeks later, a friendly call."],
+['s-brain','EVERY PILLAR',"That agent is one pillar. ALIVE can grow through about sixteen. Ads, video, social, cold email, mail, doors, calls, speed to lead, first visit follow up, partners, retention, reviews. Swarm agents research every one of them. Is it viable? Is it worth trying? Green is already built. Gold is the top three we'd start with. Blue is still being tested."],
+['s-jamie','THE DISRUPTOR',"And this is Jamie, the AI assistant who makes that two week call. She tells them she's an AI, she's local, and she has one job, getting their team a free class. Book with code Jamie, and she gets a bonus toward her vacation. Every booking is tracked."],
+['s-90','THE NINETY DAYS',"Month one, we find and score everything and build the scaffolding. Month two, the top three pillars go live and get stacked on each other. Month three, we tune, add the next pillar, and hand you the playbooks."],
+['deliverable','WHAT YOU GET',"You end up with the whole engine in your own stack, on one board. Cold email, mailers, intent ads, social listening, inbound and outbound voice agents, a website widget, fresh video, and a brain checking the pulse every day."],
+['proposal','THE PROPOSAL',"The proposal is a ninety day growth build partnership. Ten thousand, ten thousand, and five. One weekly meeting, one weekly scorecard. You make every major decision. You own what we build. At day ninety, the numbers decide what's next. That's the plan."]];
+let touring=false;
+async function tour(){touring=true;$('#play').textContent='■';$('#pstate').textContent='Playing… tap to stop';const cc=$('#cc');cc.classList.add('on');
+ for(let i=0;i<TOUR.length&&touring;i++){const [id,k,txt]=TOUR[i];const s=document.getElementById(id);document.querySelectorAll('.scene').forEach(x=>x.classList.remove('lit'));if(s){s.classList.add('scene','lit');s.scrollIntoView({behavior:'smooth',block:'start'});}
+  $('#cck').textContent=(i+1)+' / '+TOUR.length+' · '+k;$('#cct').textContent=txt;$('#ccb').style.width=((i+1)/TOUR.length*100)+'%';
+  await say(txt,{rate:1.0});
+  if(id==='s-jamie'&&touring){await playJamie();}
+  await new Promise(r=>setTimeout(r,350));}
+ stopTour();}
+function stopTour(){touring=false;speechSynthesis.cancel();$('#play').textContent='▶';$('#pstate').textContent='Narrated tour of this page';$('#cc').classList.remove('on');document.querySelectorAll('.scene').forEach(x=>x.classList.remove('lit'));}
+$('#play').onclick=()=>touring?stopTour():tour();
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+</script>
+</body></html>

@@ -379,15 +379,37 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
     </div>
     <figure class="proofvid" id="proof-video">
       <div class="proofvid-h">
-        <h3>This is running right now</h3>
+        <div>
+          <h3>Real examples from my own live system.</h3>
+          <p class="proofg-sub">Not mock-ups. Private names blurred.</p>
+        </div>
         <span class="tag real">REAL · Chase's live system</span>
       </div>
-      <div class="proofvid-frame">
-        <video controls playsinline webkit-playsinline preload="metadata" poster="assets/alive-proof-poster.jpg">
-          <source src="assets/alive-proof.mp4" type="video/mp4">
-        </video>
+      <p class="proofg-line">We used AI to call 50,000 people for about $700 and set 85 appointments, with no humans.</p>
+      <div class="proofg" id="proofg">
+        <button type="button" class="proofg-shot" data-full="assets/proof/live-1.webp">
+          <img src="assets/proof/live-1.webp" width="1200" height="750" alt="From Chase's live system. Private names blurred." loading="lazy" decoding="async">
+          <span>From the live system.</span>
+        </button>
+        <button type="button" class="proofg-shot" data-full="assets/proof/live-2.webp">
+          <img src="assets/proof/live-2.webp" width="1200" height="750" alt="From Chase's live system. Private names blurred." loading="lazy" decoding="async">
+          <span>From the live system.</span>
+        </button>
+        <button type="button" class="proofg-shot" data-full="assets/proof/live-3.webp">
+          <img src="assets/proof/live-3.webp" width="1200" height="750" alt="From Chase's live system. Private names blurred." loading="lazy" decoding="async">
+          <span>From the live system.</span>
+        </button>
       </div>
-      <figcaption>Chase's live dashboard, with private names blurred.</figcaption>
+      <div class="proofg-alive">
+        <div class="proofg-alive-h"><span>For ALIVE</span><div class="proofg-300"><b>300</b><small>new members</small></div></div>
+        <ol class="proofg-steps">
+          <li><span>🛠</span>Build</li>
+          <li><span>🤖</span>AI runs</li>
+          <li><span>✓</span>You approve</li>
+          <li><span>📈</span>Measure &amp; next</li>
+        </ol>
+        <p>We build the engine and a testing engine. AI runs it. You approve. We look at the results, then move to the next test. Everything points at one goal: 300 new members.</p>
+      </div>
     </figure>
     <p class="badge-end">One brain runs all of it, and that's what we build for ALIVE.</p>
   </div>
@@ -758,7 +780,30 @@ html.enh .ends:not(.in) .end{opacity:0;transform:translateY(14px)}
 .bcard ul{margin:0;padding:0;list-style:none}
 .bcard li{position:relative;padding-left:12px;margin:0 0 5px;color:#cfd3d8;font-size:12.5px;line-height:1.4}
 .bcard li:before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--live)}
-.proofvid{margin:16px auto 0;max-width:900px;min-width:0}
+.proofvid{margin:16px auto 0;max-width:100%;min-width:0}
+.proofg-sub{margin:2px 0 0;color:var(--mut);font-size:13px;line-height:1.35;font-weight:500}
+.proofg-line{margin:12px 0;font-size:16.5px;line-height:1.4;font-weight:700;letter-spacing:-.2px;max-width:40em}
+.proofg{display:grid;gap:10px;min-width:0}
+.proofg-shot{display:block;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:zoom-in;min-width:0}
+.proofg-shot[hidden],.proofg[hidden]{display:none !important}
+.proofg-shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(61,220,132,.35);background:#07080a}
+.proofg-shot span{display:block;margin-top:6px;color:#cfd3d8;font-size:12.5px;line-height:1.35}
+.proofg-alive{margin-top:14px;padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(15,17,20,.72)}
+.proofg-alive-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.proofg-alive-h>span{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.proofg-300{border:1px solid rgba(255,215,0,.45);border-radius:12px;padding:6px 10px;text-align:center;background:rgba(255,215,0,.06)}
+.proofg-300 b{display:block;font-size:26px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.proofg-300 small{display:block;color:#cfd3d8;font-size:11px;margin-top:2px}
+.proofg-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 8px;padding:0;list-style:none}
+.proofg-steps li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-size:12px;font-weight:700;line-height:1.25;min-width:0}
+.proofg-steps span{display:block;font-size:16px;margin-bottom:4px}
+.proofg-alive p{margin:0;color:#cfd3d8;font-size:13.5px;line-height:1.45}
+.proofg-lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:18px}
+.proofg-lb[hidden]{display:none}
+.proofg-lb img{max-width:min(1200px,96vw);max-height:92vh;width:auto;height:auto;border-radius:12px;border:1px solid rgba(61,220,132,.35)}
+.proofg-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,215,0,.45);background:#111;color:var(--gold);font-size:22px;cursor:pointer}
+@media(min-width:900px){.proofg{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+@media(max-width:700px){.proofg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:10px}.proofg-shot{flex:0 0 100%;scroll-snap-align:start}}
 .proofvid,.proofvid video{opacity:1;transform:none}
 html.enh .proofvid.rv:not(.in),html.enh .proofvid .rv:not(.in){opacity:1;transform:none}
 .proofvid-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -1395,7 +1440,7 @@ function scrollToId(id){
   });
 }
 function placePills(){
-  const v=document.querySelector('#proof-video video');
+  const v=document.querySelector('#proof-video .proofg, #proof-video video');
   let extra=0;
   if(v){const r=v.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>innerHeight-130)extra=64;}
   const hint=$('#swipe-hint'),resume=$('#resume-tour');
@@ -1596,7 +1641,7 @@ addEventListener('touchmove',e=>{
   const dy=Math.abs(e.touches[0].clientY-touchY);
   if(dy<14)return;
   hideHint();
-  if(e.target.closest&&e.target.closest('#resume-tour,#swipe-hint,.player,#jplay,video'))return;
+  if(e.target.closest&&e.target.closest('#resume-tour,#swipe-hint,.player,#jplay,#proof-video,.proofg-lb,video'))return;
   if(touring)holdTour();
 },{passive:true});
 addEventListener('wheel',e=>{
@@ -1629,5 +1674,33 @@ try{
   }
 }catch(e){revealAll();}
 frameReady();
+</script>
+<div class="proofg-lb" id="proofg-lb" hidden><button type="button" class="proofg-x" aria-label="Close">×</button><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('proofg-lb');
+  if(!lb)return;
+  var big=lb.querySelector('img');
+  var gal=document.getElementById('proofg');
+  function close(){lb.hidden=true;big.removeAttribute('src');}
+  if(gal)gal.addEventListener('click',function(e){
+    var b=e.target.closest('.proofg-shot');
+    if(!b)return;
+    var im=b.querySelector('img');
+    if(!im||!im.naturalWidth)return;
+    big.src=b.getAttribute('data-full');
+    big.alt=im.alt||'';
+    lb.hidden=false;
+  });
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  var pending=document.querySelectorAll('.proofg-shot img').length;
+  function settle(){pending--;if(pending<=0&&gal&&[...gal.children].every(function(c){return c.hidden;}))gal.hidden=true;}
+  document.querySelectorAll('.proofg-shot img').forEach(function(img){
+    function hide(){var s=img.closest('.proofg-shot');if(s)s.hidden=true;settle();}
+    if(img.complete&&!img.naturalWidth)hide();
+    else{img.addEventListener('error',hide);img.addEventListener('load',settle);}
+  });
+})();
 </script>
 </body></html>

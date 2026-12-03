@@ -136,8 +136,9 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 @media(max-width:1100px){.hero,.brainwrap{grid-template-columns:1fr}.flow1{grid-template-columns:repeat(4,1fr)}.tlm{grid-template-columns:1fr}.hero h1{font-size:32px}.f1:after{display:none}}
 </style></head><body><canvas id="stars"></canvas><div class="wrap">
 <header>
+  <nav class="mininav" aria-label="Pages"><a href="index.html">Page one</a><span>·</span><a href="plan.html" class="on">The plan</a></nav>
   <div class="brand"><span class="inf">INFINITE AI</span><span class="x">×</span><img src="alive-white.png" alt="ALIVE"><span class="pill theirs">ALIVE's own</span><span class="fm">Force Multiplier</span></div>
-  <nav class="topnav"><a href="index.html">Dashboard</a><a href="plan.html" class="on">The Plan</a><a href="package.html">The Package</a></nav>
+  <nav class="topnav"><a href="index.html" id="open-dashboard">Dashboard</a><a href="plan.html" class="on">The Plan</a><a href="package.html">The Package</a></nav>
   <div class="player"><button class="play" id="play" aria-label="Play walkthrough">▶</button><div><b>Play the 5-minute walkthrough</b><small id="pstate">Narrated tour of this page</small></div></div>
 </header>
 
@@ -266,7 +267,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
       <p class="lede" style="font-size:12.5px;margin:-4px 0 10px">Options, not a to-do list. Swarm agents test each one: is it viable, is it worth trying, what would it bring in? Just because we can cold call doesn't mean we should. But nothing stays hidden, because the one we never looked at could be the one that triples sales.</p>
       <div class="pillars">
         <div class="pl"><span class="ic">🎯</span><div><b>Paid ads</b><small>Meta, Google, TikTok, geo-targeted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
-        <div class="pl"><span class="ic">🎬</span><div><b>Video creative</b><small>Fresh ads every month, 3 studios</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl" id="pillar-video"><span class="ic">🎬</span><div><b>Video creative</b><small>Fresh ads every month, 3 studios</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="pl"><span class="ic">📱</span><div><b>Organic social</b><small>Weekly posts on 4–5 channels, boosted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="pl"><span class="ic">✉️</span><div><b>Cold email</b><small>Local businesses, ring by ring</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="pl"><span class="ic">📬</span><div><b>Direct mail</b><small>Neighbor-perk postcards, EDDM</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
@@ -397,7 +398,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
     <h4>The 90-Day Growth Build Partnership. <span>Fractional CAIO.</span></h4>
     <p>You asked for someone who takes responsibility and figures it out. For 90 days, Chase is your force multiplier and strong number two: he finds every pillar, builds the engine, and helps launch the campaigns. He brings voice agents and systems he has already built and proven, so there's no learning curve. Your team owns running each channel and decides what to do next. Results are measured by both of us, on the same board. Every major decision stays with you, the owner.</p>
     <div class="role"><span style="border-color:rgba(255,215,0,.5);color:var(--gold)">Force multiplier</span><span>Growth partner</span><span>AI architect</span><span>Fractional CAIO</span><span>Creative engine</span></div>
-    <div class="pay">
+    <div class="pay" id="pay">
       <div class="mo"><span class="m">MONTH 1 · MAP + SCAFFOLD</span><div class="a">$10,000</div><small>Every pillar found and scored. Agents, data, first creative and campaigns built.</small><i style="width:100%"></i></div>
       <div class="mo"><span class="m">MONTH 2 · BUILD + LAUNCH</span><div class="a">$10,000</div><small>Pillars go live one by one and get stacked on each other.</small><i style="width:100%"></i></div>
       <div class="mo"><span class="m">MONTH 3 · TUNE + HAND OFF</span><div class="a">$5,000</div><small>Cut what's weak, double what works, playbooks written.</small><i style="width:50%"></i></div>
@@ -407,7 +408,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <div class="pp">
     <div class="sec-t">How we work</div>
     <div class="terms">
-      <div class="tm"><span>🗓️</span><div><b>One weekly meeting.</b> Chase sends the agenda ahead. You approve the build list.</div></div>
+      <div class="tm" id="how-we-work"><span>🗓️</span><div><b>At least one weekly meeting.</b> Chase sends the agenda ahead. You approve the build list. Early on, two or three in a week when we need them.</div></div>
       <div class="tm"><span>📊</span><div><b>One weekly scorecard.</b> What's running, what it cost, and what it brought in.</div></div>
       <div class="tm"><span>⏱️</span><div><b>Up to 12 focused hours a week</b> of hands-on work with your team.</div></div>
       <div class="tm"><span>💳</span><div><b>Ad spend and tools</b> (postage, inboxes, phone minutes) run on ALIVE's own accounts, billed to you directly.</div></div>
@@ -418,7 +419,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 </div>
 
   <div class="sec-t" style="margin-top:20px">The engine at day 90 · built into ALIVE's stack, all on one board</div>
-  <div class="ends eng">
+  <div class="ends eng" id="engine">
     <div class="end"><b>📬 Mailer system</b>Picks the photos and offer, builds the postcard, sends on your approval</div>
     <div class="end"><b>✉️ Cold email</b>Inboxes always warming, separate angles for each area and audience</div>
     <div class="end"><b>🎯 Intent targeting</b>Hashed (SHA-256) audiences of people near each studio showing yoga and fitness intent</div>
@@ -463,15 +464,81 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   </div>
 </section>
 
-<section class="why" id="why-price">
+<section class="close" id="close">
   <h2>Why it's priced this way</h2>
-  <p>This is the minimum I can do it right for. The first stretch is the heavy lift: laying the infrastructure, the thought and the testing. I've built this many times across voice AI, text AI and video, so you skip the guessing. I'm the second floodgate you add on. Results build as the system lands, and I'll likely save you 150+ hours of your own time doing it.</p>
+  <article class="beat" id="close-pay">
+    <h3>What you're paying for</h3>
+    <p>You're paying for the pillars, and for every experiment and every combination we try. We track it and measure it. That work becomes the plan we keep running.</p>
+  </article>
+  <article class="beat" id="close-scale">
+    <h3>We've done this at scale</h3>
+    <p>We've run outbound at scale in solar, legal, solar-contract exits, merchant cash advance, SBA loans, accounting, and precious metals. That included full voice AI, inbound and outbound.</p>
+    <p>Every conversation is judged, parsed, and sorted, and the lead moves to the exact stage. If someone asks for a follow-up or more info, the next texts, emails, calls, coupons, and tasks start.</p>
+  </article>
+  <article class="beat" id="close-lift">
+    <h3>The heavy lift is up front</h3>
+    <p>I know the effort, because we've done it. The hard part is at the start: understanding your business, building the partnership, and looking hard at what's already there.</p>
+  </article>
+  <article class="beat" id="close-meet">
+    <h3>How we meet</h3>
+    <p>At least one meeting a week. Two or three when we need them, especially early, while we're building this together.</p>
+  </article>
+  <article class="beat" id="close-week">
+    <h3>Week one</h3>
+    <p>Week one is layer one of force multiplying. We find the trash we can turn into cash, spot the systems that already work and can be tightened, and point all of it at 300 new members.</p>
+  </article>
+  <article class="beat" id="close-price">
+    <h3>The price</h3>
+    <p>This is the lowest I can charge. Honestly, I'd like to charge a lot more for something like this, as long as we stay in scope.</p>
+    <p>Normally I only take on this kind of work when there's a lot of upside left on the table, and I keep earning from the results on top of the fee. This deal has none of that. No bonus, no revenue share, and nothing per member.</p>
+  </article>
+  <article class="beat" id="close-roles">
+    <h3>Who owns what</h3>
+    <p>You own the outcomes and the responsibility. I help create those outcomes, and I find better ones faster and easier. I own the execution of what we build. The final call stays with you.</p>
+  </article>
+  <article class="beat" id="close-not">
+    <h3>What this is not</h3>
+    <p>This is not me running your whole marketing team. That would be more like $10,000 a month, or about $3,000 a location, and it's hard to know where it would end. That's why this is a fixed 90-day build.</p>
+  </article>
+  <article class="beat" id="close-wrap">
+    <h3>What you get in me</h3>
+    <p>Think of it as a fractional Chief AI Officer, or an AI architect, with you as the CEO beside me. What I'm good at is seeing problems other people miss, finding answers fast, scaling quickly, and changing course fast.</p>
+    <p>For me to put my full attention on ALIVE for 90 days, this is what it looks like. At the end of the day, it's a hefty AI consulting and build package.</p>
+  </article>
+  <article class="beat" id="close-own">
+    <h3>You own all of it</h3>
+    <p class="final-line">This will be the first time I've built something where, no matter what happens, you own all of it.</p>
+  </article>
+  <div class="thanks" id="thanks">
+    <p>Brandon, thank you for the chance to look at your project. If you'd rather not move forward, take any of these ideas and run with them. I'm happy to hear a no.</p>
+    <div class="sign"><div><b>Chase Fowler</b><small>Infinite AI</small></div><span class="pill made">Made by Infinite AI</span></div>
+  </div>
 </section>
-
-<div class="thanks" id="thanks">
-  <p>Brandon, thank you for the opportunity to look at your project. If you'd rather not move forward, take any of these ideas and run with them. Happy to hear a no.</p>
-  <div class="sign"><b>— Chase</b><span class="pill made">Made by Infinite AI</span></div>
+<div id="explore" class="explore" hidden>
+  <div class="explore-card" id="how-to-explore" role="dialog" aria-labelledby="explore-title">
+    <h2 id="explore-title">How to explore</h2>
+    <ol>
+      <li><b>1</b><span>Tap Page one to go back to the demo.</span></li>
+      <li><b>2</b><span>Tap the Dashboard button to open the live mock-up.</span></li>
+      <li><b>3</b><span>Replay the tour anytime.</span></li>
+    </ol>
+    <div class="explore-actions">
+      <a id="explore-open" href="index.html?show=dashboard">Open page one</a>
+      <button type="button" id="explore-replay">Replay tour</button>
+      <button type="button" id="explore-close">Close</button>
+    </div>
+  </div>
 </div>
+<div id="demo-overlay" hidden>
+  <span class="tag dm demo-tag">DEMO · mock-up</span>
+  <div class="demo-stage">
+    <iframe id="demo-frame" title="Page one"></iframe>
+  </div>
+</div>
+<div class="demo-cursor" id="demo-cursor" hidden></div>
+<div class="demo-ring" id="demo-ring" hidden></div>
+<button type="button" id="swipe-hint" class="hint-pill"><i class="chev" aria-hidden="true"></i><span>Swipe up</span></button>
+<button type="button" id="resume-tour" class="resume-pill" hidden><i class="chev" aria-hidden="true"></i><span>Resume tour</span></button>
 <div class="cc" id="cc"><span class="k" id="cck">WALKTHROUGH</span><span id="cct"></span><div class="bar"><i id="ccb"></i></div></div>
 <footer style="margin-top:20px;color:var(--mut);font-size:11px;line-height:1.6">REAL: the Las Colinas business scrape counts. DEMO and CONCEPT: the sends, swarm verdicts, Jamie's call and the brain map illustrate the plan. Nothing has been sent. Built by Infinite AI · myinfinite.ai</footer>
 </div>
@@ -541,8 +608,14 @@ html.enh .proofvid.rv:not(.in),html.enh .proofvid .rv:not(.in){opacity:1;transfo
 .badge-end{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.35);color:#d9f5e5;font-size:14px;line-height:1.45}
 .badge-end{font-weight:600}
 .tag.proposal{background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.4)}
-.next,.why{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
-.next h2,.why h2{margin:0;font-size:24px;letter-spacing:-.4px}
+.next,.close{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 28px}
+.next h2,.close h2{margin:0;font-size:24px;letter-spacing:-.4px}
+.close{margin-bottom:36px}
+.beat{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);min-width:0}
+.beat h3{margin:0 0 6px;font-size:15px;color:var(--gold);font-weight:700;letter-spacing:-.2px}
+.beat p{margin:0 0 8px;color:#cfd3d8;font-size:14.5px;line-height:1.55}
+.beat p:last-child{margin-bottom:0}
+.final-line{color:#fff;font-size:17px;line-height:1.45;font-weight:600}
 .next-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .next-intro,.why p{color:#cfd3d8;font-size:14.5px;line-height:1.55;margin:10px 0 0;max-width:820px}
 .next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -557,10 +630,42 @@ html.enh .proofvid.rv:not(.in),html.enh .proofvid .rv:not(.in){opacity:1;transfo
 .ways-k{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);font-weight:700}
 .ways-pills{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .ways-pills span{font-size:12px;line-height:1.35;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 10px;color:#dfe3e7}
-.thanks{text-align:center;margin:26px auto 4px;max-width:680px;padding:8px 12px 0}
-.thanks p{margin:0 0 12px;color:#eef0f2;font-size:16px;line-height:1.55}
-.sign{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-.sign b{color:var(--gold);font-size:16px;font-weight:700}
+.thanks{text-align:center;margin:28px auto 8px;max-width:640px;padding:18px 8px 12px}
+.thanks p{margin:0 0 14px;color:#eef0f2;font-size:16px;line-height:1.55}
+.sign{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.sign b{color:var(--gold);font-size:18px;font-weight:700;display:block}
+.sign small{display:block;color:var(--mut);font-size:12px;letter-spacing:.4px;margin-top:2px}
+.mininav{flex:1 0 100%;display:flex;justify-content:center;align-items:center;gap:8px;order:-1;padding:2px 0 4px;font-size:12px;font-weight:700}
+.mininav a{color:var(--mut);text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+.mininav a.on{color:#fff;background:rgba(30,95,59,.45);border-color:rgba(61,220,132,.45)}
+header{padding-top:env(safe-area-inset-top)}
+.explore{position:fixed;inset:0;z-index:50;background:rgba(7,8,10,.72);display:grid;place-items:center;padding:18px}
+.explore[hidden]{display:none}
+.explore-card{width:min(440px,100%);background:#0f1114;border:1px solid rgba(255,215,0,.45);border-radius:18px;padding:18px 16px 16px;box-shadow:0 20px 60px -24px #000}
+.explore-card h2{margin:0 0 12px;font-size:20px;letter-spacing:-.3px}
+.explore-card ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.explore-card li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;color:#e7ebef;font-size:14px;line-height:1.35}
+.explore-card li b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,215,0,.15);color:#FFD700;font-size:13px}
+.explore-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.explore-actions button,.explore-actions a{font-family:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:10px 12px;text-decoration:none}
+.explore-actions a{background:linear-gradient(180deg,#2a7a4c,#1E5F3B);color:#fff;border:1px solid rgba(61,220,132,.4)}
+.explore-actions button{background:transparent;color:#FFD700;border:1px solid rgba(255,215,0,.45);cursor:pointer}
+#demo-overlay{position:fixed;inset:0;z-index:45;background:#07080a;display:flex;flex-direction:column}
+#demo-overlay[hidden]{visibility:hidden;pointer-events:none}
+.demo-tag{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:3}
+.demo-stage{flex:1;position:relative;overflow:hidden}
+#demo-frame{width:100%;height:100%;border:0;background:#07080a;transform-origin:center center}
+.demo-cursor{position:fixed;z-index:48;width:18px;height:18px;margin-left:-2px;pointer-events:none;background:linear-gradient(135deg,#fff,#FFD700);clip-path:polygon(0 0,100% 55%,55% 62%,68% 100%,40% 68%,0 78%)}
+.demo-ring{position:fixed;z-index:47;width:54px;height:54px;border-radius:50%;border:2px solid #FFD700;pointer-events:none;box-shadow:0 0 0 0 rgba(255,215,0,.6);animation:pillglow 1.1s ease-in-out infinite}
+.demo-hot{outline:2px solid #FFD700 !important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,215,0,.22);}
+.hint-pill,.resume-pill{position:fixed;left:50%;z-index:35;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:1px solid rgba(255,215,0,.55);background:rgba(7,8,10,.88);color:var(--gold);font-family:inherit;font-weight:700;letter-spacing:.3px;border-radius:999px;padding:8px 14px;cursor:pointer;bottom:calc(16px + env(safe-area-inset-bottom));box-shadow:0 0 0 0 rgba(255,215,0,.45);backdrop-filter:blur(8px)}
+.resume-pill{animation:pillglow 1.6s ease-in-out infinite;font-size:14px}
+.hint-pill{font-size:12px;color:#e7c84a;opacity:.9}
+.hint-pill[hidden],.resume-pill[hidden]{display:none}
+.hint-pill.lift,.resume-pill.lift{bottom:calc(78px + env(safe-area-inset-bottom))}
+.chev{width:9px;height:9px;border-right:2px solid #FFD700;border-bottom:2px solid #FFD700;transform:rotate(225deg);display:inline-block;animation:chevp 1.3s ease-in-out infinite}
+@keyframes chevp{50%{transform:rotate(225deg) translate(2px,2px);opacity:.45}}
+@keyframes pillglow{50%{box-shadow:0 0 18px 2px rgba(255,215,0,.45)}}
 @media(max-width:1100px){.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.next-grid{grid-template-columns:1fr}}
 @media(max-width:700px){
   .wrap{padding:14px 14px 32px}
@@ -576,8 +681,9 @@ html.enh .proofvid.rv:not(.in),html.enh .proofvid .rv:not(.in){opacity:1;transfo
   .cc{font-size:14.5px;padding:12px 14px;width:calc(100% - 20px);bottom:10px}
   .hero h1{font-size:28px;letter-spacing:-.6px}
   .studios figure{min-height:150px}
-  .dlv h2,.badge-h h2,.next h2,.why h2{font-size:22px}
-  .next,.why{padding:14px}
+  .dlv h2,.badge-h h2,.next h2,.close h2{font-size:22px}
+  .close{padding:14px 14px 32px}
+  .next,.close{padding:14px 14px 32px}
   .next-grid{grid-template-columns:1fr}
   .badge{padding:12px}
   .badge-h{flex-wrap:wrap;align-items:flex-start}
@@ -595,7 +701,7 @@ const $=s=>document.querySelector(s);
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- page one flow ---------- */
 const F=[["📡","Homing beacon","Locks onto the area around the studio","217 found"],["🔎","Skip trace","Owner name and mailing address","216 valid"],["✉️","Find email","Work email for the decision maker","55 emails"],["#️⃣","SHA-256 match","Hashed so ads can find them too","ad audience"],["📱","Find socials","Instagram, Facebook, LinkedIn","profiles"],["❤️","Like + follow","A friendly first touch","day 1"],["📧","Cold email","Short series, free team class","day 3"],["📬","Postcard","Neighbor-perk mailer, you approve","day 5"],["🚪","Door knock","Later, one or two people part time","optional"],["📞","Jamie calls","Two weeks later: did you get it?","day 14"]];
-const fl=$('#flow1');F.forEach((f,i)=>{fl.insertAdjacentHTML('beforeend',`<div class="f1" id="f${i}"><span class="e">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small><span class="n"></span></div>`)});
+const fl=$('#flow1');F.forEach((f,i)=>{const fid=i===0?'pillar-scrape':'f'+i;fl.insertAdjacentHTML('beforeend',`<div class="f1" id="${fid}"><span class="e">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small><span class="n"></span></div>`)});
 let fi=0;
 function flowStep(){const els=[...document.querySelectorAll('.f1')];if(fi===0)els.forEach(e=>{e.classList.remove('on','done');e.querySelector('.n').textContent=''});if(fi>0&&els[fi-1])els[fi-1].classList.replace('on','done');if(fi<els.length){els[fi].classList.add('on');els[fi].querySelector('.n').textContent=F[fi][3]}fi=(fi+1)%(els.length+2)}
 if(REDUCE){document.querySelectorAll('.f1').forEach((e,i)=>{e.classList.add('done');e.querySelector('.n').textContent=F[i][3];});}
@@ -718,14 +824,14 @@ const TOUR=[
 ['s-jamie','THE DISRUPTOR',"And this is Jamie, the AI assistant who makes that two week call. She tells them she's an AI, she's local, and she has one job, getting their team a free class. Book with code Jamie, and she gets a bonus toward her vacation. Every booking is tracked."],
 ['s-90','THE NINETY DAYS',"Month one, we find and score everything and build the scaffolding. Month two, the top three pillars go live and get stacked on each other. Month three, we tune, add the next pillar, and hand you the playbooks."],
 ['deliverable','WHAT YOU GET',"You end up with the whole engine in your own stack, on one board. Cold email, mailers, intent ads, social listening, inbound and outbound voice agents, a website widget, fresh video, and a brain checking the pulse every day."],
-['proposal','THE PROPOSAL',"The proposal is a ninety day growth build partnership. Ten thousand, ten thousand, and five. One weekly meeting, one weekly scorecard. You make every major decision. You own what we build. At day ninety, the numbers decide what's next. That's the plan."]];
+['proposal','THE PROPOSAL',"The proposal is a ninety day growth build partnership. Ten thousand, ten thousand, and five. At least one weekly meeting, one weekly scorecard. You make every major decision. You own what we build. At day ninety, the numbers decide what's next. That's the plan."]];
 const CLIP_ORDER=[
  {file:'tour-1',scene:0},{file:'tour-2',scene:1},{file:'tour-3',scene:2},{file:'tour-4',scene:3},
  {file:'jamie',scene:3,jamie:true},
  {file:'tour-5',scene:4},{file:'tour-6',scene:5},{file:'tour-7',scene:6}
 ];
 const clips={};
-let token=0,touring=false,jBusy=false,lastScene=null,audioEl=null,actx=null,analyser=null,waveRAF=0,waveOn=false;
+let token=0,touring=false,jBusy=false,lastScene=null,audioEl=null,audioB=null,hot=0,actx=null,analyser=null,waveRAF=0,waveOn=false;
 
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
 function stripTags(s){return String(s).replace(/\[[^\]]*\]/g,' ');}
@@ -808,22 +914,35 @@ async function loadClip(name){
 async function armSilence(){
   if(!('serviceWorker' in navigator))return false;
   try{
-    await navigator.serviceWorker.register('sw.js');
-    await navigator.serviceWorker.ready;
-    if(navigator.serviceWorker.controller)return true;
-    await new Promise(resolve=>{
-      const to=setTimeout(resolve,3000);
+    const switched=new Promise(resolve=>{
+      const to=setTimeout(resolve,4000);
       navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(to);resolve();},{once:true});
     });
+    const reg=await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    if(navigator.serviceWorker.controller&&!reg.installing&&!reg.waiting)return true;
+    await switched;
     return !!navigator.serviceWorker.controller;
   }catch(e){return false;}
 }
+const CLIP_FILES=['tour-1','tour-2','tour-3','tour-4','tour-5','tour-6','tour-7','jamie','tour-demo-1','tour-demo-2','tour-demo-3','tour-demo-4','tour-demo-5','tour-demo-6','tour-demo2-1','tour-demo2-2','tour-demo2-3','tour-demo2-4','tour-demo2-5','tour-outro-nav'];
 function preload(){
-  return Promise.all(['tour-1','tour-2','tour-3','tour-4','tour-5','tour-6','tour-7','jamie'].map(async name=>{clips[name]=await loadClip(name);}));
+  return Promise.all(CLIP_FILES.map(async name=>{clips[name]=await loadClip(name);}));
 }
-const preloadP=armSilence().then(preload);
+const DETOURS=[
+  {id:'scrape',anchor:'pillar-scrape',clip:'tour-2',split:2.86,resume:5.10,beats:'audio/beats.json',audio:['tour-demo-1','tour-demo-2','tour-demo-3','tour-demo-4','tour-demo-5','tour-demo-6']},
+  {id:'video',anchor:'pillar-video',clip:'tour-3',split:6.14,resume:6.14,beats:'audio/beats-demo2.json',audio:['tour-demo2-1','tour-demo2-2','tour-demo2-3','tour-demo2-4','tour-demo2-5']}
+];
+function loadBeats(){
+  return Promise.all(DETOURS.map(async d=>{
+    try{const r=await fetch(d.beats);if(!r||!r.ok||r.status===204)return;const data=await r.json();d._beats=data.beats||[];}catch(e){}
+  }));
+}
+const preloadP=armSilence().then(()=>Promise.all([preload(),loadBeats()]));
 
-function ensureAudio(){if(!audioEl){audioEl=new Audio();audioEl.preload='auto';}return audioEl;}
+function makeAudio(id){const el=document.createElement('audio');el.id=id;el.preload='auto';el.setAttribute('playsinline','');el.style.display='none';document.body.appendChild(el);return el;}
+function ensureAudio(){if(!audioEl)audioEl=makeAudio('tour-audio');if(!audioB)audioB=makeAudio('tour-audio-b');return audioEl;}
+function audios(){ensureAudio();return [audioEl,audioB];}
 function ensureGraph(){
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return null;
@@ -832,9 +951,12 @@ function ensureGraph(){
     analyser=actx.createAnalyser();
     analyser.fftSize=128;
     analyser.smoothingTimeConstant=0.72;
-    const src=actx.createMediaElementSource(ensureAudio());
-    src.connect(analyser);analyser.connect(actx.destination);
+    analyser.connect(actx.destination);
   }
+  audios().forEach(el=>{
+    if(el._wired)return;
+    try{const src=actx.createMediaElementSource(el);src.connect(analyser);el._wired=true;}catch(e){}
+  });
   if(actx.state==='suspended')actx.resume();
   return analyser;
 }
@@ -852,34 +974,298 @@ function startWave(my){
 }
 function stopWave(){waveOn=false;cancelAnimationFrame(waveRAF);resetWave();}
 function wait(ms,my){return new Promise(r=>setTimeout(()=>r(my===token),ms));}
-function playClip(name,my,onFrame){
+function syncRate(){
+  const rate=(audioEl&&audioEl.playbackRate)||1;
+  if(audioB&&Math.abs(audioB.playbackRate-rate)>0.01)audioB.playbackRate=rate;
+}
+function seekTo(el,at){
+  at=at||0;
+  if(Math.abs((el.currentTime||0)-at)<0.04)return Promise.resolve();
+  return new Promise(res=>{
+    let done=false;
+    const fin=()=>{if(done)return;done=true;el.removeEventListener('seeked',fin);res();};
+    el.addEventListener('seeked',fin);
+    try{el.currentTime=at;}catch(e){fin();}
+    setTimeout(fin,900);
+  });
+}
+function prime(el,name,at){
+  const clip=clips[name];
+  if(!clip||!el)return Promise.resolve(false);
+  ensureGraph();
+  const after=()=>seekTo(el,at||0).then(()=>true);
+  if(el.src!==clip.url){
+    return new Promise(res=>{
+      const fin=()=>after().then(()=>res(true),()=>res(false));
+      el.addEventListener('loadedmetadata',fin,{once:true});
+      el.src=clip.url;
+      setTimeout(()=>res(false),2500);
+    });
+  }
+  return after();
+}
+function playClip(name,my,onFrame){return playSegment(name,my,0,Infinity,onFrame);}
+function playSegment(name,my,from,until,onFrame,nextName,nextAt){
   return new Promise(resolve=>{
     const clip=clips[name];
     if(!clip){resolve('missing');return;}
-    const el=ensureAudio();
-    ensureGraph();
     let settled=false;
-    const finish=why=>{if(settled)return;settled=true;el.removeEventListener('ended',onEnd);el.removeEventListener('error',onErr);resolve(why);};
-    const onEnd=()=>finish('ended');
-    const onErr=()=>finish('error');
-    const tick=()=>{
-      if(my!==token){try{el.pause();}catch(e){}finish('stopped');return;}
-      if(el.ended){if(onFrame)onFrame(el.duration||el.currentTime||0,el.duration||0);finish('ended');return;}
-      if(onFrame)onFrame(el.currentTime||0,el.duration||0);
-      requestAnimationFrame(tick);
-    };
-    el.addEventListener('ended',onEnd);
-    el.addEventListener('error',onErr);
-    el.src=clip.url;
-    el.play().then(()=>{if(my!==token){el.pause();finish('stopped');return;}requestAnimationFrame(tick);}).catch(()=>finish('blocked'));
+    const finish=why=>{if(settled)return;settled=true;resolve(why);};
+    (async()=>{
+      try{
+        ensureGraph();
+        const pair=audios();
+        const el=pair[hot];
+        const nxt=pair[1-hot];
+        syncRate();
+        if(nextName&&clips[nextName])prime(nxt,nextName,nextAt||0);
+        const rolling=el.src===clip.url&&!el.ended&&(from||0)===0&&(el.currentTime||0)>0.02;
+        if(!rolling){
+          await prime(el,name,from||0);
+          if(my!==token){finish('stopped');return;}
+          try{await el.play();}catch(e){if(!userHold){finish('blocked');return;}}
+        }
+        syncRate();
+        const tick=()=>{
+          if(settled)return;
+          if(my!==token){try{el.pause();}catch(e){}finish('stopped');return;}
+          syncRate();
+          if(userHold){if(!el.paused)el.pause();requestAnimationFrame(tick);return;}
+          if(el.paused&&!el.ended){el.play().catch(()=>{});requestAnimationFrame(tick);return;}
+          const t=el.currentTime||0;
+          const dur=el.duration;
+          if(onFrame)onFrame(t,dur);
+          const endAt=isFinite(until)?until:(isFinite(dur)?dur:1e9);
+          if(el.ended||(isFinite(endAt)&&t+0.03>=endAt)){
+            try{el.pause();}catch(e){}
+            if(nextName&&clips[nextName]&&nxt.src===clips[nextName].url)hot=1-hot;
+            finish('ended');
+            return;
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }catch(e){finish('error');}
+    })();
   });
+}
+const SCROLL_CUES={
+  'tour-2':[['locks onto','pillar-scrape'],['skip traces','f1'],['finds their email','f2'],['like on social','f5'],['postcard','f7'],['knock on','f8'],['friendly call','f9']],
+  'tour-3':[['video','pillar-video'],['swarm agents','swarm'],['green is','s-brain']],
+  'tour-5':[['month one','m1'],['month two','m2'],['month three','m3']],
+  'tour-6':[['one board','engine'],['fresh video','proof-video'],['a brain','engine']],
+  'tour-7':[['ten thousand','pay'],['weekly meeting','how-we-work'],['you own','how-we-work'],['day ninety','after90'],["that's the plan",'close']]
+};
+let userHold=false,scrollAnim=0,scrollGen=0,activeCues=[],cueIdx=0,currentTarget=null,hintGone=false,detourLock=false,detourSaved=0;
+function wordKey(w){return String(w||'').toLowerCase().replace(/[^a-z0-9']/g,'');}
+function cueTime(words,phrase){
+  const parts=phrase.toLowerCase().split(/\s+/).map(wordKey).filter(Boolean);
+  const ws=(words||[]).map(w=>wordKey(w.text));
+  for(let i=0;i<=ws.length-parts.length;i++){
+    if(parts.every((p,k)=>ws[i+k]===p))return words[i].start;
+  }
+  return null;
+}
+function armCues(file,from){
+  const words=(clips[file]&&clips[file].words)||[];
+  const min=from==null?-1:from-0.05;
+  activeCues=(SCROLL_CUES[file]||[]).map(([phrase,id])=>({id,t:cueTime(words,phrase)})).filter(c=>c.t!=null&&c.t>=min).sort((a,b)=>a.t-b.t);
+  cueIdx=0;
+}
+function followCues(file,t){
+  while(cueIdx<activeCues.length&&t+0.08>=activeCues[cueIdx].t){scrollToId(activeCues[cueIdx].id);cueIdx++;}
+}
+function detourReady(d){return !!(d&&d._beats&&d._beats.length&&d.audio.every(n=>clips[n]));}
+function q(root,sel){try{return root?root.querySelector(sel):null;}catch(e){return null;}}
+function frameDoc(){const f=$('#demo-frame');try{return f&&f.contentDocument;}catch(e){return null;}}
+function prepFrame(){
+  const doc=frameDoc();
+  if(!doc||!doc.head||doc.getElementById('demo-hot-style'))return;
+  const st=doc.createElement('style');
+  st.id='demo-hot-style';
+  st.textContent='.demo-hot{outline:2px solid #FFD700 !important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,215,0,.25);}';
+  doc.head.appendChild(st);
+}
+function frameReady(){
+  const frame=$('#demo-frame');
+  if(!frame)return Promise.resolve();
+  if(frame.dataset.ready==='1'&&frameDoc()&&frameDoc().getElementById('pack-vids')){prepFrame();return Promise.resolve();}
+  if(!frame.getAttribute('src'))frame.src='index.html?embed=1';
+  return new Promise(res=>{
+    const done=()=>{frame.dataset.ready='1';prepFrame();res();};
+    const doc=frameDoc();
+    if(doc&&doc.readyState==='complete'&&doc.getElementById('pack-vids')){done();return;}
+    frame.addEventListener('load',done,{once:true});
+    setTimeout(done,5000);
+  });
+}
+function clearHot(){
+  document.querySelectorAll('.demo-hot').forEach(n=>n.classList.remove('demo-hot'));
+  const doc=frameDoc();
+  if(doc)doc.querySelectorAll('.demo-hot').forEach(n=>n.classList.remove('demo-hot'));
+  const c=$('#demo-cursor'),r=$('#demo-ring');
+  if(c)c.hidden=true;
+  if(r)r.hidden=true;
+}
+function placeCursor(el,frame){
+  const c=$('#demo-cursor'),ring=$('#demo-ring');
+  if(!el||!c||!ring)return;
+  const er=el.getBoundingClientRect();
+  const origin=frame?frame.getBoundingClientRect():{left:0,top:0};
+  const x=origin.left+er.left+Math.min(Math.max(er.width*0.28,12),120);
+  const y=origin.top+er.top+Math.min(Math.max(er.height*0.35,10),80);
+  c.hidden=false;ring.hidden=false;
+  c.style.left=x+'px';c.style.top=y+'px';
+  ring.style.left=(x-27)+'px';ring.style.top=(y-27)+'px';
+}
+function showBeat(sels){
+  clearHot();
+  const doc=frameDoc();
+  const frame=$('#demo-frame');
+  const overlay=$('#demo-overlay');
+  const primary=sels[0];
+  const inFrame=q(doc,primary);
+  const inParent=q(document,primary);
+  if(!inFrame&&inParent){
+    if(overlay)overlay.hidden=true;
+    sels.forEach(sel=>{const el=q(document,sel);if(el)el.classList.add('demo-hot');});
+    const sc=document.scrollingElement||document.documentElement;
+    sc.style.scrollBehavior='auto';
+    sc.scrollTop=Math.max(0,inParent.getBoundingClientRect().top+window.scrollY-80);
+    placeCursor(inParent,null);
+    return {where:'plan',opened:false};
+  }
+  if(overlay)overlay.hidden=false;
+  const saved=window.scrollY;
+  sels.forEach(sel=>{const el=q(doc,sel);if(el)el.classList.add('demo-hot');});
+  if(inFrame){
+    inFrame.scrollIntoView({block:'center',behavior:'auto'});
+    window.scrollTo(0,saved);
+    placeCursor(inFrame,frame);
+  }
+  return {where:'page',opened:true};
+}
+function endOverlay(){
+  clearHot();
+  const overlay=$('#demo-overlay');
+  if(overlay)overlay.hidden=true;
+  detourLock=false;
+}
+async function runDetour(d,my){
+  if(!detourReady(d)||my!==token)return false;
+  detourLock=true;
+  if(d.anchor)jumpToId(d.anchor);
+  const saved=window.scrollY;
+  detourSaved=saved;
+  window.__detourLog=window.__detourLog||[];
+  window.__detour={id:d.id,phase:'open',savedY:saved};
+  window.__detourLog.push({id:d.id,phase:'open',savedY:saved,y:saved});
+  await frameReady();
+  if(my!==token){endOverlay();return false;}
+  const beats=d._beats||[];
+  for(let i=0;i<d.audio.length;i++){
+    const name=d.audio[i];
+    const beat=beats.find(b=>b.file===name)||{};
+    const sels=[beat.selector].concat(beat.also||[]).filter(Boolean);
+    const shown=sels.length?showBeat(sels):{where:'none',opened:false};
+    window.__detour={id:d.id,phase:'beat',selector:beat.selector,savedY:saved,where:shown.where};
+    window.__detourLog.push({id:d.id,phase:'beat',selector:beat.selector,selectors:sels,where:shown.where,opened:!!shown.opened,savedY:saved});
+    const next=d.audio[i+1]||d.clip;
+    const nextAt=d.audio[i+1]?0:d.resume;
+    await playSegment(name,my,0,Infinity,(t)=>{
+      const clip=clips[name];
+      if(clip&&clip.words.length)renderCaption(clip.words,t);
+    },next,nextAt);
+    if(my!==token){endOverlay();return false;}
+  }
+  endOverlay();
+  scrollGen++;
+  cancelAnimationFrame(scrollAnim);
+  const sc=document.scrollingElement||document.documentElement;
+  sc.style.scrollBehavior='auto';
+  sc.scrollTop=saved;
+  window.__detour={id:d.id,phase:'back',savedY:saved,returnY:window.scrollY};
+  window.__detourLog.push({id:d.id,phase:'back',savedY:saved,y:window.scrollY});
+  return true;
+}
+function showExplore(){
+  const card=$('#explore');
+  if(card)card.hidden=false;
+}
+function hideExplore(){
+  const card=$('#explore');
+  if(card)card.hidden=true;
+}
+function isIOS(){const ua=navigator.userAgent||'';return /iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function easeTo(y){
+  cancelAnimationFrame(scrollAnim);
+  const gen=scrollGen;
+  const start=window.scrollY,dist=y-start;
+  if(Math.abs(dist)<3){window.scrollTo(0,y);return;}
+  if(REDUCE){window.scrollTo(0,y);return;}
+  const dur=Math.min(850,Math.max(280,Math.abs(dist)*0.4));
+  const t0=performance.now();
+  const step=now=>{
+    if(userHold||gen!==scrollGen)return;
+    const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
+    window.scrollTo(0,start+dist*e);
+    if(k<1)scrollAnim=requestAnimationFrame(step);
+  };
+  scrollAnim=requestAnimationFrame(step);
+}
+function scrollToId(id){
+  if(!id)return;
+  currentTarget=id;
+  if(userHold)return;
+  const gen=++scrollGen;
+  requestAnimationFrame(()=>{
+    if(gen!==scrollGen||userHold)return;
+    const el=document.getElementById(id);
+    if(!el)return;
+    const header=document.querySelector('header');
+    const off=(header?header.offsetHeight:64)+16;
+    const y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-off);
+    if(isIOS()){easeTo(y);return;}
+    const before=window.scrollY;
+    if(REDUCE){window.scrollTo(0,y);return;}
+    window.scrollTo({top:y,behavior:'smooth'});
+    setTimeout(()=>{if(userHold||gen!==scrollGen)return;if(Math.abs(window.scrollY-before)<2&&Math.abs(y-before)>24)easeTo(y);},90);
+  });
+}
+function placePills(){
+  const v=document.querySelector('#proof-video video');
+  let extra=0;
+  if(v){const r=v.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>innerHeight-130)extra=64;}
+  const hint=$('#swipe-hint'),resume=$('#resume-tour');
+  if(hint)hint.style.bottom=`calc(${16+extra}px + env(safe-area-inset-bottom))`;
+  if(resume)resume.style.bottom=`calc(${112+extra}px + env(safe-area-inset-bottom))`;
+}
+function hideHint(){hintGone=true;const h=$('#swipe-hint');if(h)h.hidden=true;}
+function holdTour(){
+  if(!touring||userHold)return;
+  userHold=true;
+  cancelAnimationFrame(scrollAnim);
+  audios().forEach(a=>{try{if(!a.paused)a.pause();}catch(e){}});
+  const pill=$('#resume-tour');
+  if(pill)pill.hidden=false;
+  placePills();
+}
+function resumeTour(){
+  if(!touring)return;
+  userHold=false;
+  const pill=$('#resume-tour');
+  if(pill)pill.hidden=true;
+  if(!detourLock&&currentTarget)scrollToId(currentTarget);
+  const el=audios()[hot];
+  if(el&&el.paused&&!el.ended)el.play().catch(()=>{});
 }
 function focusScene(id){
   const s=document.getElementById(id);
   document.querySelectorAll('.scene').forEach(x=>x.classList.remove('lit'));
   if(!s)return;
   s.classList.add('scene','lit');
-  if(lastScene!==id){s.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});lastScene=id;}
+  lastScene=id;
+  scrollToId(id);
 }
 function setProgress(i,frac){const n=CLIP_ORDER.length;$('#ccb').style.width=((i+Math.max(0,Math.min(1,frac||0)))/n*100)+'%';}
 function jamieLines(){return [...document.querySelectorAll('#jscript p')];}
@@ -919,15 +1305,32 @@ async function runJamie(my,inTour,stepIndex){
   stopWave();
   if(my===token){clearLines();jBusy=false;if(!inTour)btn.textContent='▶ Hear Jamie';}
 }
+function jumpToId(id){
+  const el=document.getElementById(id);
+  if(!el)return window.scrollY;
+  scrollGen++;
+  cancelAnimationFrame(scrollAnim);
+  const header=document.querySelector('header');
+  const off=(header?header.offsetHeight:64)+16;
+  const sc=document.scrollingElement||document.documentElement;
+  sc.style.scrollBehavior='auto';
+  const y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-off);
+  sc.scrollTop=y;
+  return window.scrollY;
+}
+function landThanks(){jumpToId('thanks');}
 function stopAll(){
   token++;
-  touring=false;jBusy=false;lastScene=null;
-  if(audioEl){audioEl.pause();try{audioEl.currentTime=0;}catch(e){}}
+  touring=false;jBusy=false;userHold=false;lastScene=null;currentTarget=null;
+  cancelAnimationFrame(scrollAnim);
+  if(detourLock)endOverlay();
+  audios().forEach(a=>{try{a.pause();}catch(e){}});
   stopWave();clearLines();
   $('#play').textContent='▶';$('#play').setAttribute('aria-pressed','false');
   $('#pstate').textContent='Narrated tour of this page';
   $('#jplay').textContent='▶ Hear Jamie';
   $('#cc').classList.remove('on');
+  const pill=$('#resume-tour');if(pill)pill.hidden=true;
   document.querySelectorAll('.scene').forEach(x=>x.classList.remove('lit'));
 }
 async function tour(){
@@ -936,8 +1339,35 @@ async function tour(){
   $('#play').textContent='■';$('#play').setAttribute('aria-pressed','true');
   $('#pstate').textContent='Playing… tap to stop';
   $('#cc').classList.add('on');
+  hideHint();
+  const rp=$('#resume-tour');if(rp)rp.hidden=true;userHold=false;
   await preloadP;
+  frameReady();
   if(my!==token)return;
+  const upcoming=idx=>{
+    for(let k=idx+1;k<CLIP_ORDER.length;k++){if(!CLIP_ORDER[k].jamie&&clips[CLIP_ORDER[k].file])return CLIP_ORDER[k].file;}
+    return clips['tour-outro-nav']?'tour-outro-nav':null;
+  };
+  async function playRange(file,i,from,until,nextName,nextAt){
+    const clip=clips[file];
+    armCues(file,from||0);
+    if(!clip){
+      const [,,txt]=TOUR[CLIP_ORDER[i].scene];
+      $('#cct').textContent=txt;
+      const ms=Math.min(11000,Math.max(2600,txt.split(/\s+/).length*250));
+      const t0=performance.now();
+      while(my===token&&!userHold&&performance.now()-t0<ms){setProgress(i,(performance.now()-t0)/ms);await wait(80,my);}
+      while(my===token&&userHold)await wait(120,my);
+      return;
+    }
+    await playSegment(file,my,from||0,until,(t,d)=>{
+      if(!userHold)followCues(file,t);
+      const dur=d&&isFinite(d)&&d>0?d:(clip.words.length?clip.words[clip.words.length-1].end:1);
+      if(clip.words.length)renderCaption(clip.words,t);
+      const span=Math.max(0.2,(isFinite(until)?until:dur)-(from||0));
+      setProgress(i,Math.max(0,Math.min(1,(t-(from||0))/span)));
+    },nextName,nextAt||0);
+  }
   for(let i=0;i<CLIP_ORDER.length;i++){
     if(my!==token)return;
     const step=CLIP_ORDER[i];
@@ -946,30 +1376,73 @@ async function tour(){
     $('#cck').textContent=(step.scene+1)+' / '+TOUR.length+' · '+(step.jamie?'JAMIE':k);
     if(step.jamie){
       await runJamie(my,true,i);
+    }else if(!clips[step.file]){
+      $('#cct').textContent=txt;
+      await playRange(step.file,i,0,Infinity,upcoming(i),0);
     }else{
-      const clip=clips[step.file];
-      if(!clip){
-        $('#cct').textContent=txt;
-        const words=txt.split(/\s+/).length;
-        const ms=Math.min(11000,Math.max(2600,words*250));
-        const t0=performance.now();
-        while(my===token&&performance.now()-t0<ms){setProgress(i,(performance.now()-t0)/ms);await wait(80,my);}
+      const det=DETOURS.find(d=>d.clip===step.file&&detourReady(d));
+      if(det){
+        await playRange(step.file,i,0,det.split,det.audio[0],0);
+        if(my!==token)return;
+        await runDetour(det,my);
+        if(my!==token)return;
+        await playRange(step.file,i,det.resume,Infinity,upcoming(i),0);
       }else{
-        if(!clip.words.length)$('#cct').textContent=txt;
-        await playClip(step.file,my,(t,d)=>{
-          const dur=d&&isFinite(d)&&d>0?d:(clip.words.length?clip.words[clip.words.length-1].end:1);
-          if(clip.words.length)renderCaption(clip.words,t);else $('#cct').textContent=txt;
-          setProgress(i,t/(dur||1));
-        });
+        await playRange(step.file,i,0,Infinity,upcoming(i),0);
       }
     }
     if(my!==token)return;
     setProgress(i,1);
-    await wait(REDUCE?60:280,my);
+    await wait(REDUCE?40:160,my);
+  }
+  if(my!==token)return;
+  if(!userHold)landThanks();
+  showExplore();
+  if(clips['tour-outro-nav']){
+    $('#cck').textContent='How to explore';
+    await playSegment('tour-outro-nav',my,0,Infinity,(t)=>{
+      const clip=clips['tour-outro-nav'];
+      if(clip&&clip.words.length)renderCaption(clip.words,t);
+    });
   }
   if(my===token)stopAll();
+  showExplore();
 }
-$('#play').onclick=()=>{if(touring){stopAll();return;}try{ensureGraph();}catch(e){}tour();};
+$('#play').onclick=()=>{
+  if(touring){stopAll();return;}
+  hideExplore();
+  try{ensureGraph();}catch(e){}
+  const pair=audios();
+  const first=clips['tour-1'];
+  hot=0;
+  if(first){pair[0].src=first.url;if(!pair[1].src)pair[1].src=first.url;}
+  const kick=pair[0].play();
+  if(kick)kick.catch(()=>{});
+  const kickB=pair[1].play();
+  if(kickB)kickB.then(()=>{try{pair[1].pause();}catch(e){}}).catch(()=>{});
+  tour();
+};
+$('#explore-close').onclick=hideExplore;
+$('#explore-replay').onclick=()=>{hideExplore();$('#play').click();};
+$('#explore').addEventListener('click',e=>{if(e.target.id==='explore')hideExplore();});
+$('#resume-tour').onclick=e=>{e.stopPropagation();resumeTour();};
+$('#swipe-hint').onclick=()=>{hideHint();window.scrollTo({top:Math.min(document.body.scrollHeight,window.scrollY+innerHeight*0.85),behavior:REDUCE?'auto':'smooth'});};
+let touchY=null;
+addEventListener('touchstart',e=>{if(e.touches[0])touchY=e.touches[0].clientY;},{passive:true});
+addEventListener('touchmove',e=>{
+  if(!e.touches[0]||touchY==null)return;
+  const dy=Math.abs(e.touches[0].clientY-touchY);
+  if(dy<14)return;
+  hideHint();
+  if(e.target.closest&&e.target.closest('#resume-tour,#swipe-hint,.player,#jplay,video'))return;
+  if(touring)holdTour();
+},{passive:true});
+addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaY)<4)return;
+  hideHint();
+  if(touring)holdTour();
+},{passive:true});
+addEventListener('scroll',()=>{placePills();if(!touring&&window.scrollY>48)hideHint();},{passive:true});
 $('#jplay').onclick=()=>{
   if(jBusy||touring){stopAll();return;}
   try{ensureGraph();}catch(e){}
@@ -982,7 +1455,7 @@ if(!REDUCE){(function(){const c=document.getElementById('stars'),x=c.getContext(
 function countUp(e){const n=+e.dataset.count,pre=e.dataset.pre||'';if(REDUCE){e.textContent=pre+n.toLocaleString();return;}const t0=performance.now();(function s(now){const k=Math.min(1,(now-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));e.textContent=pre+v.toLocaleString();if(k<1)requestAnimationFrame(s)})(t0)}
 document.querySelectorAll('.mo .a').forEach(a=>{const n=a.textContent.replace(/[^0-9]/g,'');a.dataset.count=n;a.dataset.pre='$';});
 const tb=document.querySelector('.tot b');if(tb){tb.dataset.count='25000';tb.dataset.pre='$';}
-const rvs=document.querySelectorAll('.hero,.sec,.dlv,.dlv .flow .fs,.pillars,.stack,.top3,.prop,.ends,.proof,.badge,.next,.why,.thanks');
+const rvs=document.querySelectorAll('.hero,.sec,.dlv,.dlv .flow .fs,.pillars,.stack,.top3,.prop,.ends,.proof,.badge,.next,.close,.thanks');
 function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');el.querySelectorAll('[data-count]').forEach(e=>{if(!e.dataset.done){e.dataset.done=1;countUp(e)}});}
 function revealAll(){rvs.forEach(reveal);}
 try{
@@ -993,5 +1466,6 @@ try{
     setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(reveal),1200);
   }
 }catch(e){revealAll();}
+frameReady();
 </script>
 </body></html>

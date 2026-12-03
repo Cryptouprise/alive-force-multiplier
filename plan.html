@@ -376,7 +376,18 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
         <li>A custom door-to-door app</li>
       </ul></article>
     </div>
-    <!-- A REAL proof video can sit here, between the cards and the close. -->
+    <figure class="proofvid" id="proof-video">
+      <div class="proofvid-h">
+        <h3>This is running right now</h3>
+        <span class="tag real">REAL · Chase's live system</span>
+      </div>
+      <div class="proofvid-frame">
+        <video controls playsinline webkit-playsinline preload="metadata" poster="assets/alive-proof-poster.jpg">
+          <source src="assets/alive-proof.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>Chase's live dashboard, with private names blurred.</figcaption>
+    </figure>
     <p class="badge-end">One brain runs all of it, and that's what we build for ALIVE.</p>
   </div>
 
@@ -518,6 +529,15 @@ html.enh .ends:not(.in) .end{opacity:0;transform:translateY(14px)}
 .bcard ul{margin:0;padding:0;list-style:none}
 .bcard li{position:relative;padding-left:12px;margin:0 0 5px;color:#cfd3d8;font-size:12.5px;line-height:1.4}
 .bcard li:before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--live)}
+.proofvid{margin:16px auto 0;max-width:900px;min-width:0}
+.proofvid,.proofvid video{opacity:1;transform:none}
+html.enh .proofvid.rv:not(.in),html.enh .proofvid .rv:not(.in){opacity:1;transform:none}
+.proofvid-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.proofvid h3{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px;text-transform:none;color:var(--txt)}
+.proofvid .tag{letter-spacing:.4px;font-size:10px;white-space:normal}
+.proofvid-frame{border-radius:14px;overflow:hidden;background:#07080a;border:1px solid rgba(61,220,132,.35);max-width:900px}
+.proofvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#07080a;object-fit:contain}
+.proofvid figcaption{margin:8px 0 0;color:var(--mut);font-size:12.5px;line-height:1.4}
 .badge-end{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.35);color:#d9f5e5;font-size:14px;line-height:1.45}
 .badge-end{font-weight:600}
 .tag.proposal{background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.4)}

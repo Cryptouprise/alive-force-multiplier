@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const facts = readFileSync(join(root, "agent/facts.md"), "utf8");
+
+test("facts keep the firm price and the smaller job as a different offer", () => {
+  assert.match(facts, /\$10,000, then \$10,000, then \$5,000/);
+  assert.match(facts, /\$25,000 over 3 months/);
+  assert.match(facts, /Do not discount/);
+  assert.match(facts, /around \$5,000 a month/);
+  assert.match(facts, /none of the system/);
+  assert.match(facts, /CAISO/);
+  assert.match(facts, /No lead left behind/);
+});
+
+test("facts include the scale proof and forbid the private lines", () => {
+  assert.match(facts, /over 4 million people/);
+  assert.match(facts, /50,000 people for about \$700/);
+  assert.match(facts, /85 appointments/);
+  assert.match(facts, /\$26 million/);
+  assert.match(facts, /14 countries/);
+  assert.match(facts, /breakyoursolarcontract\.com/);
+  assert.match(facts, /revboo\.video/);
+  assert.match(facts, /217 businesses/);
+  assert.match(facts, /Never say that Chase's goal is to lock in 3 months of income/);
+  assert.match(facts, /\$1,000 a month just for ad management/);
+  assert.equal(facts.includes("2 million"), false);
+});

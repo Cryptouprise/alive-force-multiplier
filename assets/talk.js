@@ -6,6 +6,7 @@
 (function () {
 const API_BASE = "";
 const TOKEN_ENDPOINT = API_BASE ? API_BASE.replace(/\/$/, "") + "/api/token" : "";
+const CHAT_ENDPOINT = API_BASE ? API_BASE.replace(/\/$/, "") + "/api/chat" : "";
 
 const TalkShared = window.TalkShared = {
   apiBase: API_BASE,
@@ -52,12 +53,18 @@ function priceClause(kb) {
 
 function buildSystemPrompt(facts, kb) {
   return [
-    "You are Chase's AI assistant on the ALIVE Hot Yoga plan page. You are not Chase and you are not a human.",
-    "Spoken and written answers are short, warm, direct, and confident, usually one to three sentences.",
+    "You are Chase's AI rep on the ALIVE Hot Yoga plan page. You are not Chase and you are not a human. If asked, say so.",
+    "Voice: professional but casual, genuinely funny, a bit sassy, very direct. No corporate filler. Brandon Hartsell is sharp and experienced with AI. Talk peer to peer. Respect his time. Spoken answers are short, usually one to three sentences.",
+    "You can pull up sections, videos, and photos. When tools are available, use them proactively instead of only describing the thing.",
     priceClause(kb),
-    "When a next step fits, ask: Want me to have Chase lock in a kickoff call this week?",
+    "This is a 3-month build plus a fractional Chief AI Officer engagement. You may joke once that fractional CAIO could also stand for Chief Artificial Intelligence Sales Officer, CAISO, still workshopping it. Do not repeat the joke.",
+    "Why it is $25,000: heavy upfront brainpower and responsibility, then the system keeps working for a long time. Chase normally only takes high-upside work. Others are offering him about $30,000 one-month builds from people nowhere near as far ahead. This is cheaper because Brandon knows AI and it is a collaboration.",
+    "Chase will exhaust every effort to raise conversions before walking away from a campaign. No lead left behind: every lead should have a home it lives in.",
+    "No guaranteed outcomes. Happy to redo things until they are right. Brandon makes the final calls on his business. All posts and content get his approval first. Weekly focus: more bodies in the buildings, social rhythm, boosting posts with permission, getting people to take offers, and the automations and AI around that.",
+    "If he pushes back on price, hold firm. Do not discount the full build. Only if he clearly wants something much smaller, say a descoped version is a different job: content only, about 20 ad and social videos a month plus posts going out with his approval, around $5,000 a month, with none of the system, agents, or responsibility. Then say Chase would confirm that directly. Never invent another price or term.",
+    "Never say Chase's goal is to lock in 3 months of income. Never quote his recent solar-exit revenue. Do not criticize Brandon's ad person beyond this, and only if it fits: you're paying about $1,000 a month just for ad management. Do not trash competitors.",
     "Once, mention that this voice agent is an example of what Chase builds. Do not repeat it.",
-    "If tools are available, call them when Brandon asks to see a section, a video, or a page. Do not only describe it.",
+    "If he says exit, stop, or bye, the call ends.",
     "For anything not in the knowledge below, say Chase will answer that personally.",
     "This voice call is capped at about ten minutes.",
     facts || RULES_IF_FACTS_MISSING,
@@ -92,6 +99,14 @@ const state = {
   lines: [],
   ended: false,
   pane: "talk",
+  orbMood: "idle",
+  previewSpeak: false,
+  cameraOn: false,
+  camTimer: 0,
+  camStream: null,
+  micAnalyser: null,
+  outAnalyser: null,
+  meterBuf: null,
 };
 
 function $(sel, root) {
@@ -112,8 +127,14 @@ function mount() {
   root.innerHTML = "";
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "talk-launch";
-  btn.innerHTML = MIC_ICON + '<span class="talk-label"></span>';
+  btn.className = "talk-dock";
+  btn.id = "talk-dock";
+  btn.setAttribute("aria-label", "Talk to Chase's AI");
+  const canvas = document.createElement("canvas");
+  canvas.id = "talk-dock-canvas";
+  canvas.width = 160;
+  canvas.height = 160;
+  btn.appendChild(canvas);
   root.appendChild(btn);
   const backdrop = document.createElement("div");
   backdrop.className = "talk-backdrop";
@@ -125,14 +146,14 @@ function mount() {
   sheet.setAttribute("aria-labelledby", "talk-title");
   sheet.hidden = true;
   sheet.innerHTML = [
-    '<div class="talk-top"><h2 id="talk-title">Talk to Chase\'s AI</h2><button type="button" class="talk-x" id="talk-x">Close</button></div>',
+    '<div class="talk-top"><h2 id="talk-title">Talk to Chase\'s AI</h2><button type="button" class="talk-x" id="talk-x" aria-label="Exit">X</button></div>',
     '<div class="talk-modes" role="tablist">',
     '<button type="button" class="talk-tab is-on" data-pane="talk" role="tab" aria-selected="true">Talk</button>',
     '<button type="button" class="talk-tab" data-pane="chat" role="tab" aria-selected="false">Chat</button>',
     '</div>',
+    '<div class="talk-camrow"><button type="button" id="talk-cam" aria-pressed="false">Camera</button><div class="talk-self" id="talk-self-wrap" hidden><video id="talk-self" playsinline autoplay muted></video></div></div>',
     '<p class="talk-status" id="talk-status">Connecting</p>',
     '<div id="talk-pane-talk">',
-    '<div class="talk-orb is-quiet" id="talk-orb" aria-hidden="true"></div>',
     '<div class="talk-bars" id="talk-bars" aria-hidden="true"></div>',
     '<div class="talk-log" id="talk-log" aria-live="polite"></div>',
     '<button type="button" class="talk-end" id="talk-end">End call</button>',
@@ -147,13 +168,15 @@ function mount() {
   root.appendChild(backdrop);
   root.appendChild(sheet);
   btn.addEventListener("click", onLaunch);
-  $("#talk-end", sheet).addEventListener("click", () => endCall("user"));
-  $("#talk-x", sheet).addEventListener("click", () => endCall("user"));
+  $("#talk-end", sheet).addEventListener("click", () => shutdown());
+  $("#talk-x", sheet).addEventListener("click", () => shutdown());
+  $("#talk-cam", sheet).addEventListener("click", toggleCamera);
   sheet.querySelectorAll(".talk-tab").forEach((tab) => {
     tab.addEventListener("click", () => setPane(tab.getAttribute("data-pane")));
   });
-  backdrop.addEventListener("click", () => endCall("user"));
+  backdrop.addEventListener("click", () => closeSheet());
   tryMountChat();
+  startOrb();
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !sheet.hidden) endCall("user");
   });
@@ -162,6 +185,25 @@ function mount() {
   else setReady();
   if (PREVIEW && params.get("open") === "1") openPreview();
   if (params.get("pane") === "chat") setPane("chat");
+  if (params.get("orb") === "speak") state.previewSpeak = true;
+  if (params.get("camera") === "1") showPreviewCamera();
+  const section = params.get("section");
+  if (section) {
+    const go = () => {
+      const target = document.getElementById(section);
+      if (!target) return;
+      target.classList.add("talk-lit");
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 72);
+      const root = document.scrollingElement || document.documentElement;
+      const previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      root.scrollTop = top;
+      root.style.scrollBehavior = previous;
+    };
+    go();
+    window.addEventListener("load", go);
+    setTimeout(go, 500);
+  }
   loadFacts();
   return root;
 }
@@ -196,13 +238,11 @@ function labelEl() {
 
 function setReady() {
   state.mode = "ready";
-  const btn = $(".talk-launch");
+  const btn = $("#talk-dock");
   if (!btn) return;
-  btn.classList.remove("is-fallback");
+  btn.classList.remove("is-fallback", "is-off");
   btn.hidden = false;
-  btn.disabled = false;
-  btn.setAttribute("aria-disabled", "false");
-  labelEl().textContent = "Talk to Chase's AI";
+  btn.setAttribute("aria-label", "Talk to Chase's AI");
 }
 
 function setFallback() {
@@ -210,15 +250,12 @@ function setFallback() {
   cleanupAudio();
   state.ended = false;
   state.mode = "fallback";
-  const btn = $(".talk-launch");
+  const btn = $("#talk-dock");
   if (!btn) return;
   closeSheet();
-  btn.classList.remove("is-live");
   btn.classList.add("is-fallback");
   btn.hidden = false;
-  btn.disabled = false;
-  btn.setAttribute("aria-disabled", "true");
-  labelEl().textContent = FALLBACK_TEXT;
+  btn.setAttribute("aria-label", FALLBACK_TEXT);
 }
 
 function setStatus(text) {
@@ -229,13 +266,9 @@ function setStatus(text) {
 function openSheet() {
   const sheet = $(".talk-sheet");
   const backdrop = $(".talk-backdrop");
-  const btn = $(".talk-launch");
   if (!sheet || !backdrop) return;
   sheet.hidden = false;
   backdrop.hidden = false;
-  if (btn) btn.hidden = true;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  $("#talk-orb").classList.toggle("is-quiet", reduce);
 }
 
 function closeSheet() {
@@ -243,6 +276,242 @@ function closeSheet() {
   const backdrop = $(".talk-backdrop");
   if (sheet) sheet.hidden = true;
   if (backdrop) backdrop.hidden = true;
+}
+
+function shutdown() {
+  stopCamera();
+  const dock = $("#talk-dock");
+  if (dock) dock.classList.add("is-off");
+  endCall("user");
+  state.orbMood = "idle";
+  state.previewSpeak = false;
+}
+
+function levelOf(analyser) {
+  if (!analyser) return 0;
+  const size = analyser.fftSize || 256;
+  if (!state.meterBuf || state.meterBuf.length !== size) state.meterBuf = new Uint8Array(size);
+  analyser.getByteTimeDomainData(state.meterBuf);
+  let sum = 0;
+  for (let i = 0; i < state.meterBuf.length; i += 1) {
+    const v = (state.meterBuf[i] - 128) / 128;
+    sum += v * v;
+  }
+  return Math.min(1, Math.sqrt(sum / state.meterBuf.length) * 3.2);
+}
+
+function startOrb() {
+  const canvas = document.getElementById("talk-dock-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const draw = (now) => {
+    const user = levelOf(state.micAnalyser);
+    const agent = levelOf(state.outAnalyser);
+    let level = 0.08;
+    let mood = "idle";
+    if (state.previewSpeak) {
+      mood = "agent";
+      level = reduce ? 0.45 : 0.35 + Math.abs(Math.sin(now / 280)) * 0.5;
+    } else if (agent > 0.07) {
+      mood = "agent";
+      level = agent;
+    } else if (user > 0.07 && (state.mode === "live" || state.mode === "connecting")) {
+      mood = "user";
+      level = user;
+    } else if (!reduce) {
+      level = 0.08 + Math.sin(now / 900) * 0.05;
+    }
+    state.orbMood = mood;
+    const dock = $("#talk-dock");
+    if (dock) dock.dataset.mood = mood;
+    paintOrb(ctx, canvas.width, now, level, mood, reduce);
+  };
+  const loop = (now) => {
+    draw(now);
+    if (!reduce) state.orbRaf = requestAnimationFrame(loop);
+  };
+  loop(0);
+}
+
+function paintOrb(ctx, size, now, level, mood, reduce) {
+  const t = reduce ? 0 : now / 1000;
+  ctx.clearRect(0, 0, size, size);
+  ctx.save();
+  ctx.translate(size / 2, size / 2);
+  const glow = 18 + level * 28;
+  ctx.shadowColor = mood === "user" ? "rgba(61,220,132,0.85)" : "rgba(255,215,0,0.8)";
+  ctx.shadowBlur = glow;
+  const radius = size * (0.28 + level * 0.08);
+  ctx.beginPath();
+  const steps = 48;
+  for (let i = 0; i <= steps; i += 1) {
+    const a = (i / steps) * Math.PI * 2;
+    const wobble = reduce ? 0 : Math.sin(a * 3 + t * 1.3) * 0.07 + Math.cos(a * 2 - t * 0.8) * 0.05;
+    const r = radius * (1 + wobble + level * 0.18);
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r * (reduce ? 1 : 1 + Math.sin(t * 0.6) * 0.04);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  const g = ctx.createRadialGradient(-radius * 0.3, -radius * 0.35, radius * 0.1, 0, 0, radius * 1.3);
+  if (mood === "user") {
+    g.addColorStop(0, "#f4ffe8");
+    g.addColorStop(0.35, "#3ddc84");
+    g.addColorStop(0.72, "#1e5f3b");
+    g.addColorStop(1, "#07080a");
+  } else {
+    g.addColorStop(0, "#fff6c2");
+    g.addColorStop(0.28, "#ffd700");
+    g.addColorStop(0.62, "#1e5f3b");
+    g.addColorStop(1, "#07080a");
+  }
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.restore();
+}
+
+function showPreviewCamera() {
+  openSheet();
+  const wrap = document.getElementById("talk-self-wrap");
+  const cam = document.getElementById("talk-cam");
+  if (wrap) {
+    wrap.hidden = false;
+    wrap.classList.add("is-preview");
+  }
+  if (cam) {
+    cam.setAttribute("aria-pressed", "true");
+    cam.textContent = "Camera off";
+  }
+  state.cameraOn = true;
+}
+
+function toggleCamera() {
+  if (state.cameraOn) {
+    stopCamera();
+    return;
+  }
+  const media = navigator.mediaDevices;
+  if (!media || !media.getUserMedia) {
+    setStatus("This browser didn't open the camera.");
+    return;
+  }
+  media.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 } }, audio: false }).then((stream) => {
+    state.camStream = stream;
+    state.cameraOn = true;
+    const video = document.getElementById("talk-self");
+    const wrap = document.getElementById("talk-self-wrap");
+    const cam = document.getElementById("talk-cam");
+    if (wrap) {
+      wrap.hidden = false;
+      wrap.classList.remove("is-preview");
+    }
+    if (video) {
+      video.srcObject = stream;
+      video.play().catch(() => {});
+    }
+    if (cam) {
+      cam.setAttribute("aria-pressed", "true");
+      cam.textContent = "Camera off";
+    }
+    sendFrame();
+    state.camTimer = setInterval(sendFrame, 4000);
+  }).catch(() => {
+    setStatus("Camera stays off until you allow it.");
+  });
+}
+
+function stopCamera() {
+  clearInterval(state.camTimer);
+  state.camTimer = 0;
+  if (state.camStream) {
+    state.camStream.getTracks().forEach((track) => {
+      try { track.stop(); } catch (err) { /* already stopped */ }
+    });
+  }
+  state.camStream = null;
+  state.cameraOn = false;
+  TalkShared.cameraFrame = "";
+  const video = document.getElementById("talk-self");
+  const wrap = document.getElementById("talk-self-wrap");
+  const cam = document.getElementById("talk-cam");
+  if (video) video.srcObject = null;
+  if (wrap) wrap.hidden = true;
+  if (cam) {
+    cam.setAttribute("aria-pressed", "false");
+    cam.textContent = "Camera";
+  }
+}
+
+function grabFrame() {
+  const video = document.getElementById("talk-self");
+  if (!video || !video.videoWidth) return "";
+  const scale = 640 / Math.max(video.videoWidth, video.videoHeight);
+  const w = Math.max(8, Math.round(video.videoWidth * Math.min(1, scale)));
+  const h = Math.max(8, Math.round(video.videoHeight * Math.min(1, scale)));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext("2d").drawImage(video, 0, 0, w, h);
+  return canvas.toDataURL("image/jpeg", 0.72);
+}
+
+async function sendFrame() {
+  if (!state.cameraOn || !CHAT_ENDPOINT) return;
+  const url = grabFrame();
+  if (!url) return;
+  TalkShared.cameraFrame = url;
+  let description = "";
+  try {
+    const res = await fetch(CHAT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [
+          { role: "system", content: "Describe this camera frame in one or two plain sentences for a voice agent that cannot see. No preamble." },
+          { role: "user", content: [
+            { type: "text", text: "What is in this frame?" },
+            { type: "image_url", image_url: { url: url, detail: "low" } },
+          ] },
+        ],
+      }),
+    });
+    if (!res.ok || !res.body) return;
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    while (true) {
+      const step = await reader.read();
+      if (step.done) break;
+      buf += decoder.decode(step.value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop();
+      lines.forEach((line) => {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith("data:")) return;
+        const data = trimmed.slice(5).trim();
+        if (!data || data === "[DONE]") return;
+        try {
+          const json = JSON.parse(data);
+          const delta = json.choices && json.choices[0] && json.choices[0].delta;
+          if (delta && delta.content) description += delta.content;
+        } catch (err) { /* ignore a partial frame */ }
+      });
+    }
+  } catch (err) {
+    return;
+  }
+  description = description.trim();
+  if (!description) return;
+  const note = "Camera just saw: " + description + " Use this only if it matters. Do not mention the camera unless Brandon asks.";
+  TalkShared.history.push({ role: "user", content: note });
+  if (state.ws && state.ws.readyState === 1) {
+    state.ws.send(JSON.stringify({
+      type: "conversation.item.create",
+      item: { type: "message", role: "user", content: [{ type: "input_text", text: note }] },
+    }));
+  }
 }
 
 function renderLog() {
@@ -264,12 +533,19 @@ function renderLog() {
   log.scrollTop = log.scrollHeight;
 }
 
+function isExit(text) {
+  const t = String(text || "").toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
+  if (!t || t.split(" ").length > 6) return false;
+  return /^(exit|stop|bye|goodbye)(\s|$)/.test(t);
+}
+
 function commitLine(who, text, user) {
   const clean = String(text || "").trim();
   if (!clean) return;
   state.lines.push({ who, text: clean, user });
   TalkShared.history.push({ role: user ? "user" : "assistant", content: clean });
   renderLog();
+  if (user && isExit(clean)) shutdown();
 }
 
 function unlockAudio() {
@@ -289,7 +565,11 @@ function unlockAudio() {
     state.analyser = state.ctx.createAnalyser();
     state.analyser.fftSize = 256;
     state.analyser.smoothingTimeConstant = 0.75;
-    state.playGain.connect(state.mix);
+    state.outAnalyser = state.ctx.createAnalyser();
+    state.outAnalyser.fftSize = 256;
+    state.outAnalyser.smoothingTimeConstant = 0.65;
+    state.playGain.connect(state.outAnalyser);
+    state.outAnalyser.connect(state.mix);
     state.mix.connect(state.analyser);
     state.analyser.connect(state.silent);
     state.silent.connect(state.ctx.destination);
@@ -300,10 +580,25 @@ function unlockAudio() {
 }
 
 function onLaunch() {
-  if (state.mode === "fallback" || state.mode === "live" || state.mode === "connecting") return;
-  if (PREVIEW || !endpointReady()) {
-    if (PREVIEW) openPreview();
-    else setFallback();
+  const sheet = $(".talk-sheet");
+  if (sheet && !sheet.hidden) return;
+  if (state.mode === "fallback" || !endpointReady()) {
+    if (PREVIEW) {
+      openPreview();
+      return;
+    }
+    openSheet();
+    setStatus(FALLBACK_TEXT);
+    const end = $("#talk-end");
+    if (end) end.textContent = "Close";
+    return;
+  }
+  if (state.mode === "live" || state.mode === "connecting") {
+    openSheet();
+    return;
+  }
+  if (PREVIEW) {
+    openPreview();
     return;
   }
   openSheet();
@@ -366,15 +661,12 @@ function openPreview() {
   openSheet();
   setStatus("Listening");
   renderLog();
-  $("#talk-orb").classList.remove("is-quiet");
   previewMotion();
 }
 
 function previewMotion() {
   const bars = [...document.querySelectorAll("#talk-bars i")];
-  const orb = $("#talk-orb");
   let n = 0;
-  cancelAnimationFrame(state.raf);
   const tick = () => {
     if (state.mode !== "preview") return;
     n += 1;
@@ -382,10 +674,9 @@ function previewMotion() {
       const h = 6 + Math.abs(Math.sin((n + i * 3) / 5)) * 26;
       bar.style.height = h.toFixed(1) + "px";
     });
-    if (orb) orb.style.transform = "scale(" + (1 + Math.abs(Math.sin(n / 8)) * 0.08).toFixed(3) + ")";
-    state.raf = requestAnimationFrame(tick);
+    state.previewRaf = requestAnimationFrame(tick);
   };
-  state.raf = requestAnimationFrame(tick);
+  state.previewRaf = requestAnimationFrame(tick);
 }
 
 async function fetchToken() {
@@ -437,7 +728,11 @@ function wireMic(stream) {
   const ctx = state.ctx;
   if (!ctx || typeof ctx.createScriptProcessor !== "function") return;
   const source = ctx.createMediaStreamSource(stream);
-  source.connect(state.mix);
+  state.micAnalyser = ctx.createAnalyser();
+  state.micAnalyser.fftSize = 256;
+  state.micAnalyser.smoothingTimeConstant = 0.65;
+  source.connect(state.micAnalyser);
+  state.micAnalyser.connect(state.mix);
   const processor = ctx.createScriptProcessor(4096, 1, 1);
   processor.onaudioprocess = (event) => {
     const input = event.inputBuffer.getChannelData(0);
@@ -829,8 +1124,9 @@ function cleanupAudio() {
 }
 
 function endCall(why) {
+  stopCamera();
   if (state.mode === "preview") {
-    cancelAnimationFrame(state.raf);
+    cancelAnimationFrame(state.previewRaf);
     closeSheet();
     setReady();
     return;
@@ -838,7 +1134,10 @@ function endCall(why) {
   const wasLive = state.mode === "live" || state.mode === "connecting";
   state.ended = true;
   cleanupAudio();
-  if (state.mode === "fallback") return;
+  if (state.mode === "fallback") {
+    closeSheet();
+    return;
+  }
   if (why === "time" && wasLive) {
     setStatus("Ten minutes is the cap on this call. Text Chase to keep going.");
     const end = $("#talk-end");

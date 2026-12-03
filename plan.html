@@ -416,24 +416,23 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
     <figure class="proofvid" id="proof-video">
       <div class="proofvid-h">
         <div>
-          <h3>Real examples from my own live system.</h3>
-          <p class="proofg-sub">Not mock-ups. Private names blurred.</p>
+          <h3 class="proofg-label">Real screenshots from Chase's live system. Private names blurred.</h3>
         </div>
         <span class="tag real">REAL · Chase's live system</span>
       </div>
       <p class="proofg-line">We used AI to call 50,000 people for about $700 and set 85 appointments, with no humans.</p>
       <div class="proofg" id="proofg">
         <button type="button" class="proofg-shot" data-full="assets/proof/live-1.webp">
-          <img src="assets/proof/live-1.webp" width="1200" height="750" alt="From Chase's live system. Private names blurred." loading="lazy" decoding="async">
-          <span>From the live system.</span>
+          <img src="assets/proof/live-1.webp" width="1080" height="2340" alt="Live booked appointments, recordings one tap away. Private names blurred." loading="lazy" decoding="async">
+          <span>Live booked appointments, recordings one tap away.</span>
         </button>
         <button type="button" class="proofg-shot" data-full="assets/proof/live-2.webp">
-          <img src="assets/proof/live-2.webp" width="1200" height="750" alt="From Chase's live system. Private names blurred." loading="lazy" decoding="async">
-          <span>From the live system.</span>
+          <img src="assets/proof/live-2.webp" width="1080" height="2340" alt="Live call board and who is working. Private names blurred." loading="lazy" decoding="async">
+          <span>Live call board and who is working.</span>
         </button>
         <button type="button" class="proofg-shot" data-full="assets/proof/live-3.webp">
-          <img src="assets/proof/live-3.webp" width="1200" height="750" alt="From Chase's live system. Private names blurred." loading="lazy" decoding="async">
-          <span>From the live system.</span>
+          <img src="assets/proof/live-3.webp" width="1080" height="2340" alt="One brain running every channel and company. Private names blurred." loading="lazy" decoding="async">
+          <span>One brain running every channel and company.</span>
         </button>
       </div>
       <div class="proofg-alive">
@@ -817,13 +816,13 @@ html.enh .ends:not(.in) .end{opacity:0;transform:translateY(14px)}
 .bcard li{position:relative;padding-left:12px;margin:0 0 5px;color:#cfd3d8;font-size:12.5px;line-height:1.4}
 .bcard li:before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--live)}
 .proofvid{margin:16px auto 0;max-width:100%;min-width:0}
-.proofg-sub{margin:2px 0 0;color:var(--mut);font-size:13px;line-height:1.35;font-weight:500}
+.proofvid h3.proofg-label{font-size:14px;font-weight:600;letter-spacing:0;color:#cfd3d8;line-height:1.4;max-width:36em}
 .proofg-line{margin:12px 0;font-size:16.5px;line-height:1.4;font-weight:700;letter-spacing:-.2px;max-width:40em}
-.proofg{display:grid;gap:10px;min-width:0}
-.proofg-shot{display:block;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:zoom-in;min-width:0}
+.proofg{display:flex;gap:14px;justify-content:center;align-items:flex-start;min-width:0;max-width:100%}
+.proofg-shot{display:block;flex:0 0 300px;width:300px;max-width:300px;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:zoom-in;min-width:0}
 .proofg-shot[hidden],.proofg[hidden]{display:none !important}
-.proofg-shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(61,220,132,.35);background:#07080a}
-.proofg-shot span{display:block;margin-top:6px;color:#cfd3d8;font-size:12.5px;line-height:1.35}
+.proofg-shot img{display:block;width:100%;height:auto;border-radius:28px;border:1px solid rgba(255,215,0,.45);box-shadow:0 0 0 1px rgba(30,95,59,.55);background:#07080a;object-fit:contain}
+.proofg-shot span{display:block;margin-top:8px;color:#cfd3d8;font-size:12.5px;line-height:1.35}
 .proofg-alive{margin-top:14px;padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(15,17,20,.72)}
 .proofg-alive-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .proofg-alive-h>span{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:700}
@@ -838,8 +837,10 @@ html.enh .ends:not(.in) .end{opacity:0;transform:translateY(14px)}
 .proofg-lb[hidden]{display:none}
 .proofg-lb img{max-width:min(1200px,96vw);max-height:92vh;width:auto;height:auto;border-radius:12px;border:1px solid rgba(61,220,132,.35)}
 .proofg-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,215,0,.45);background:#111;color:var(--gold);font-size:22px;cursor:pointer}
-@media(min-width:900px){.proofg{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
-@media(max-width:700px){.proofg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:10px}.proofg-shot{flex:0 0 100%;scroll-snap-align:start}}
+@media(max-width:980px){
+  .proofg{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:10px;width:100%}
+  .proofg-shot{flex:0 0 75vw;width:75vw;max-width:75vw;scroll-snap-align:start}
+}
 .proofvid,.proofvid video{opacity:1;transform:none}
 html.enh .proofvid.rv:not(.in),html.enh .proofvid .rv:not(.in){opacity:1;transform:none}
 .proofvid-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}

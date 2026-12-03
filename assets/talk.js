@@ -1,0 +1,866 @@
+/* Talk to Chase's AI.
+   API_BASE is the deployed voice-agent origin, with no path, for example
+   "https://alive-chase-voice.vercel.app"
+   Leave it empty until that project is live. Voice uses API_BASE + "/api/token".
+   Chat mode is mounted by assets/talk-chat.js into #talk-chat-pane. */
+(function () {
+const API_BASE = "";
+const TOKEN_ENDPOINT = API_BASE ? API_BASE.replace(/\/$/, "") + "/api/token" : "";
+
+const TalkShared = window.TalkShared = {
+  apiBase: API_BASE,
+  history: [],
+  systemPrompt: "",
+  tools: [],
+  handlers: {},
+};
+TalkShared.tools = new Proxy([], {
+  set(target, prop, value) {
+    target[prop] = value;
+    if (state.ws && state.ws.readyState === 1 && state.sessionReady) {
+      try {
+        state.ws.send(JSON.stringify({ type: "session.update", session: voiceSession(TalkShared.systemPrompt) }));
+      } catch (err) { /* keep the current session */ }
+    }
+    return true;
+  },
+});
+
+const REALTIME_URL = "wss://api.x.ai/v1/realtime?model=grok-voice-latest";
+const VOICE = "rex";
+const SAMPLE_RATE = 24000;
+
+const RULES_IF_FACTS_MISSING = [
+  "You are Chase's AI assistant on the ALIVE Hot Yoga plan page. You are not Chase and you are not a human.",
+  "You are speaking with Brandon Hartsell.",
+  "Be warm, direct, and confident. Spoken answers are one to three sentences.",
+  "Never change price or terms. Never promise results. Never discuss other clients.",
+  "The knowledge file did not load. For any specific about the offer, say Chase will answer that personally.",
+  "When a next step fits, ask: Want me to have Chase lock in a kickoff call this week?",
+  "Once, mention that this voice agent is an example of what Chase builds. Do not repeat it.",
+  "The price is fixed and non-negotiable: $10,000, then $10,000, then $5,000, $25,000 total. Never discount.",
+].join(" ");
+
+function priceClause(kb) {
+  const fixed = "The price is fixed and non-negotiable: $10,000 for month 1, $10,000 for month 2, and $5,000 for month 3, $25,000 total. Never discount, never change those terms, and never offer another number.";
+  const price = kb && kb.price;
+  if (!price) return fixed;
+  const ok = Number(price.month1) === 10000 && Number(price.month2) === 10000 && Number(price.month3) === 5000 && Number(price.total) === 25000;
+  if (!ok) return "agent/kb.json lists a different price than the confirmed $10,000 / $10,000 / $5,000 = $25,000. Do not quote a number. Say Chase will confirm the figure personally.";
+  return fixed + " agent/kb.json matches those figures.";
+}
+
+function buildSystemPrompt(facts, kb) {
+  return [
+    "You are Chase's AI assistant on the ALIVE Hot Yoga plan page. You are not Chase and you are not a human.",
+    "Spoken and written answers are short, warm, direct, and confident, usually one to three sentences.",
+    priceClause(kb),
+    "When a next step fits, ask: Want me to have Chase lock in a kickoff call this week?",
+    "Once, mention that this voice agent is an example of what Chase builds. Do not repeat it.",
+    "If tools are available, call them when Brandon asks to see a section, a video, or a page. Do not only describe it.",
+    "For anything not in the knowledge below, say Chase will answer that personally.",
+    "This voice call is capped at about ten minutes.",
+    facts || RULES_IF_FACTS_MISSING,
+  ].join("\n\n");
+}
+
+const FALLBACK_TEXT = "Voice agent coming online soon, text Chase instead";
+const MIC_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11a6 6 0 0 0 12 0"></path><path d="M12 17v4"></path><path d="M8 21h8"></path></svg>';
+
+const params = new URLSearchParams(location.search);
+const PREVIEW = params.get("talk") === "preview";
+
+const state = {
+  mode: "boot",
+  ctx: null,
+  stream: null,
+  ws: null,
+  processor: null,
+  mix: null,
+  analyser: null,
+  playGain: null,
+  silent: null,
+  sources: new Set(),
+  playAt: 0,
+  sessionReady: false,
+  greeted: false,
+  limitTimer: 0,
+  raf: 0,
+  pending: [],
+  userLive: "",
+  assistantLive: "",
+  lines: [],
+  ended: false,
+  pane: "talk",
+};
+
+function $(sel, root) {
+  return (root || document).querySelector(sel);
+}
+
+function endpointReady() {
+  return /^https:\/\/[^ ]+$/.test(TOKEN_ENDPOINT);
+}
+
+function mount() {
+  let root = document.getElementById("talk");
+  if (!root) {
+    root = document.createElement("div");
+    root.id = "talk";
+    document.body.appendChild(root);
+  }
+  root.innerHTML = "";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "talk-launch";
+  btn.innerHTML = MIC_ICON + '<span class="talk-label"></span>';
+  root.appendChild(btn);
+  const backdrop = document.createElement("div");
+  backdrop.className = "talk-backdrop";
+  backdrop.hidden = true;
+  const sheet = document.createElement("div");
+  sheet.className = "talk-sheet";
+  sheet.setAttribute("role", "dialog");
+  sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("aria-labelledby", "talk-title");
+  sheet.hidden = true;
+  sheet.innerHTML = [
+    '<div class="talk-top"><h2 id="talk-title">Talk to Chase\'s AI</h2><button type="button" class="talk-x" id="talk-x">Close</button></div>',
+    '<div class="talk-modes" role="tablist">',
+    '<button type="button" class="talk-tab is-on" data-pane="talk" role="tab" aria-selected="true">Talk</button>',
+    '<button type="button" class="talk-tab" data-pane="chat" role="tab" aria-selected="false">Chat</button>',
+    '</div>',
+    '<p class="talk-status" id="talk-status">Connecting</p>',
+    '<div id="talk-pane-talk">',
+    '<div class="talk-orb is-quiet" id="talk-orb" aria-hidden="true"></div>',
+    '<div class="talk-bars" id="talk-bars" aria-hidden="true"></div>',
+    '<div class="talk-log" id="talk-log" aria-live="polite"></div>',
+    '<button type="button" class="talk-end" id="talk-end">End call</button>',
+    '</div>',
+    '<div id="talk-chat-pane" hidden></div>',
+  ].join("");
+  const bars = $("#talk-bars", sheet);
+  for (let i = 0; i < 24; i += 1) {
+    const bar = document.createElement("i");
+    bars.appendChild(bar);
+  }
+  root.appendChild(backdrop);
+  root.appendChild(sheet);
+  btn.addEventListener("click", onLaunch);
+  $("#talk-end", sheet).addEventListener("click", () => endCall("user"));
+  $("#talk-x", sheet).addEventListener("click", () => endCall("user"));
+  sheet.querySelectorAll(".talk-tab").forEach((tab) => {
+    tab.addEventListener("click", () => setPane(tab.getAttribute("data-pane")));
+  });
+  backdrop.addEventListener("click", () => endCall("user"));
+  tryMountChat();
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !sheet.hidden) endCall("user");
+  });
+  if (PREVIEW) setReady();
+  else if (!endpointReady()) setFallback();
+  else setReady();
+  if (PREVIEW && params.get("open") === "1") openPreview();
+  if (params.get("pane") === "chat") setPane("chat");
+  loadFacts();
+  return root;
+}
+
+function setPane(name) {
+  state.pane = name === "chat" ? "chat" : "talk";
+  const talk = document.getElementById("talk-pane-talk");
+  const chat = document.getElementById("talk-chat-pane");
+  if (talk) talk.hidden = state.pane !== "talk";
+  if (chat) chat.hidden = state.pane !== "chat";
+  document.querySelectorAll(".talk-tab").forEach((tab) => {
+    const on = tab.getAttribute("data-pane") === state.pane;
+    tab.classList.toggle("is-on", on);
+    tab.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  if (state.pane === "chat") tryMountChat();
+}
+
+function tryMountChat() {
+  const el = document.getElementById("talk-chat-pane");
+  if (!el || el.dataset.talkMounted === "1") return;
+  const chat = window.TalkChat;
+  if (!chat || typeof chat.mount !== "function") return;
+  chat.mount(el, { apiBase: API_BASE, sharedHistory: TalkShared.history });
+  el.dataset.talkMounted = "1";
+}
+TalkShared.remountChat = tryMountChat;
+
+function labelEl() {
+  return $(".talk-label");
+}
+
+function setReady() {
+  state.mode = "ready";
+  const btn = $(".talk-launch");
+  if (!btn) return;
+  btn.classList.remove("is-fallback");
+  btn.hidden = false;
+  btn.disabled = false;
+  btn.setAttribute("aria-disabled", "false");
+  labelEl().textContent = "Talk to Chase's AI";
+}
+
+function setFallback() {
+  state.ended = true;
+  cleanupAudio();
+  state.ended = false;
+  state.mode = "fallback";
+  const btn = $(".talk-launch");
+  if (!btn) return;
+  closeSheet();
+  btn.classList.remove("is-live");
+  btn.classList.add("is-fallback");
+  btn.hidden = false;
+  btn.disabled = false;
+  btn.setAttribute("aria-disabled", "true");
+  labelEl().textContent = FALLBACK_TEXT;
+}
+
+function setStatus(text) {
+  const el = $("#talk-status");
+  if (el) el.textContent = text;
+}
+
+function openSheet() {
+  const sheet = $(".talk-sheet");
+  const backdrop = $(".talk-backdrop");
+  const btn = $(".talk-launch");
+  if (!sheet || !backdrop) return;
+  sheet.hidden = false;
+  backdrop.hidden = false;
+  if (btn) btn.hidden = true;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("#talk-orb").classList.toggle("is-quiet", reduce);
+}
+
+function closeSheet() {
+  const sheet = $(".talk-sheet");
+  const backdrop = $(".talk-backdrop");
+  if (sheet) sheet.hidden = true;
+  if (backdrop) backdrop.hidden = true;
+}
+
+function renderLog() {
+  const log = $("#talk-log");
+  if (!log) return;
+  log.replaceChildren();
+  const rows = state.lines.slice(-8);
+  if (state.userLive) rows.push({ who: "Brandon", text: state.userLive, live: true, user: true });
+  if (state.assistantLive) rows.push({ who: "Chase's AI", text: state.assistantLive, live: true, user: false });
+  rows.forEach((row) => {
+    const p = document.createElement("p");
+    p.className = "talk-line" + (row.user ? " is-user" : "") + (row.live ? " is-live" : "");
+    const who = document.createElement("b");
+    who.textContent = row.who;
+    p.appendChild(who);
+    p.appendChild(document.createTextNode(row.text));
+    log.appendChild(p);
+  });
+  log.scrollTop = log.scrollHeight;
+}
+
+function commitLine(who, text, user) {
+  const clean = String(text || "").trim();
+  if (!clean) return;
+  state.lines.push({ who, text: clean, user });
+  TalkShared.history.push({ role: user ? "user" : "assistant", content: clean });
+  renderLog();
+}
+
+function unlockAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!state.ctx) {
+    state.ctx = new AC();
+    const buf = state.ctx.createBuffer(1, 1, state.ctx.sampleRate || 22050);
+    const src = state.ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(state.ctx.destination);
+    try { src.start(0); } catch (err) { /* already started */ }
+    state.mix = state.ctx.createGain();
+    state.playGain = state.ctx.createGain();
+    state.silent = state.ctx.createGain();
+    state.silent.gain.value = 0;
+    state.analyser = state.ctx.createAnalyser();
+    state.analyser.fftSize = 256;
+    state.analyser.smoothingTimeConstant = 0.75;
+    state.playGain.connect(state.mix);
+    state.mix.connect(state.analyser);
+    state.analyser.connect(state.silent);
+    state.silent.connect(state.ctx.destination);
+  }
+  const resume = state.ctx.resume();
+  if (resume && typeof resume.catch === "function") resume.catch(() => {});
+  return state.ctx;
+}
+
+function onLaunch() {
+  if (state.mode === "fallback" || state.mode === "live" || state.mode === "connecting") return;
+  if (PREVIEW || !endpointReady()) {
+    if (PREVIEW) openPreview();
+    else setFallback();
+    return;
+  }
+  openSheet();
+  setStatus("Connecting");
+  state.mode = "connecting";
+  state.ended = false;
+  unlockAudio();
+  const mic = navigator.mediaDevices && navigator.mediaDevices.getUserMedia
+    ? navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
+        },
+      }).then((stream) => {
+        state.stream = stream;
+        return stream;
+      })
+    : Promise.reject(new Error("mic"));
+  const token = fetchToken();
+  const facts = loadFacts();
+  Promise.all([mic, token, facts]).then(([stream, secret, instructions]) => {
+    if (state.ended) {
+      stopStream(stream);
+      return;
+    }
+    if (!stream) throw new Error("mic");
+    wireMic(stream);
+    connectSocket(secret, instructions);
+  }).catch((err) => {
+    stopStream(state.stream);
+    state.stream = null;
+    if (state.ended) return;
+    if (err && err.name === "NotAllowedError") {
+      setStatus("Allow the microphone to talk, or text Chase.");
+      $("#talk-end").textContent = "Close";
+      state.mode = "ready";
+      return;
+    }
+    if (String(err && err.message) === "mic") {
+      setStatus("This browser didn't open the microphone. Text Chase instead.");
+      $("#talk-end").textContent = "Close";
+      state.mode = "ready";
+      return;
+    }
+    setFallback();
+  });
+}
+
+function openPreview() {
+  state.mode = "preview";
+  state.lines = [
+    { who: "Chase's AI", text: "Hey Brandon. I'm Chase's AI assistant, not Chase. Ask me about the ninety-day build.", user: false },
+    { who: "Brandon", text: "What does it cost?", user: true },
+    { who: "Chase's AI", text: "Month one and month two are ten thousand each. Month three is five thousand. Twenty-five thousand total.", user: false },
+  ];
+  state.userLive = "";
+  state.assistantLive = "";
+  openSheet();
+  setStatus("Listening");
+  renderLog();
+  $("#talk-orb").classList.remove("is-quiet");
+  previewMotion();
+}
+
+function previewMotion() {
+  const bars = [...document.querySelectorAll("#talk-bars i")];
+  const orb = $("#talk-orb");
+  let n = 0;
+  cancelAnimationFrame(state.raf);
+  const tick = () => {
+    if (state.mode !== "preview") return;
+    n += 1;
+    bars.forEach((bar, i) => {
+      const h = 6 + Math.abs(Math.sin((n + i * 3) / 5)) * 26;
+      bar.style.height = h.toFixed(1) + "px";
+    });
+    if (orb) orb.style.transform = "scale(" + (1 + Math.abs(Math.sin(n / 8)) * 0.08).toFixed(3) + ")";
+    state.raf = requestAnimationFrame(tick);
+  };
+  state.raf = requestAnimationFrame(tick);
+}
+
+async function fetchToken() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const res = await fetch(TOKEN_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+      signal: ctrl.signal,
+    });
+    if (!res.ok) throw new Error("token");
+    const data = await res.json();
+    if (!data || typeof data.value !== "string" || !data.value) throw new Error("token");
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadFacts() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  let facts = "";
+  let kb = null;
+  try {
+    const factsUrl = new URL("agent/facts.md", document.baseURI).href;
+    const kbUrl = new URL("agent/kb.json", document.baseURI).href;
+    const [factsRes, kbRes] = await Promise.all([
+      fetch(factsUrl, { cache: "no-store", signal: ctrl.signal }),
+      fetch(kbUrl, { cache: "no-store" }).catch(() => null),
+    ]);
+    if (factsRes && factsRes.ok) facts = (await factsRes.text()).trim();
+    if (kbRes && kbRes.ok) {
+      try { kb = await kbRes.json(); } catch (err) { kb = null; }
+    }
+  } catch (err) {
+    facts = "";
+  } finally {
+    clearTimeout(timer);
+  }
+  const prompt = buildSystemPrompt(facts, kb);
+  TalkShared.systemPrompt = prompt;
+  return prompt;
+}
+
+function wireMic(stream) {
+  const ctx = state.ctx;
+  if (!ctx || typeof ctx.createScriptProcessor !== "function") return;
+  const source = ctx.createMediaStreamSource(stream);
+  source.connect(state.mix);
+  const processor = ctx.createScriptProcessor(4096, 1, 1);
+  processor.onaudioprocess = (event) => {
+    const input = event.inputBuffer.getChannelData(0);
+    const output = event.outputBuffer.getChannelData(0);
+    output.fill(0);
+    if (!state.sessionReady || state.ended || state.pane === "chat") return;
+    const down = downsample(input, ctx.sampleRate, SAMPLE_RATE);
+    enqueue(floatTo16(down));
+  };
+  source.connect(processor);
+  processor.connect(state.silent);
+  state.processor = processor;
+}
+
+function downsample(input, inRate, outRate) {
+  if (!inRate || inRate === outRate) return input;
+  const ratio = inRate / outRate;
+  const length = Math.floor(input.length / ratio);
+  const out = new Float32Array(length);
+  for (let i = 0; i < length; i += 1) {
+    const start = Math.floor(i * ratio);
+    const end = Math.min(input.length, Math.floor((i + 1) * ratio));
+    let sum = 0;
+    for (let j = start; j < end; j += 1) sum += input[j];
+    out[i] = sum / Math.max(1, end - start);
+  }
+  return out;
+}
+
+function floatTo16(samples) {
+  const out = new Int16Array(samples.length);
+  for (let i = 0; i < samples.length; i += 1) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+  }
+  return out;
+}
+
+function enqueue(int16) {
+  for (let i = 0; i < int16.length; i += 1) state.pending.push(int16[i]);
+  const frame = SAMPLE_RATE / 10;
+  while (state.pending.length >= frame) {
+    const slice = state.pending.splice(0, frame);
+    sendPcm(Int16Array.from(slice));
+  }
+}
+
+function pcmToB64(int16) {
+  const bytes = new Uint8Array(int16.buffer, int16.byteOffset, int16.byteLength);
+  let binary = "";
+  const stride = 0x8000;
+  for (let i = 0; i < bytes.length; i += stride) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + stride));
+  }
+  return btoa(binary);
+}
+
+function sendPcm(int16) {
+  if (!state.ws || state.ws.readyState !== 1 || !state.sessionReady) return;
+  state.ws.send(JSON.stringify({
+    type: "input_audio_buffer.append",
+    audio: pcmToB64(int16),
+  }));
+}
+
+function historyText(content) {
+  if (typeof content === "string") return content.trim();
+  if (!Array.isArray(content)) return "";
+  return content.map((part) => (part && part.type === "text" ? part.text : "")).join(" ").trim();
+}
+
+function voiceTools() {
+  const list = Array.isArray(TalkShared.tools) ? TalkShared.tools : [];
+  return list.map((tool) => {
+    if (!tool || typeof tool !== "object") return null;
+    const fn = tool.function && tool.type === "function" ? tool.function : tool;
+    if (!fn.name) return null;
+    return {
+      type: "function",
+      name: fn.name,
+      description: fn.description || "",
+      parameters: fn.parameters || { type: "object", properties: {} },
+    };
+  }).filter(Boolean);
+}
+
+function voiceSession(instructions) {
+  const session = {
+    voice: VOICE,
+    instructions: instructions || TalkShared.systemPrompt || RULES_IF_FACTS_MISSING,
+    turn_detection: { type: "server_vad" },
+    audio: {
+      input: {
+        format: { type: "audio/pcm", rate: SAMPLE_RATE },
+        transcription: {
+          model: "grok-transcribe",
+          language_hint: "en",
+          keyterms: ["ALIVE", "Las Colinas", "Southlake", "Plano", "Brandon Hartsell", "Jamie", "Revboo", "GoHighLevel", "CAIO"],
+        },
+      },
+      output: { format: { type: "audio/pcm", rate: SAMPLE_RATE } },
+    },
+    replace: {
+      CAIO: "chief A I officer",
+      Revboo: "Rev boo",
+      n8n: "n eight n",
+      EDDM: "E D D M",
+    },
+  };
+  const tools = voiceTools();
+  if (tools.length) session.tools = tools;
+  return session;
+}
+
+function seedHistory() {
+  (TalkShared.history || []).forEach((item) => {
+    if (!item || (item.role !== "user" && item.role !== "assistant")) return;
+    const text = historyText(item.content);
+    if (!text || !state.ws || state.ws.readyState !== 1) return;
+    state.ws.send(JSON.stringify({
+      type: "conversation.item.create",
+      item: {
+        type: "message",
+        role: item.role,
+        content: [{ type: item.role === "assistant" ? "output_text" : "input_text", text }],
+      },
+    }));
+  });
+}
+
+let toolQueue = [];
+let toolTimer = 0;
+function routeTool(msg) {
+  toolQueue.push(msg);
+  clearTimeout(toolTimer);
+  toolTimer = setTimeout(flushTools, 40);
+}
+
+async function flushTools() {
+  const batch = toolQueue.splice(0);
+  for (let i = 0; i < batch.length; i += 1) {
+    const msg = batch[i];
+    const name = msg && msg.name;
+    let args = {};
+    try { args = JSON.parse((msg && msg.arguments) || "{}"); } catch (err) { args = {}; }
+    const handler = TalkShared.handlers && name && TalkShared.handlers[name];
+    let result;
+    try {
+      result = handler ? await handler(args) : { ok: false, error: "no handler" };
+    } catch (err) {
+      result = { ok: false, error: "tool failed" };
+    }
+    TalkShared.history.push({ role: "tool", name: name || "", content: JSON.stringify(result == null ? {} : result) });
+    if (!state.ws || state.ws.readyState !== 1 || state.ended) continue;
+    state.ws.send(JSON.stringify({
+      type: "conversation.item.create",
+      item: {
+        type: "function_call_output",
+        call_id: msg.call_id,
+        output: JSON.stringify(result == null ? {} : result),
+      },
+    }));
+  }
+  if (state.ws && state.ws.readyState === 1 && !state.ended) {
+    state.ws.send(JSON.stringify({ type: "response.create" }));
+  }
+}
+
+function connectSocket(secret, instructions) {
+  let ws;
+  try {
+    ws = new WebSocket(REALTIME_URL, ["xai-client-secret." + secret.value]);
+  } catch {
+    setFallback();
+    return;
+  }
+  state.ws = ws;
+  ws.binaryType = "arraybuffer";
+  const fail = () => {
+    if (!state.ended && state.mode === "connecting") setFallback();
+  };
+  const openTimer = setTimeout(fail, 12000);
+  ws.onerror = fail;
+  ws.onclose = () => {
+    clearTimeout(openTimer);
+    if (!state.ended && state.mode === "live") {
+      setStatus("The voice connection dropped.");
+      $("#talk-end").textContent = "Close";
+      cleanupAudio();
+    }
+  };
+  ws.onopen = () => {
+    ws.send(JSON.stringify({ type: "session.update", session: voiceSession(instructions) }));
+  };
+  ws.onmessage = (event) => {
+    if (state.ended) return;
+    if (event.data instanceof ArrayBuffer) {
+      playPcm(new Int16Array(event.data));
+      return;
+    }
+    let msg;
+    try { msg = JSON.parse(event.data); } catch { return; }
+    handleEvent(msg, secret, openTimer);
+  };
+}
+
+function handleEvent(msg, secret, openTimer) {
+  const type = msg && msg.type;
+  if (type === "session.updated") {
+    clearTimeout(openTimer);
+    state.sessionReady = true;
+    state.mode = "live";
+    setStatus("Listening");
+    startMeter();
+    armLimit(secret);
+    if (!state.greeted) {
+      state.greeted = true;
+      seedHistory();
+      const prior = TalkShared.history.some((item) => item && (item.role === "user" || item.role === "assistant"));
+      if (!prior) {
+        state.ws.send(JSON.stringify({
+          type: "response.create",
+          response: {
+            instructions: "Greet Brandon in one or two short sentences. Say you are Chase's AI assistant, not Chase. Invite one question about the 90-day build. The price is $10,000, $10,000, and $5,000, $25,000 total, and it is not negotiable.",
+          },
+        }));
+      }
+    }
+    return;
+  }
+  if (type === "response.function_call_arguments.done") {
+    routeTool(msg);
+    return;
+  }
+  if (type === "input_audio_buffer.speech_started") {
+    stopPlayback();
+    setStatus("Listening");
+    return;
+  }
+  if (type === "conversation.item.input_audio_transcription.updated") {
+    state.userLive = textOf(msg);
+    renderLog();
+    return;
+  }
+  if (type === "conversation.item.input_audio_transcription.completed") {
+    commitLine("Brandon", textOf(msg) || state.userLive, true);
+    state.userLive = "";
+    renderLog();
+    return;
+  }
+  if (type === "response.output_audio.delta" || type === "response.audio.delta") {
+    setStatus("Speaking");
+    const b64 = msg.delta || msg.audio;
+    if (typeof b64 === "string" && b64) playPcm(b64ToPcm(b64));
+    return;
+  }
+  if (type === "response.output_audio_transcript.delta" || type === "response.audio_transcript.delta") {
+    state.assistantLive += msg.delta || "";
+    renderLog();
+    return;
+  }
+  if (type === "response.output_audio_transcript.done" || type === "response.audio_transcript.done") {
+    commitLine("Chase's AI", textOf(msg) || state.assistantLive, false);
+    state.assistantLive = "";
+    renderLog();
+    return;
+  }
+  if (type === "response.done") {
+    if (state.assistantLive) {
+      commitLine("Chase's AI", state.assistantLive, false);
+      state.assistantLive = "";
+      renderLog();
+    }
+    if (state.mode === "live") setStatus("Listening");
+    return;
+  }
+  if (type === "error") {
+    const detail = msg.error && (msg.error.message || msg.error.code || "");
+    if (/auth|unauthor|token|secret|permission/i.test(String(detail)) && state.mode === "connecting") {
+      clearTimeout(openTimer);
+      setFallback();
+    }
+  }
+}
+
+function textOf(msg) {
+  if (!msg) return "";
+  if (typeof msg.transcript === "string") return msg.transcript;
+  if (typeof msg.delta === "string" && /completed|done/.test(msg.type || "")) return msg.delta;
+  return "";
+}
+
+function b64ToPcm(b64) {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return new Int16Array(bytes.buffer);
+}
+
+function playPcm(int16) {
+  const ctx = state.ctx;
+  if (!ctx || !int16.length) return;
+  const floats = new Float32Array(int16.length);
+  for (let i = 0; i < int16.length; i += 1) floats[i] = int16[i] / 32768;
+  const buffer = ctx.createBuffer(1, floats.length, SAMPLE_RATE);
+  buffer.copyToChannel(floats, 0);
+  const src = ctx.createBufferSource();
+  src.buffer = buffer;
+  src.connect(state.playGain);
+  const now = ctx.currentTime;
+  if (state.playAt < now + 0.05) state.playAt = now + 0.06;
+  src.start(state.playAt);
+  state.playAt += buffer.duration;
+  state.sources.add(src);
+  src.onended = () => state.sources.delete(src);
+}
+
+function stopPlayback() {
+  state.playAt = 0;
+  state.sources.forEach((src) => {
+    try { src.stop(); } catch (err) { /* already stopped */ }
+  });
+  state.sources.clear();
+}
+
+function startMeter() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bars = [...document.querySelectorAll("#talk-bars i")];
+  const orb = $("#talk-orb");
+  const data = new Uint8Array(state.analyser ? state.analyser.fftSize : 0);
+  cancelAnimationFrame(state.raf);
+  const tick = () => {
+    if (state.ended || state.mode !== "live") return;
+    if (state.analyser && !reduce) {
+      state.analyser.getByteTimeDomainData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i += 1) {
+        const v = (data[i] - 128) / 128;
+        sum += v * v;
+      }
+      const level = Math.min(1, Math.sqrt(sum / data.length) * 4);
+      if (orb) orb.style.transform = "scale(" + (1 + level * 0.18).toFixed(3) + ")";
+      bars.forEach((bar, i) => {
+        const sample = data[(i * 8) % data.length] || 128;
+        const h = 6 + Math.min(1, Math.abs(sample - 128) / 40) * 28;
+        bar.style.height = h.toFixed(1) + "px";
+      });
+    }
+    state.raf = requestAnimationFrame(tick);
+  };
+  state.raf = requestAnimationFrame(tick);
+}
+
+function armLimit(secret) {
+  clearTimeout(state.limitTimer);
+  let ms = (Number(secret.session_limit_seconds) || 600) * 1000;
+  if (typeof secret.expires_at === "number") {
+    const until = secret.expires_at * 1000 - Date.now();
+    if (until > 15000) ms = Math.min(ms, until);
+  }
+  state.limitTimer = setTimeout(() => endCall("time"), ms);
+}
+
+function stopStream(stream) {
+  if (!stream) return;
+  stream.getTracks().forEach((track) => {
+    try { track.stop(); } catch (err) { /* already stopped */ }
+  });
+}
+
+function cleanupAudio() {
+  cancelAnimationFrame(state.raf);
+  clearTimeout(state.limitTimer);
+  stopPlayback();
+  state.pending = [];
+  state.sessionReady = false;
+  if (state.processor) {
+    try { state.processor.disconnect(); } catch (err) { /* already gone */ }
+    state.processor.onaudioprocess = null;
+    state.processor = null;
+  }
+  stopStream(state.stream);
+  state.stream = null;
+  if (state.ws && state.ws.readyState < 2) {
+    try { state.ws.close(); } catch (err) { /* already closing */ }
+  }
+  state.ws = null;
+  state.greeted = false;
+}
+
+function endCall(why) {
+  if (state.mode === "preview") {
+    cancelAnimationFrame(state.raf);
+    closeSheet();
+    setReady();
+    return;
+  }
+  const wasLive = state.mode === "live" || state.mode === "connecting";
+  state.ended = true;
+  cleanupAudio();
+  if (state.mode === "fallback") return;
+  if (why === "time" && wasLive) {
+    setStatus("Ten minutes is the cap on this call. Text Chase to keep going.");
+    const end = $("#talk-end");
+    if (end) end.textContent = "Close";
+    state.mode = "ready";
+    state.ended = false;
+    return;
+  }
+  closeSheet();
+  if (state.mode !== "fallback") setReady();
+  state.ended = false;
+  const end = $("#talk-end");
+  if (end) end.textContent = "End call";
+}
+
+try {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  } else {
+    mount();
+  }
+} catch (err) {
+  /* The plan page must keep working if this file fails. */
+}
+})();

@@ -419,6 +419,47 @@ header{display:flex;align-items:center;gap:18px;justify-content:space-between;ma
     <div class="end"><b>🧠 The brain</b>Checks the pulse daily and keeps finding the next thing to improve</div>
   </div>
   </section>
+
+<section class="next" id="after90">
+  <div class="next-h">
+    <h2>After day 90</h2>
+    <span class="tag proposal">PROPOSAL</span>
+  </div>
+  <p class="next-intro">On day 60 we review the first 30 days of real results and decide together what comes next, whether that's continuing or handing the system to your team with everything they need to run it.</p>
+  <div class="next-grid">
+    <article class="ncard">
+      <b>Continue the build</b>
+      <p>$3,000 to $10,000 a month, depending on scope. Content, social and video ads are what move the number.</p>
+    </article>
+    <article class="ncard">
+      <b>Revboo video engine</b>
+      <small>Revboo is short for Revenue Boost.</small>
+      <p>From $2,000 a month for 20 fresh video ads, delivered every week.</p>
+    </article>
+    <article class="ncard">
+      <b>Add social</b>
+      <p>+$3,000 a month ($5,000 total): 30 videos plus stills and extras, spread across YouTube, TikTok, Facebook, Instagram Reels, LinkedIn and Shorts, plus long-form explainers and AI podcasts.</p>
+    </article>
+  </div>
+  <div class="ways">
+    <span class="ways-k">Three ways we work</span>
+    <div class="ways-pills">
+      <span>Revboo: the video ad engine</span>
+      <span>Infinite AI: AI employees and AI infrastructure builds</span>
+      <span>Growth partner: happy to talk about building synergy</span>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why-price">
+  <h2>Why it's priced this way</h2>
+  <p>This is the minimum I can do it right for. The first stretch is the heavy lift: laying the infrastructure, the thought and the testing. I've built this many times across voice AI, text AI and video, so you skip the guessing. I'm the second floodgate you add on. Results build as the system lands, and I'll likely save you 150+ hours of your own time doing it.</p>
+</section>
+
+<div class="thanks" id="thanks">
+  <p>Brandon, thank you for the opportunity to look at your project. If you'd rather not move forward, take any of these ideas and run with them. Happy to hear a no.</p>
+  <div class="sign"><b>— Chase</b><span class="pill made">Made by Infinite AI</span></div>
+</div>
 <div class="cc" id="cc"><span class="k" id="cck">WALKTHROUGH</span><span id="cct"></span><div class="bar"><i id="ccb"></i></div></div>
 <footer style="margin-top:20px;color:var(--mut);font-size:11px;line-height:1.6">REAL: the Las Colinas business scrape counts. DEMO and CONCEPT: the sends, swarm verdicts, Jamie's call and the brain map illustrate the plan. Nothing has been sent. Built by Infinite AI · myinfinite.ai</footer>
 </div>
@@ -478,7 +519,28 @@ img,svg,video{max-width:100%}
 .bcard li:before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--live)}
 .badge-end{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.35);color:#d9f5e5;font-size:14px;line-height:1.45}
 .badge-end{font-weight:600}
-@media(max-width:1100px){.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tag.proposal{background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.4)}
+.next,.why{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.next h2,.why h2{margin:0;font-size:24px;letter-spacing:-.4px}
+.next-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.next-intro,.why p{color:#cfd3d8;font-size:14.5px;line-height:1.55;margin:10px 0 0;max-width:820px}
+.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.ncard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;opacity:0;transform:translateY(12px)}
+.next.in .ncard{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease,border-color .25s,box-shadow .25s}
+.next.in .ncard:nth-child(2){transition-delay:.08s}.next.in .ncard:nth-child(3){transition-delay:.16s}
+.next.in .ncard:hover{transform:translateY(-3px);border-color:rgba(255,215,0,.4);box-shadow:0 14px 36px -20px rgba(255,215,0,.4)}
+.ncard b{display:block;font-size:16px;margin:0 0 4px;letter-spacing:-.2px}
+.ncard small{display:block;color:var(--gold);font-size:11.5px;margin-bottom:4px}
+.ncard p{margin:0;color:#cfd3d8;font-size:13.5px;line-height:1.5}
+.ways{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ways-k{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.ways-pills{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.ways-pills span{font-size:12px;line-height:1.35;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 10px;color:#dfe3e7}
+.thanks{text-align:center;margin:26px auto 4px;max-width:680px;padding:8px 12px 0}
+.thanks p{margin:0 0 12px;color:#eef0f2;font-size:16px;line-height:1.55}
+.sign{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.sign b{color:var(--gold);font-size:16px;font-weight:700}
+@media(max-width:1100px){.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.next-grid{grid-template-columns:1fr}}
 @media(max-width:700px){
   .wrap{padding:14px 14px 32px}
   header{gap:10px}
@@ -493,7 +555,9 @@ img,svg,video{max-width:100%}
   .cc{font-size:14.5px;padding:12px 14px;width:calc(100% - 20px);bottom:10px}
   .hero h1{font-size:28px;letter-spacing:-.6px}
   .studios figure{min-height:150px}
-  .dlv h2,.badge-h h2{font-size:22px}
+  .dlv h2,.badge-h h2,.next h2,.why h2{font-size:22px}
+  .next,.why{padding:14px}
+  .next-grid{grid-template-columns:1fr}
   .badge{padding:12px}
   .badge-h{flex-wrap:wrap;align-items:flex-start}
   .badge-grid{grid-template-columns:1fr}
@@ -501,7 +565,7 @@ img,svg,video{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
-  .rv,.pillars .pl,.layers .ly,.top3 .t3,.ends .end,.bcard,.wt i,.layers:before{opacity:1 !important;transform:none !important}
+  .rv,.pillars .pl,.layers .ly,.top3 .t3,.ends .end,.bcard,.ncard,.wt i,.layers:before{opacity:1 !important;transform:none !important}
   #stars{display:none}
 }
 </style>
@@ -897,7 +961,7 @@ if(!REDUCE){(function(){const c=document.getElementById('stars'),x=c.getContext(
 function countUp(e){const n=+e.dataset.count,pre=e.dataset.pre||'';if(REDUCE){e.textContent=pre+n.toLocaleString();return;}const t0=performance.now();(function s(now){const k=Math.min(1,(now-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));e.textContent=pre+v.toLocaleString();if(k<1)requestAnimationFrame(s)})(t0)}
 document.querySelectorAll('.mo .a').forEach(a=>{const n=a.textContent.replace(/[^0-9]/g,'');a.dataset.count=n;a.dataset.pre='$';});
 const tb=document.querySelector('.tot b');if(tb){tb.dataset.count='25000';tb.dataset.pre='$';}
-const rvs=document.querySelectorAll('.hero,.sec,.dlv,.dlv .flow .fs,.pillars,.stack,.top3,.prop,.ends,.proof,.badge');
+const rvs=document.querySelectorAll('.hero,.sec,.dlv,.dlv .flow .fs,.pillars,.stack,.top3,.prop,.ends,.proof,.badge,.next,.why,.thanks');
 if(REDUCE){rvs.forEach(e=>e.classList.add('in'));document.querySelectorAll('[data-count]').forEach(e=>{e.dataset.done=1;countUp(e);});}
 else{rvs.forEach(e=>e.classList.add('rv'));
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('[data-count]').forEach(e=>{if(!e.dataset.done){e.dataset.done=1;countUp(e)}});io.unobserve(en.target)}}),{threshold:.12});

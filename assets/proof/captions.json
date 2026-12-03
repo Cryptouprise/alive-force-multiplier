@@ -1,0 +1,23 @@
+{
+  "live-booked": {
+    "caption": "Live booked appointments, recordings one tap away.",
+    "w": 1080,
+    "h": 2340,
+    "bytes": 174696,
+    "path": "/workspace/alive/proof/shots/live-booked.webp"
+  },
+  "live-board": {
+    "caption": "Live call board and who is working.",
+    "w": 1080,
+    "h": 2340,
+    "bytes": 153310,
+    "path": "/workspace/alive/proof/shots/live-board.webp"
+  },
+  "live-brain": {
+    "caption": "One brain running every channel and company.",
+    "w": 1080,
+    "h": 2340,
+    "bytes": 227854,
+    "path": "/workspace/alive/proof/shots/live-brain.webp"
+  }
+}

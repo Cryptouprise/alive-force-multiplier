@@ -1,0 +1,60 @@
+{
+  "segment": "tour-demo",
+  "pillar": "Homing beacon (scrape / enrich data). Plan.html section 01 is 'Page one, step by step · the homing beacon agent'. This is not one of the 16 named channel pillars; it is the first agent tour-3 calls 'one pillar.' The dashboard's REAL hero is the Las Colinas scrape.",
+  "placement": {
+    "insert_after_clip": "tour-2",
+    "scene": "#s-one / #flow1",
+    "anchor": "#pillar-scrape",
+    "split_word": "locks onto",
+    "split_end_time_s": 2.86,
+    "recommended_resume_word": "skip",
+    "recommended_resume_start_time_s": 5.10,
+    "note": "Pause tour-2 at the end of 'locks onto' (2.86s). Play tour-demo-1 through tour-demo-6. Resume tour-2 at 'skip traces the owner…' (5.10s), which skips 'every business around the studio,' already shown on the dashboard. If you instead resume immediately after the split, the next word is 'every' at 2.86s (same timestamp as the end of 'onto'; the comma-space after 'onto' ends at 2.87s)."
+  },
+  "total_duration_s": 46.68,
+  "word_count": 131,
+  "beats": [
+    {
+      "file": "tour-demo-1",
+      "duration_s": 9.40,
+      "selector": "#open-dashboard",
+      "also": ["#pillar-scrape"],
+      "text": "Here's this pillar actually working. Watch, I'll click Dashboard. This is a mock-up of what your dashboard could look like, and what would actually be happening."
+    },
+    {
+      "file": "tour-demo-2",
+      "duration_s": 11.31,
+      "selector": ".kpis",
+      "also": ["#k_found", "#k_valid", "#k_emails"],
+      "text": "The scrape is live on the board. The real numbers from Las Colinas: two hundred seventeen businesses found, two hundred sixteen valid mailing addresses, and fifty-five emails."
+    },
+    {
+      "file": "tour-demo-3",
+      "duration_s": 5.96,
+      "selector": "#map",
+      "also": [],
+      "text": "That's the radius map: every business in the first half-mile, plotted as the agent finds them."
+    },
+    {
+      "file": "tour-demo-4",
+      "duration_s": 9.87,
+      "selector": "#pipe",
+      "also": ["#feed"],
+      "text": "In the pipeline, you can watch the scrape and the enrich and validate steps fill in, one business at a time. Over in the live feed, you see it happening."
+    },
+    {
+      "file": "tour-demo-5",
+      "duration_s": 8.83,
+      "selector": ".caps",
+      "also": ["#approval"],
+      "text": "And here are today's caps, so the work stays steady, not overbearing. After the list is built, other pillars can use it, like cold email."
+    },
+    {
+      "file": "tour-demo-6",
+      "duration_s": 1.31,
+      "selector": "#pillar-scrape",
+      "also": ["#s-one", "#flow1", "nav.topnav a[href='plan.html']"],
+      "text": "Back to the pillars."
+    }
+  ]
+}

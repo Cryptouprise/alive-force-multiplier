@@ -1,0 +1,73 @@
+{
+  "segment": "tour-demo2",
+  "pillar": "Video creative (plan.html .pillars .pl:nth-child(2), label 'Video creative' \u00b7 'Fresh ads every month, 3 studios'). Spoken in tour-3 as the word 'video' in the list: 'Ads, video, social\u2026'",
+  "placement": {
+    "insert_after_clip": "tour-3",
+    "scene": "#s-brain",
+    "anchor": ".pillars .pl:nth-child(2)",
+    "split_word": "video",
+    "split_end_time_s": 6.02,
+    "recommended_cut_s": 6.14,
+    "recommended_resume_word": "social",
+    "recommended_resume_start_time_s": 6.14,
+    "note": "The word 'video' in tour-3 runs 5.42\u20136.02s. The comma after it ends at 6.14s, which is also when 'social' begins. Recommended: pause at 6.14s (after 'Ads, video,'), play tour-demo2-1 through tour-demo2-5, then resume tour-3 at 'social, cold email\u2026' (6.14s)."
+  },
+  "total_duration_s": 31.61,
+  "word_count": 96,
+  "ours_vs_theirs": {
+    "page_one_video_area": "#package .pack-vids on index.html",
+    "we_made": "Every video on page one and on package.html#videos is labeled 'Made by Infinite AI' (and 'Built from ALIVE's own footage', except the concept clip). Selectors on index: .pack-vids, and the anchors package.html#demo, #why-alive, #presenter, #ad-a, #ad-b, #ad-c, #ad-d, #ad-e, #recreation.",
+    "alive_already_had": "I could not find any of ALIVE's existing video ads on index.html or package.html. The 'ALIVE's own' / #theirs section on package.html is photos, logo, and a gallery \u2014 no <video> tags. On index.html, the only 'ALIVE's own' item in the package band is the photo gallery link: .pack-links a:has(.pill.theirs). The script says this plainly and does not guess at their current ads or performance."
+  },
+  "beats": [
+    {
+      "file": "tour-demo2-1",
+      "duration_s": 4.99,
+      "selector": "nav.topnav a[href='index.html']",
+      "also": [
+        "#package"
+      ],
+      "text": "Let me show you a quick example. We'll jump to page one, down to the videos."
+    },
+    {
+      "file": "tour-demo2-2",
+      "duration_s": 7.81,
+      "selector": ".pack-links a:has(.pill.theirs)",
+      "also": [
+        "#package"
+      ],
+      "text": "Anything with the gray outline is ALIVE's own material, like your photo gallery. Everything with the green label, we made for you."
+    },
+    {
+      "file": "tour-demo2-3",
+      "duration_s": 8.83,
+      "selector": ".pack-vids",
+      "also": [
+        "#package"
+      ],
+      "text": "This row is what we built for you, all labeled Made by Infinite AI: short ads and brand films, built from ALIVE's own footage."
+    },
+    {
+      "file": "tour-demo2-4",
+      "duration_s": 8.83,
+      "selector": ".pack-vids a.vert",
+      "also": [
+        ".pack-vids a[href='package.html#ad-a']",
+        ".pack-vids a[href='package.html#ad-b']",
+        ".pack-vids a[href='package.html#ad-c']"
+      ],
+      "text": "Look at the ads. They hook you in the first second, they have captions, they move at a pace made for the scroll, and they end on a clear offer."
+    },
+    {
+      "file": "tour-demo2-5",
+      "duration_s": 1.15,
+      "selector": "nav.topnav a[href='plan.html']",
+      "also": [
+        ".tease a.btn-pack[href='plan.html']",
+        "#s-brain",
+        ".pillars .pl:nth-child(2)"
+      ],
+      "text": "Back to the plan."
+    }
+  ]
+}

@@ -181,7 +181,7 @@ function mount() {
     '<div class="talk-camrow"><button type="button" id="talk-cam" aria-pressed="false">Camera</button><div class="talk-self" id="talk-self-wrap" hidden><video id="talk-self" playsinline autoplay muted></video></div></div>',
     '<p class="talk-status" id="talk-status">Connecting</p>',
     '<div id="talk-pane-talk">',
-    '<canvas id="talk-orb-canvas" width="480" height="480" aria-hidden="true"></canvas>',
+    '<div id="talk-orb-stage"><img id="talk-orb-art" alt="" width="800" height="800" src="assets/orb-base.webp" srcset="assets/orb-base.webp 1x, assets/orb-base@2x.webp 2x"><canvas id="talk-orb-canvas" width="480" height="480" aria-hidden="true"></canvas></div>',
     '<div class="talk-bars" id="talk-bars" aria-hidden="true"></div>',
     '<pre id="talk-debug" hidden></pre>',
     '<div class="talk-log" id="talk-log" aria-live="polite"></div>',
@@ -423,7 +423,7 @@ function startOrb() {
     }
     if (bigCanvas) {
       fitCanvas(bigCanvas);
-      drawJarvis(bigCanvas, now, level, reduce, slow);
+      drawPlate(bigCanvas, now, level, mood, reduce, slow);
     }
   };
   const loop = (now) => {
@@ -431,6 +431,81 @@ function startOrb() {
     if (!reduce) state.orbRaf = requestAnimationFrame(loop);
   };
   loop(0);
+}
+
+function drawPlate(canvas, now, level, mood, reduce, slow) {
+  fitCanvas(canvas);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const size = canvas.width;
+  const t = reduce ? 0 : now / 1000;
+  const energy = Math.max(0, Math.min(1, level));
+  ctx.clearRect(0, 0, size, size);
+  ctx.save();
+  ctx.translate(size / 2, size / 2);
+  ctx.globalCompositeOperation = "lighter";
+  const dots = slow > 2 ? 14 : 34;
+  for (let i = 0; i < dots; i += 1) {
+    const dir = i % 2 ? 1 : -1;
+    const a = t * (0.12 + (i % 5) * 0.025) * dir + (i / dots) * Math.PI * 2;
+    const ring = size * (0.1 + (i % 6) * 0.028);
+    const fade = 0.2 + 0.8 * Math.abs(Math.sin(t * 0.7 + i));
+    ctx.fillStyle = "rgba(125,220,255," + (0.22 * fade).toFixed(3) + ")";
+    ctx.beginPath();
+    ctx.arc(Math.cos(a) * ring, Math.sin(a) * ring, Math.max(0.6, size * 0.0035), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const amp = size * (mood === "idle" ? 0.0035 : 0.005 + energy * 0.018);
+  const base = size * 0.335;
+  ctx.beginPath();
+  const steps = 96;
+  for (let i = 0; i <= steps; i += 1) {
+    const a = (i / steps) * Math.PI * 2;
+    const w = Math.sin(a * 4 + t) * 0.7 + Math.sin(a * 7 - t * 0.8) * 0.3;
+    const r = base + w * amp;
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.strokeStyle = "rgba(150,230,255,0.7)";
+  ctx.lineWidth = Math.max(1, size * 0.0035);
+  ctx.shadowColor = "rgba(90,200,255,0.85)";
+  ctx.shadowBlur = slow > 3 ? 0 : size * 0.015;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  [[0.3, 0.11, 0.22, "rgba(200,230,255,0.32)"], [0.24, 0.15, -0.16, "rgba(170,215,255,0.26)"]].forEach((ring) => {
+    ctx.save();
+    ctx.rotate(t * ring[2]);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, size * ring[0], size * ring[1], 0, 0, Math.PI * 2);
+    ctx.strokeStyle = ring[3];
+    ctx.lineWidth = Math.max(1, size * 0.0025);
+    ctx.stroke();
+    ctx.restore();
+  });
+  const ripple = (t % 3.6) / 3.6;
+  ctx.beginPath();
+  ctx.arc(0, 0, size * (0.06 + ripple * 0.3), 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(180,235,255," + ((1 - ripple) * 0.28).toFixed(3) + ")";
+  ctx.lineWidth = Math.max(1, size * 0.005);
+  ctx.stroke();
+  const flick = Math.min(0.42, 0.16 + 0.08 * Math.sin(t * 6) + energy * 0.1);
+  const flare = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.07);
+  flare.addColorStop(0, "rgba(220,245,255," + flick.toFixed(3) + ")");
+  flare.addColorStop(1, "rgba(80,180,255,0)");
+  ctx.fillStyle = flare;
+  ctx.beginPath();
+  ctx.arc(0, 0, size * 0.07, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  const art = document.getElementById("talk-orb-art");
+  if (!art) return;
+  const idle = 1.015 + (reduce ? 0 : Math.sin(t * 1.15) * 0.015);
+  const scale = Math.min(1.08, idle + energy * 0.05);
+  art.style.transform = "scale(" + scale.toFixed(4) + ")";
+  art.style.filter = "brightness(" + (1 + Math.min(0.14, energy * 0.14)).toFixed(3) + ") saturate(" + (1 + Math.min(0.18, energy * 0.2)).toFixed(3) + ")";
 }
 
 function paintDock(ctx, size, now, level, reduce) {
@@ -455,260 +530,6 @@ function paintDock(ctx, size, now, level, reduce) {
   ctx.ellipse(0, 0, size * 0.34, size * 0.12, t * 0.4, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
-}
-
-const JARVIS_MAX = 1200;
-const jarvis = { gl: null, canvas: null, count: JARVIS_MAX };
-
-function glShader(gl, type, source) {
-  const shader = gl.createShader(type);
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.warn(gl.getShaderInfoLog(shader));
-    return null;
-  }
-  return shader;
-}
-
-function glProgram(gl, vs, fs) {
-  const vert = glShader(gl, gl.VERTEX_SHADER, vs);
-  const frag = glShader(gl, gl.FRAGMENT_SHADER, fs);
-  if (!vert || !frag) return null;
-  const program = gl.createProgram();
-  gl.attachShader(program, vert);
-  gl.attachShader(program, frag);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.warn(gl.getProgramInfoLog(program));
-    return null;
-  }
-  return program;
-}
-
-function bufferData(gl, array, usage) {
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, array, usage || gl.STATIC_DRAW);
-  return buffer;
-}
-
-function ensureJarvis(canvas) {
-  if (jarvis.gl && jarvis.canvas === canvas) return jarvis.gl;
-  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
-  if (!gl) return null;
-  const quadVs = "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}";
-  const quadFs = [
-    "precision mediump float;",
-    "uniform vec2 uRes;uniform float uTime;uniform float uLevel;uniform float uReduce;",
-    "float jag(float ang){",
-    "return sin(ang*9.0+uTime*1.6)*0.42+sin(ang*21.0-uTime*2.2)*0.33+sin(ang*43.0+1.7)*0.25;",
-    "}",
-    "void main(){",
-    "vec2 p=(gl_FragCoord.xy-0.5*uRes)/min(uRes.x,uRes.y);",
-    "float r=length(p);float ang=atan(p.y,p.x);",
-    "float amp=0.012+uLevel*0.07;",
-    "vec3 col=vec3(0.0);",
-    "col+=vec3(1.0)*exp(-r*r*70.0)*0.9;",
-    "col+=vec3(0.35,0.85,1.0)*exp(-r*r*22.0)*0.35;",
-    "float inner=0.14+jag(ang*1.4)*amp*0.4;",
-    "col+=vec3(0.3,0.8,1.0)*exp(-abs(r-inner)*48.0)*0.7;",
-    "float rim=0.33+jag(ang)*amp;",
-    "col+=vec3(0.45,0.95,1.0)*exp(-abs(r-rim)*55.0)*(0.9+uLevel*2.2);",
-    "float flare=exp(-abs(p.y)*52.0)*exp(-p.x*p.x*4.2);",
-    "col+=vec3(0.8,0.95,1.0)*flare;",
-    "float eq=length(vec2(p.x/0.46,p.y/0.04));",
-    "col+=vec3(0.75,0.9,1.0)*exp(-abs(eq-1.0)*28.0)*0.85;",
-    "float eq2=length(vec2(p.x/0.40,p.y/0.026));",
-    "col+=vec3(1.0,0.46,0.16)*exp(-abs(eq2-1.0)*36.0)*0.95;",
-    "float hud=exp(-abs(r-0.46)*160.0);",
-    "col+=vec3(0.72,0.86,1.0)*hud*0.8;",
-    "float tick=smoothstep(0.08,0.0,abs(fract(ang*36.0)-0.5)-0.36);",
-    "col+=vec3(0.8,0.9,1.0)*tick*exp(-abs(r-0.46)*48.0)*0.9;",
-    "vec2 gA=vec2(cos(2.25),sin(2.25))*0.46;",
-    "vec2 gB=vec2(cos(-0.85),sin(-0.85))*0.46;",
-    "col+=vec3(0.7,0.88,1.0)*(exp(-abs(length(p-gA)-0.045)*90.0)+exp(-abs(length(p-gB)-0.038)*90.0));",
-    "float dash=step(0.48,p.x)*step(p.x,0.62)*smoothstep(0.22,0.02,abs(fract(p.y*22.0)-0.5));",
-    "col+=vec3(0.65,0.85,1.0)*dash*step(0.08,abs(p.y))*0.55;",
-    "float leftArc=smoothstep(0.55,0.0,abs(ang-3.05))*exp(-abs(r-0.49)*55.0);",
-    "float lowArc=smoothstep(0.5,0.0,abs(ang+0.75))*exp(-abs(r-0.48)*55.0);",
-    "col+=vec3(1.0,0.42,0.12)*(leftArc+lowArc);",
-    "float wave=fract(uTime/3.2);",
-    "col+=vec3(0.45,0.9,1.0)*exp(-abs(r-(0.05+wave*0.42))*90.0)*(1.0-wave);",
-    "float a=clamp(max(col.r,max(col.g,col.b)),0.0,1.0);",
-    "gl_FragColor=vec4(col*a,a);",
-    "}",
-  ].join("");
-  const pointVs = [
-    "attribute vec3 aPos;attribute float aSeed;",
-    "uniform float uTime;uniform float uLevel;uniform float uFit;uniform float uSpin;",
-    "varying float vSeed;varying float vFade;",
-    "void main(){",
-    "float cy=cos(uSpin),sy=sin(uSpin);",
-    "vec3 p=vec3(cy*aPos.x+sy*aPos.z,aPos.y,-sy*aPos.x+cy*aPos.z);",
-    "float fade=0.25+0.75*abs(sin(uTime*1.3+aSeed*9.0));",
-    "float z=2.35+p.z*uFit;",
-    "gl_Position=vec4(p.xy*uFit/z,0.0,1.0);",
-    "gl_PointSize=clamp((1.5+uLevel*2.2+fade*1.2)*(5.2/z),1.0,7.0);",
-    "vSeed=aSeed;vFade=fade*(0.35+0.65*p.z);",
-    "}",
-  ].join("");
-  const pointFs = [
-    "precision mediump float;varying float vFade;",
-    "void main(){vec2 q=gl_PointCoord*2.0-1.0;float d=dot(q,q);if(d>1.0)discard;",
-    "float a=exp(-d*2.8)*vFade;gl_FragColor=vec4(vec3(0.62,0.92,1.0)*a,a);}",
-  ].join("");
-  const ringVs = [
-    "attribute vec3 aPos;attribute float aKind;",
-    "uniform float uSpin;uniform float uTilt;uniform float uYaw;uniform float uFit;uniform float uGrow;",
-    "varying float vKind;",
-    "void main(){",
-    "vec3 q=aPos*uGrow;",
-    "float c=cos(uSpin),s=sin(uSpin);",
-    "q=vec3(c*q.x-s*q.y,s*q.x+c*q.y,q.z);",
-    "float cx=cos(uTilt),sx=sin(uTilt);",
-    "q=vec3(q.x,cx*q.y-sx*q.z,sx*q.y+cx*q.z);",
-    "float cz=cos(uYaw),sz=sin(uYaw);",
-    "q=vec3(cz*q.x-sz*q.z,q.y,sz*q.x+cz*q.z);",
-    "float z=2.55+q.z;",
-    "gl_Position=vec4(q.x*uFit/z,q.y*uFit/z,0.0,1.0);",
-    "vKind=aKind;",
-    "}",
-  ].join("");
-  const ringFs = [
-    "precision mediump float;varying float vKind;uniform float uAlpha;",
-    "void main(){",
-    "vec3 col=vKind>0.5?vec3(1.0,0.5,0.18):vec3(0.86,0.93,1.0);",
-    "gl_FragColor=vec4(col*uAlpha,uAlpha);",
-    "}",
-  ].join("");
-  const glow = glProgram(gl, quadVs, quadFs);
-  const points = glProgram(gl, pointVs, pointFs);
-  const rings = glProgram(gl, ringVs, ringFs);
-  if (!glow || !points || !rings) return null;
-  const quad = bufferData(gl, new Float32Array([-1, -1, 3, -1, -1, 3]));
-  const seeds = new Float32Array(JARVIS_MAX);
-  const pos = new Float32Array(JARVIS_MAX * 3);
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < JARVIS_MAX; i += 1) {
-    const y = 1 - (i / (JARVIS_MAX - 1)) * 2;
-    const radius = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = golden * i;
-    const shell = i % 6 === 0 ? 0.42 + Math.random() * 0.16 : 0.78 + Math.random() * 0.22;
-    pos[i * 3] = Math.cos(theta) * radius * shell;
-    pos[i * 3 + 1] = y * shell;
-    pos[i * 3 + 2] = Math.sin(theta) * radius * shell;
-    seeds[i] = Math.random();
-  }
-  const specs = [
-    { r: 0.86, tilt: 0.72, yaw: 0.35, spin: 0.33, ticks: 28, orange: 0 },
-    { r: 1.02, tilt: 1.05, yaw: 1.15, spin: -0.22, ticks: 22, orange: 0 },
-    { r: 1.16, tilt: 0.48, yaw: 2.0, spin: 0.16, ticks: 18, orange: 0 },
-    { r: 1.34, tilt: 1.42, yaw: 0.05, spin: 0.1, ticks: 48, orange: 1 },
-  ];
-  specs.forEach((spec) => {
-    const seg = 160;
-    const line = new Float32Array((seg + 1) * 3);
-    const kind = new Float32Array(seg + 1);
-    const ticks = [];
-    for (let i = 0; i <= seg; i += 1) {
-      const a = (i / seg) * Math.PI * 2;
-      line[i * 3] = Math.cos(a) * spec.r;
-      line[i * 3 + 1] = Math.sin(a) * spec.r;
-      const orange = spec.orange && ((a > 0.45 && a < 1.25) || (a > 3.7 && a < 4.55));
-      kind[i] = orange ? 1 : 0;
-    }
-    for (let i = 0; i < spec.ticks; i += 1) {
-      const a = (i / spec.ticks) * Math.PI * 2;
-      const c = Math.cos(a);
-      const s = Math.sin(a);
-      const inner = i % 8 === 0 ? 0.9 : 0.96;
-      const outer = i % 8 === 0 ? 1.12 : 1.05;
-      ticks.push(c * spec.r * inner, s * spec.r * inner, 0, c * spec.r * outer, s * spec.r * outer, 0);
-    }
-    spec.line = bufferData(gl, line);
-    spec.kind = bufferData(gl, kind);
-    spec.ticks = bufferData(gl, new Float32Array(ticks));
-    spec.tickCount = ticks.length / 3;
-    spec.segments = seg;
-  });
-  jarvis.gl = gl;
-  jarvis.canvas = canvas;
-  jarvis.glow = glow;
-  jarvis.points = points;
-  jarvis.rings = rings;
-  jarvis.quad = quad;
-  jarvis.pos = bufferData(gl, pos);
-  jarvis.seeds = bufferData(gl, seeds);
-  jarvis.specs = specs;
-  return gl;
-}
-
-function bindFloat(gl, program, buffer, name, size) {
-  const loc = gl.getAttribLocation(program, name);
-  if (loc < 0) return;
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
-}
-
-function drawJarvis(canvas, now, level, reduce, slow) {
-  const gl = ensureJarvis(canvas);
-  if (!gl) {
-    const ctx = canvas.getContext("2d");
-    if (ctx) paintDock(ctx, canvas.width, now, level, reduce);
-    return;
-  }
-  const t = reduce ? 0.4 : now / 1000;
-  const energy = Math.max(0, Math.min(1, level));
-  const fit = (0.86 + energy * 0.12) * (1 + Math.sin(t * 1.4) * (reduce ? 0.01 : 0.025));
-  const count = slow > 5 ? 140 : slow > 2 ? 360 : JARVIS_MAX;
-  gl.viewport(0, 0, canvas.width, canvas.height);
-  gl.clearColor(0, 0, 0, 0);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE);
-  gl.useProgram(jarvis.glow);
-  gl.uniform2f(gl.getUniformLocation(jarvis.glow, "uRes"), canvas.width, canvas.height);
-  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uTime"), t);
-  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uLevel"), energy);
-  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uReduce"), reduce ? 1 : 0);
-  bindFloat(gl, jarvis.glow, jarvis.quad, "a", 2);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-  gl.useProgram(jarvis.points);
-  bindFloat(gl, jarvis.points, jarvis.pos, "aPos", 3);
-  bindFloat(gl, jarvis.points, jarvis.seeds, "aSeed", 1);
-  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uTime"), t);
-  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uLevel"), energy);
-  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uFit"), fit * 0.7);
-  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uSpin"), -t * (reduce ? 0.2 : 0.7 + energy));
-  gl.drawArrays(gl.POINTS, 0, Math.max(40, Math.floor(count * 0.35)));
-  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uFit"), fit * 1.2);
-  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uSpin"), t * (reduce ? 0.12 : 0.4 + energy * 0.7));
-  gl.drawArrays(gl.POINTS, 0, count);
-  gl.useProgram(jarvis.rings);
-  const ringFit = fit * 1.05;
-  jarvis.specs.forEach((spec, index) => {
-    gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uSpin"), t * spec.spin * (reduce ? 0.25 : 1 + energy));
-    gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uTilt"), spec.tilt);
-    gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uYaw"), spec.yaw);
-    gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uFit"), ringFit);
-    [1.035, 1, 0.965].forEach((grow, pass) => {
-      gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uGrow"), grow);
-      gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uAlpha"), pass === 1 ? 0.85 : 0.28);
-      bindFloat(gl, jarvis.rings, spec.line, "aPos", 3);
-      bindFloat(gl, jarvis.rings, spec.kind, "aKind", 1);
-      gl.drawArrays(gl.LINE_STRIP, 0, spec.segments + 1);
-    });
-    if (index !== 1 || slow < 4) {
-      gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uGrow"), 1);
-      gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uAlpha"), 0.7);
-      bindFloat(gl, jarvis.rings, spec.ticks, "aPos", 3);
-      gl.disableVertexAttribArray(gl.getAttribLocation(jarvis.rings, "aKind"));
-      gl.vertexAttrib1f(gl.getAttribLocation(jarvis.rings, "aKind"), 0);
-      gl.drawArrays(gl.LINES, 0, spec.tickCount);
-    }
-  });
 }
 
 function showPreviewCamera() {

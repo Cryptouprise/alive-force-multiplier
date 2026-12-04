@@ -78,4 +78,5 @@ test("fullscreen controls and the big launcher orb", () => {
   assert.match(css, /100dvh/);
   assert.match(talk, /swipeY/);
   assert.match(talk, /Escape/);
+  assert.match(talk, /state\.connectWatch = setTimeout\([\s\S]{0,220}12000\)/);
 });

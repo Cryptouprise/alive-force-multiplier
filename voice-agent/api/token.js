@@ -8,7 +8,16 @@ export const ALLOW_ORIGINS = [ALLOW_ORIGIN, NETLIFY_ORIGIN];
 const UPSTREAM = "https://api.x.ai/v1/realtime/client_secrets";
 
 export function isAllowedOrigin(origin) {
-  return !origin || ALLOW_ORIGINS.includes(origin);
+  if (!origin) return true;
+  if (ALLOW_ORIGINS.includes(origin)) return true;
+  try {
+    const url = new URL(origin);
+    if (url.protocol !== "https:") return false;
+    const host = url.hostname;
+    return host === "alive-chase-ai.netlify.app" || host.endsWith("--alive-chase-ai.netlify.app");
+  } catch (err) {
+    return false;
+  }
 }
 
 /** Matches the in-page session cap of about 10 minutes. */

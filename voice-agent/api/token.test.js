@@ -4,6 +4,7 @@ import {
   ALLOW_ORIGIN,
   ALLOW_ORIGINS,
   NETLIFY_ORIGIN,
+  isAllowedOrigin,
   handleTokenRequest,
   resetRateLimits,
   MAX_TOKENS_PER_HOUR,
@@ -168,4 +169,18 @@ test("allows the Netlify site origin", async () => {
   const res = await call("POST", { origin: NETLIFY_ORIGIN, fetchImpl, env: { XAI_API_KEY: "test-key" } });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("access-control-allow-origin"), NETLIFY_ORIGIN);
+});
+
+test("allows a Netlify deploy preview and rejects a lookalike host", async () => {
+  const fetchImpl = async () => new Response(JSON.stringify({ value: "tok", expires_at: 1 }), { status: 200 });
+  const preview = "https://agent-r2--alive-chase-ai.netlify.app";
+  const ok = await call("POST", { origin: preview, fetchImpl, env: { XAI_API_KEY: "test-key" } });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get("access-control-allow-origin"), preview);
+  assert.equal(isAllowedOrigin("https://alive-chase-ai.netlify.app"), true);
+  assert.equal(isAllowedOrigin("https://cryptouprise.github.io"), true);
+  const lookalike = await call("POST", { origin: "https://alive-chase-ai.netlify.app.evil.example", fetchImpl });
+  assert.equal(lookalike.status, 403);
+  const httpPreview = await call("POST", { origin: "http://agent-r2--alive-chase-ai.netlify.app", fetchImpl });
+  assert.equal(httpPreview.status, 403);
 });

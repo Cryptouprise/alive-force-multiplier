@@ -378,6 +378,8 @@ function setReady() {
 }
 
 function setFallback() {
+  clearTimeout(state.connectWatch);
+  clearTimeout(state.audioWatch);
   state.ended = true;
   cleanupAudio();
   state.ended = false;
@@ -1444,11 +1446,6 @@ function startVoice() {
   TalkShared.voiceDown = false;
   clearTimeout(state.audioWatch);
   clearTimeout(state.connectWatch);
-  state.connectWatch = setTimeout(() => {
-    if (!state.socketOpen && !state.heardAgent && !state.ended) {
-      voiceFallback("The voice connection failed. Switching to chat so you still hear a reply.");
-    }
-  }, 4000);
   state.mode = "connecting";
   state.ended = false;
   unlockAudio();
@@ -1863,6 +1860,12 @@ function connectSocket(secret, instructions) {
   }
   state.ws = ws;
   ws.binaryType = "arraybuffer";
+  clearTimeout(state.connectWatch);
+  state.connectWatch = setTimeout(() => {
+    if (!state.socketOpen && !state.heardAgent && !state.ended && state.mode !== "fallback") {
+      voiceFallback("The voice connection failed. Switching to chat so you still hear a reply.");
+    }
+  }, 12000);
   const fail = () => {
     if (!state.ended && !state.heardAgent) {
       voiceFallback("The voice connection failed. Switching to chat so you still hear a reply.");

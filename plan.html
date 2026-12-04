@@ -112,6 +112,55 @@ header{display:flex;align-items:center;gap:18px;justify-content:space-between;ma
 .fund{height:12px;background:#1a1e23;border-radius:8px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}.fund i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .6s}
 @media(max-width:1100px){.jgame{grid-template-columns:1fr}}
 .sec{margin-top:16px}
+/* what's a pillar */
+.px{position:relative;min-height:420px}
+.px-panel{display:none}
+.px[data-step="paths"] [data-panel="paths"],.px[data-step="ads"] [data-panel="ads"],.px[data-step="levers"] [data-panel="levers"],.px[data-step="rank"] [data-panel="rank"],.px[data-step="end"] [data-panel="end"]{display:block;animation:pxin .45s ease both}
+@keyframes pxin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.px h2{margin:0 0 12px;font-size:30px;line-height:1.05;letter-spacing:-.6px}
+.px h2 span{color:var(--gold)}
+.px-k{margin:0 0 6px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold)}
+.px-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.px-tile{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:52px}
+.px-tile b{font-size:15px;line-height:1.15}
+.px-ico{width:22px;height:22px;flex:0 0 22px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.px[data-step="paths"] .px-tile{animation:pxfan .4s ease both}
+.px[data-step="paths"] .px-tile:nth-child(2){animation-delay:.03s}.px[data-step="paths"] .px-tile:nth-child(3){animation-delay:.06s}.px[data-step="paths"] .px-tile:nth-child(4){animation-delay:.09s}
+.px[data-step="paths"] .px-tile:nth-child(5){animation-delay:.12s}.px[data-step="paths"] .px-tile:nth-child(6){animation-delay:.15s}.px[data-step="paths"] .px-tile:nth-child(7){animation-delay:.18s}
+.px[data-step="paths"] .px-tile:nth-child(8){animation-delay:.21s}.px[data-step="paths"] .px-tile:nth-child(9){animation-delay:.24s}.px[data-step="paths"] .px-tile:nth-child(10){animation-delay:.27s}
+.px[data-step="paths"] .px-tile:nth-child(11){animation-delay:.3s}.px[data-step="paths"] .px-tile:nth-child(12){animation-delay:.33s}
+@keyframes pxfan{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.px-checks,.px-levers,.px-rank,.px-done{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.px-checks li,.px-lever,.px-rank div,.px-done li{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:17px;font-weight:650;line-height:1.2}
+.px-checks li{display:flex;align-items:center;gap:10px}
+.px-checks li:before{content:"";width:18px;height:18px;border-radius:6px;border:1.5px solid var(--gold);flex:0 0 18px;background:linear-gradient(180deg,rgba(255,215,0,.9),rgba(255,215,0,.2)) no-repeat center/10px 8px}
+.px-lose{border-color:rgba(255,79,184,.55)!important}
+.px-lever{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.px-lever b{font-size:17px}.px-lever small{display:block;color:var(--mut);font-weight:500;font-size:12px;margin-top:2px}
+.px-arrows{display:flex;gap:6px;flex:0 0 auto}
+.px-arrows i{font-style:normal;font-weight:800;font-size:13px;border-radius:999px;padding:4px 8px}
+.px-arrows .up{color:#062;background:rgba(61,220,132,.18);border:1px solid rgba(61,220,132,.45)}
+.px-arrows .dn{color:#ffb4b4;background:rgba(255,80,80,.12);border:1px solid rgba(255,120,120,.4)}
+.px-gold{border-color:rgba(255,215,0,.75)!important;background:linear-gradient(180deg,rgba(255,215,0,.2),var(--panel2))!important;box-shadow:0 0 0 1px rgba(255,215,0,.28),0 18px 40px -22px rgba(255,215,0,.85);animation:pxglow 1.1s ease}
+@keyframes pxglow{from{box-shadow:0 0 0 0 rgba(255,215,0,0)}to{box-shadow:0 0 0 1px rgba(255,215,0,.28),0 18px 40px -22px rgba(255,215,0,.85)}}
+.px-gold span,.px-note{display:block;color:var(--gold);font-size:12px;letter-spacing:.4px;font-weight:700;margin-top:3px}
+.px-note{color:var(--mut);font-weight:500;margin-top:8px}
+.px-goal{margin-top:10px;border:1px solid rgba(255,215,0,.55);border-radius:16px;padding:12px 14px;background:linear-gradient(180deg,rgba(255,215,0,.14),transparent);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.px-goal b{font-size:56px;line-height:.9;letter-spacing:-2px;color:var(--gold)}
+.px-goal small{font-size:18px;font-weight:700}
+.px-goal span{flex-basis:100%;color:#d5dbe1;font-size:15px}
+@media(max-width:700px){
+  .px{min-height:0}
+  .px h2{font-size:26px}
+  .px-tiles{grid-template-columns:1fr 1fr}
+  .px-tile{padding:9px 10px;min-height:48px}
+  .px-tile b{font-size:14px}
+  .px-checks li,.px-lever,.px-rank div,.px-done li{font-size:16px;padding:10px 12px}
+  .px-goal b{font-size:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .px-panel,.px-tile,.px-gold{animation:none!important}
+}
 /* ===== polish layer ===== */
 #stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
 .hero .card{position:relative;overflow:hidden}
@@ -225,8 +274,76 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 <link rel="stylesheet" href="assets/hfm.css">
 <script src="assets/hfm.js" defer></script>
 
+<section class="card scene sec" id="s-pillar" aria-label="What's a pillar">
+  <h3><span class="sectnum">02</span>What's a pillar? <span class="pill made">Made by Infinite AI</span></h3>
+  <div class="px" id="px" data-step="paths">
+    <div class="px-panel" data-panel="paths" id="px-paths">
+      <p class="px-k">The idea</p>
+      <h2>A path to <span>new members</span></h2>
+      <div class="px-tiles">
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><path d="M4 10h3l6-4v12l-6-4H4zM16 9a4 4 0 010 6"/></svg><b>Ads</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><circle cx="8" cy="9" r="2.2"/><circle cx="16" cy="9" r="2.2"/><path d="M4 18c.6-2.4 2.2-3.6 4-3.6S11.4 15.6 12 18M12 18c.6-2.4 2.2-3.6 4-3.6S19.4 15.6 20 18"/></svg><b>Social</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 7l8 6 8-6"/></svg><b>Email</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><path d="M4 10h10v9H4zM14 13h6v6h-6zM6 10V7h6v3"/></svg><b>Mail</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><path d="M6 20V6h8l4 4v10z"/><circle cx="14" cy="13" r=".8" fill="currentColor" stroke="none"/></svg><b>Doors</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><path d="M8 4h5a3 3 0 013 3v10a3 3 0 01-3 3H8zM10 17h2"/></svg><b>Calls</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><path d="M13 3L6 13h5l-1 8 8-12h-5z"/></svg><b>Speed to lead</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.4"/></svg><b>Visitors</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6M20 5v5h-5"/></svg><b>Retargeting</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><circle cx="8" cy="10" r="3"/><circle cx="16" cy="10" r="3"/><path d="M8 13v2h8v-2"/></svg><b>Partners</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><b>AI search</b></div>
+        <div class="px-tile"><svg class="px-ico" viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg><b>Reviews</b></div>
+      </div>
+    </div>
+    <div class="px-panel" data-panel="ads" id="px-ads">
+      <p class="px-k">Example</p>
+      <h2>Take <span>ads</span></h2>
+      <ul class="px-checks">
+        <li>Video or still</li>
+        <li>Refresh rate</li>
+        <li>Competitors</li>
+        <li>What goes viral</li>
+        <li>Tests</li>
+        <li>Fatigue</li>
+        <li class="px-lose">Follow-up, where most people lose them</li>
+      </ul>
+    </div>
+    <div class="px-panel" data-panel="levers" id="px-levers">
+      <p class="px-k">What moves members</p>
+      <h2>Up or <span>down</span></h2>
+      <div class="px-levers">
+        <div class="px-lever"><div><b>Too many ads, or too few</b></div><span class="px-arrows"><i class="up">↑</i><i class="dn">↓</i></span></div>
+        <div class="px-lever"><div><b>Holiday timing</b></div><span class="px-arrows"><i class="up">↑</i><i class="dn">↓</i></span></div>
+        <div class="px-lever"><div><b>Posts with no clicks, or an audience</b></div><span class="px-arrows"><i class="up">↑</i><i class="dn">↓</i></span></div>
+        <div class="px-lever"><div><b>Local groups</b></div><span class="px-arrows"><i class="up">↑</i><i class="dn">↓</i></span></div>
+      </div>
+    </div>
+    <div class="px-panel" data-panel="rank" id="px-rank">
+      <p class="px-k">Where to begin</p>
+      <h2>Start here. <span>Work down.</span></h2>
+      <div class="px-rank">
+        <div class="px-gold">Fastest path<span>Start here</span></div>
+        <div>Work down</div>
+      </div>
+    </div>
+    <div class="px-panel" data-panel="end" id="px-end">
+      <p class="px-k">The machine</p>
+      <h2>By the <span>end</span></h2>
+      <ul class="px-done">
+        <li>Tested email</li>
+        <li>Tested calls</li>
+        <li>Fast follow-up</li>
+        <li>Seen visitors</li>
+        <li>Clear targeting</li>
+        <li>A ChatGPT test</li>
+      </ul>
+      <div class="px-goal"><b>300</b><small>new members</small><span>For the money.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="card scene sec" id="s-brain">
-  <h3><span class="sectnum">02</span>The ALIVE brain · every pillar on one map <span class="pill made">Made by Infinite AI</span> <span class="tag dm">CONCEPT</span></h3>
+  <h3><span class="sectnum">03</span>The ALIVE brain · every pillar on one map <span class="pill made">Made by Infinite AI</span> <span class="tag dm">CONCEPT</span></h3>
   <div class="brainwrap">
     <div><svg id="brain" viewBox="-48 -36 1020 730"></svg>
       <div class="legend2"><span><i style="background:var(--live)"></i>Already built, on the live dashboard</span><span><i style="background:var(--gold)"></i>Top 3 to start</span><span><i style="background:#5b8cff"></i>Option to test</span><span><i style="background:var(--pink)"></i>The brain</span></div></div>
@@ -235,7 +352,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 </section>
 
 <section class="card scene sec glow" id="s-jamie">
-  <h3><span class="sectnum">03</span>The disruptor · two weeks later, Jamie calls <span class="pill made">Made by Infinite AI</span> <span class="tag dm">SAMPLE SCRIPT</span></h3>
+  <h3><span class="sectnum">04</span>The disruptor · two weeks later, Jamie calls <span class="pill made">Made by Infinite AI</span> <span class="tag dm">SAMPLE SCRIPT</span></h3>
   <div class="jam">
     <div class="jcard">
       <div class="javatar"><span>J</span><i></i></div>
@@ -258,7 +375,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 </section>
 
 <section class="card scene sec" id="s-90">
-  <h3><span class="sectnum">04</span>The 90 days <span class="pill made">Made by Infinite AI</span></h3>
+  <h3><span class="sectnum">05</span>The 90 days <span class="pill made">Made by Infinite AI</span></h3>
   <div class="tl"><span class="today" id="today">DAY 0</span><div class="tlbar"><i id="tlfill"></i></div></div>
   <div class="tlm">
     <div class="tm3" id="m1"><span class="w">DAYS 1–30 · MAP + SCAFFOLD</span><b>Find everything</b><ul><li>All 16 pillars researched and scored</li><li>You choose which ones to build</li><li>Video is optional. If you choose it: 20 custom videos, plus help on your social</li><li>Inboxes start warming</li></ul></div>
@@ -1122,15 +1239,16 @@ if(!REDUCE){let bookings=0;setInterval(()=>{bookings=(bookings+1)%41;$('#fund').
 const TOUR=[
 ['s-hero','THE IDEA',"Brandon, this is the plan. The live dashboard, the first page you saw, shows one AI agent already working the neighborhood around your Las Colinas studio, finding businesses, getting their contact info, and warming them up. This page shows the whole engine we build around it in ninety days."],
 ['s-one','THE DASHBOARD, STEP BY STEP',"Here's what that agent on the dashboard does. It locks onto every business around the studio, skip traces the owner, finds their email, their socials and a hashed match for ads. Then it warms them up. A like on social, a short email, a postcard you approve, maybe a knock on the door, and two weeks later, a friendly call."],
+['s-pillar','WHAT\'S A PILLAR',"A pillar is a path to new members: ads, social, email, mail, doors, calls, speed to lead, visitors, retargeting, partners, AI search, and reviews. Take ads: video or still, refresh rate, competitors, what goes viral, tests, fatigue, and follow-up, where most people lose them. Levers move members up or down: too many ads or too few, holiday timing, posts with no clicks or an audience, and local groups. The fastest path lights up. Start there, and work down. By the end: tested email, tested calls, fast follow-up, seen visitors, clear targeting, a ChatGPT test, and three hundred new members, for the money."],
 ['s-brain','EVERY PILLAR',"That agent is one pillar. ALIVE can grow through about sixteen. Ads, video, social, cold email, mail, doors, calls, speed to lead, first visit follow up, partners, retention, reviews. Swarm agents research every one of them. Is it viable? Is it worth trying? Green is already built. Gold is where we would start. Blue is still being tested."],
 ['s-jamie','THE DISRUPTOR',"And this is Jamie, the AI assistant who makes that two week call. She tells them she's an AI, she's local, and she has one job, getting their team a free class. Book with code Jamie, and she gets a bonus toward her vacation. Every booking is tracked."],
 ['s-90','THE NINETY DAYS',"Month one, ten thousand dollars. We find and score everything and build the base inside your system. Video is your choice. If you want it, month one includes twenty custom videos, plus help growing your social with attention, numbers, and focus. Our normal Revboo rate is two thousand a month for ten videos, so that's included. Blogs and posts only where you actually need them. Month two, another ten thousand. The pillars you choose go live, stack on each other, and we run them with you. Month three, five thousand. We tune it, add the next pillar, and test it with you the whole time."],
 ['deliverable','WHAT YOU GET',"You end up with the whole engine in your own stack, on one board. Cold email, mailers, intent ads, social listening, inbound and outbound voice agents, a website widget, fresh video if you choose that pillar, and a brain checking the pulse every day."],
 ['proposal','THE PROPOSAL',"This is a twenty-five thousand dollar partnership, with Chase as co-captain alongside you, Brandon, building your AI sales ship. Ten thousand in month one, ten in month two, and five in month three. Since this is built in your system, we build it, run it and test it with you there the whole time, so you already have the playbook and all the information on the journey. We meet one or two times a week, thirty minutes to an hour, as needed, more early on while we get into a flow, plus a weekly scorecard. You make every major decision, and you own everything we build. At day ninety, the numbers decide what's next. That's the plan."]];
 const CLIP_ORDER=[
- {file:'tour-1',scene:0},{file:'tour-2',scene:1,anchor:'pillar-scrape'},{file:'tour-3',scene:2},{file:'tour-4',scene:3},
- {file:'jamie',scene:3,jamie:true},
- {file:'tour-5',scene:4},{file:'tour-6',scene:5,anchor:'engine'},{file:'tour-7',scene:6}
+ {file:'tour-1',scene:0},{file:'tour-2',scene:1,anchor:'pillar-scrape'},{file:'tour-pillar',scene:2,anchor:'px'},{file:'tour-3',scene:3},{file:'tour-4',scene:4},
+ {file:'jamie',scene:4,jamie:true},
+ {file:'tour-5',scene:5},{file:'tour-6',scene:6,anchor:'engine'},{file:'tour-7',scene:7}
 ];
 const clips={};
 let token=0,touring=false,jBusy=false,lastScene=null,audioEl=null,audioB=null,hot=0,actx=null,analyser=null,waveRAF=0,waveOn=false;
@@ -1261,7 +1379,7 @@ async function armSilence(){
     return !!navigator.serviceWorker.controller;
   }catch(e){return false;}
 }
-const CLIP_FILES=['tour-1','tour-2','tour-3','tour-4','tour-5','tour-6','tour-7','jamie','tour-demo-1','tour-demo-2','tour-demo-3','tour-demo-4','tour-demo-5','tour-demo-6','tour-demo2-1','tour-demo2-2','tour-demo2-3','tour-demo2-4','tour-demo2-5','tour-outro-nav'];
+const CLIP_FILES=['tour-1','tour-2','tour-pillar','tour-3','tour-4','tour-5','tour-6','tour-7','jamie','tour-demo-1','tour-demo-2','tour-demo-3','tour-demo-4','tour-demo-5','tour-demo-6','tour-demo2-1','tour-demo2-2','tour-demo2-3','tour-demo2-4','tour-demo2-5','tour-outro-nav'];
 function preload(){
   return Promise.all(CLIP_FILES.map(async name=>{clips[name]=await loadClip(name);}));
 }
@@ -1397,7 +1515,25 @@ function playSegment(name,my,from,until,onFrame,nextName,nextAt){
     })();
   });
 }
+const PILLAR_BEATS=[
+  {step:'paths',text:"A pillar is a path to new members: ads, social, email, mail, doors, calls, speed to lead, visitors, retargeting, partners, AI search, and reviews."},
+  {step:'ads',text:"Take ads: video or still, refresh rate, competitors, what goes viral, tests, fatigue, and follow-up, where most people lose them."},
+  {step:'levers',text:"Levers move members up or down: too many ads or too few, holiday timing, posts with no clicks or an audience, and local groups."},
+  {step:'rank',text:"The fastest path lights up. Start there, and work down."},
+  {step:'end',text:"By the end: tested email, tested calls, fast follow-up, seen visitors, clear targeting, a ChatGPT test, and three hundred new members, for the money."}
+];
+function setPillar(step){
+  const px=$('#px');if(!px)return;
+  px.dataset.step=String(step||'').replace(/^px-/,'');
+}
+function landPillar(){
+  const el=$('#px');if(!el)return;
+  const y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-cueOffset());
+  scrollInstant(y);
+  currentTarget='px';
+}
 const SCROLL_CUES={
+  'tour-pillar':[['path to new','px-paths'],['take ads','px-ads'],['levers move','px-levers'],['fastest path','px-rank'],['by the end','px-end']],
   'tour-2':[['that agent','pillar-scrape'],['like on social','f5']],
   'tour-3':[['swarm agents','swarm']],
   'tour-5':[['month one','m1'],['month two','m2'],['month three','m3']],
@@ -1463,6 +1599,7 @@ function followCues(file,t){
   if(userNav)return;
   while(cueIdx<activeCues.length&&t+0.08>=activeCues[cueIdx].t){
     const id=activeCues[cueIdx].id;
+    if(String(id).indexOf('px-')===0){setPillar(id);currentTarget='px';cueIdx++;continue;}
     if(id!==currentTarget)scrollToId(id);
     if(typeof showFlowStep==='function')showFlowStep(id);
     cueIdx++;
@@ -2198,12 +2335,13 @@ function focusScene(id,scroll,anchor){
   const s=document.getElementById(id);
   document.querySelectorAll('.scene').forEach(x=>x.classList.remove('lit'));
   if(!s)return;
-  s.classList.add('scene','lit');
+  s.classList.add('scene','lit','in');
   lastScene=id;
   window.__scene=id;
   if(scroll!==false){
-    scrollToId(anchor||id);
-    if(anchor)showFlowStep(anchor);
+    if(id==='s-pillar'||anchor==='px')landPillar();
+    else scrollToId(anchor||id);
+    if(anchor&&anchor!=='px')showFlowStep(anchor);
   }
 }
 function setProgress(i,frac){const n=CLIP_ORDER.length;$('#ccb').style.width=((i+Math.max(0,Math.min(1,frac||0)))/n*100)+'%';}
@@ -2275,9 +2413,36 @@ function stopAll(){
   const pill=$('#resume-tour');if(pill)pill.hidden=true;
   document.querySelectorAll('.scene').forEach(x=>x.classList.remove('lit'));
 }
+async function playPillarSilent(my,i){
+  for(let b=0;b<PILLAR_BEATS.length;b++){
+    if(my!==token)return 'stopped';
+    while(my===token&&userHold)await wait(120,my);
+    if(seekIndex!=null)return 'seek';
+    const beat=PILLAR_BEATS[b];
+    setPillar(beat.step);
+    $('#cct').textContent=beat.text;
+    placeCaption();
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    if(my!==token)return 'stopped';
+    landPillar();
+    await wait(220,my);
+    if(my!==token)return 'stopped';
+    landPillar();
+    const words=beat.text.split(/\s+/).length;
+    const ms=Math.max(3700,Math.round(words*340));
+    const t0=performance.now();
+    while(my===token&&!userHold&&seekIndex==null&&performance.now()-t0<ms){
+      setProgress(i,(b+(performance.now()-t0)/ms)/PILLAR_BEATS.length);
+      await wait(80,my);
+    }
+    if(seekIndex!=null)return 'seek';
+  }
+  return 'ended';
+}
 async function tour(){
   const my=++token;
   touring=true;lastScene=null;
+  if(window.__pillarTimer){clearTimeout(window.__pillarTimer);window.__pillarTimer=0;}
   $('#play').textContent='■';$('#play').setAttribute('aria-pressed','true');
   $('#pstate').textContent='Playing… tap to stop';
   $('#cc').classList.add('on');
@@ -2317,7 +2482,12 @@ async function tour(){
     userNav=true;
     return seekIndex-1;
   }
-  for(let i=0;i<CLIP_ORDER.length;i++){
+  let startAt=0;
+  if(typeof window.__startTourAt==='string'){
+    const at=CLIP_ORDER.findIndex(s=>s.file===window.__startTourAt);
+    if(at>=0)startAt=at;
+  }
+  for(let i=startAt;i<CLIP_ORDER.length;i++){
     if(seekIndex!=null){i=seekIndex;seekIndex=null;}
     if(my!==token)return;
     tourIndex=i;
@@ -2329,6 +2499,8 @@ async function tour(){
     let why='ended';
     if(step.jamie){
       await runJamie(my,true,i);
+    }else if(step.file==='tour-pillar'&&!clips[step.file]){
+      why=await playPillarSilent(my,i);
     }else if(!clips[step.file]){
       $('#cct').textContent=txt;
       why=await playRange(step.file,i,0,Infinity,upcoming(i),0);
@@ -2386,7 +2558,7 @@ $('#explore-replay').onclick=()=>{hideExplore();$('#play').click();};
 $('#explore').addEventListener('click',e=>{if(e.target.id==='explore')hideExplore();});
 $('#resume-tour').onclick=e=>{e.stopPropagation();resumeTour();};
 $('#swipe-hint').onclick=()=>{hideHint();window.scrollTo({top:Math.min(document.body.scrollHeight,window.scrollY+innerHeight*0.85),behavior:REDUCE?'auto':'smooth'});};
-const SCENE_IDS=['s-hero','s-one','s-brain','s-jamie','s-90','deliverable','proposal'];
+const SCENE_IDS=['s-hero','s-one','s-pillar','s-brain','s-jamie','s-90','deliverable','proposal'];
 function visibleSceneIndex(){
   const header=document.querySelector('header');
   const edge=(header?header.offsetHeight:64)+12;
@@ -2500,6 +2672,20 @@ try{
     setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(reveal),1200);
   }
 }catch(e){revealAll();}
+(function(){
+  const sec=$('#s-pillar');if(!sec)return;
+  let n=0,gone=false;
+  const steps=PILLAR_BEATS.map(b=>b.step);
+  const tick=()=>{
+    if(touring||gone)return;
+    setPillar(steps[n]);
+    if(++n<steps.length)window.__pillarTimer=setTimeout(tick,4400);
+  };
+  const start=()=>{if(gone||touring||REDUCE)return;gone=true;tick();};
+  if(REDUCE||!('IntersectionObserver' in window)){setPillar('paths');return;}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){start();io.disconnect();}},{threshold:.4});
+  io.observe(sec);
+})();
 frameReady();
 </script>
 <div class="proofg-lb" id="proofg-lb" hidden><button type="button" class="proofg-x" aria-label="Close">×</button><img alt=""></div>

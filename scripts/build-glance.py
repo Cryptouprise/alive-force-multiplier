@@ -19,7 +19,7 @@ PILLARS=[
  ("01","Paid Acquisition","Identify and improve the advertising channels that can generate qualified interest in ALIVE, including paid social, search, video creative and retargeting.","From the opportunity inventory",["Paid ads","Local audiences","Retargeting","Video creative (optional)","Organic social","New ad channels"]),
  ("02","Direct Outreach","Evaluate and test direct communication channels that can introduce ALIVE to relevant local audiences, including email, direct mail and appropriate personal outreach.","From the opportunity inventory",["Cold email","On-demand direct mail","Door knocking","Calling, where appropriate","Visitor identification (optional, after privacy review)"]),
  ("03","Local Partnerships","Identify opportunities to generate memberships through relationships with local employers, businesses, apartment communities, community organizations and corporate wellness programs.","From the opportunity inventory",["Corporate partners","Apartment communities","Local connectors","Private studio takeovers","Local events","Sponsorships"]),
- ("04","Conversion & Retention","Improve the conversion of existing demand into paying memberships through faster lead response, better follow-up, first-visit conversion, database reactivation, referrals and member retention.","From the opportunity inventory",["Speed to lead","First-visit conversion","Guest passes","Win-backs","Reviews + referrals","Referral ladder","Retention"]),
+ ("04","Conversion & Retention","Improve the conversion of existing demand into paying memberships through faster lead response, better follow-up, first-visit conversion, database reactivation, referrals and member retention.","From the opportunity inventory",["Anonymous visitor recovery","Speed to lead","First-visit conversion","Guest passes","Win-backs","Reviews + referrals","Referral ladder","Retention"]),
  ("05","Intelligence & Optimization","Establish a central intelligence layer that measures performance, connects activities to outcomes, identifies opportunities and helps determine where ALIVE should invest its next dollar.","Covers",["Attribution","Performance monitoring","Experiment management","Reporting","Resource allocation","Local visibility"]),
 ]
 INVENTORY_NOTE="The 16 opportunities shown under the pillars are an opportunity inventory, not a commitment to implement every channel."
@@ -118,7 +118,7 @@ ARCH=[("01","Paid Acquisition","34,211,238","ads",["Vertical video ads: the wall
 INVENTORY=[("01 · Paid Acquisition",["Paid ads","Video creative (optional)","Organic social","New ad channels"]),
  ("02 · Direct Outreach",["Cold email","Direct mail","Door knocking","Calling, where appropriate"]),
  ("03 · Local Partnerships",["Corporate partners","Local events","Sponsorships"]),
- ("04 · Conversion & Retention",["Speed to lead","First-visit conversion","Win-backs","Reviews + referrals","Retention"])]
+ ("04 · Conversion & Retention",["Anonymous visitor recovery","Speed to lead","First-visit conversion","Win-backs","Reviews + referrals","Retention"])]
 INTRO2="A bounded 90-day assessment, implementation, experimentation and optimization project. Chase is co-captain with you, Brandon, built inside ALIVE's existing system."
 PICK="Every strategy shown is an example, not a commitment. We pick what wins."
 PH=[("Days 1–30","Understand & Prioritize","$10,000","Days 1–7 set the baseline. Then agreed quick wins."),

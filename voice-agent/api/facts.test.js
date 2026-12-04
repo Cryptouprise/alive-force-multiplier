@@ -45,3 +45,16 @@ test("the page points at the tunnel and sends the persona with every chat call",
   assert.match(chat, /The agent is offline/);
   assert.match(chat, /chase@myinfinite\.ai/);
 });
+
+test("the real knowledge file price matches the firm 10/10/5 build", () => {
+  const kb = JSON.parse(readFileSync(join(root, "agent/kb.json"), "utf8"));
+  const num = (v) => Number(String(v == null ? "" : v).replace(/[^0-9.]/g, ""));
+  const months = Array.isArray(kb.price.months) ? kb.price.months.map((x) => num(x && x.amount)) : [];
+  assert.equal(months.length, 3);
+  assert.equal(months[0], 10000);
+  assert.equal(months[1], 10000);
+  assert.equal(months[2], 5000);
+  assert.equal(num(kb.price.total), 25000);
+  assert.match(talk, /price\.months/);
+  assert.doesNotMatch(talk, /price\.month1/);
+});

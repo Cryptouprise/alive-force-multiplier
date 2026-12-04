@@ -32,6 +32,18 @@
 .talk-dock.is-fallback {
   opacity: 0.72;
 }
+@media (max-width: 700px) {
+  .talk-dock, .talk-dock canvas {
+    width: 60px;
+    height: 60px;
+  }
+  .talk-dock {
+    bottom: calc(156px + env(safe-area-inset-bottom));
+  }
+}
+body:has(#cc.on) .talk-dock {
+  bottom: calc(156px + env(safe-area-inset-bottom));
+}
 .talk-lit {
   outline: 2px solid #ffd700 !important;
   outline-offset: 4px;

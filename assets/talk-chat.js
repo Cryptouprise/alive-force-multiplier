@@ -45,12 +45,7 @@
     }
     const hit = kb && kb.sections && kb.sections.find(function (s) { return s.id === id; });
     if (hit && hit.page && currentPage() !== hit.page) {
-      location.assign(hit.page + "#" + encodeURIComponent(id));
-      return { ok: true, id: id, navigated: hit.page };
-    }
-    if (hit) {
-      location.hash = encodeURIComponent(id);
-      return { ok: true, id: id, page: hit.page, pending: true };
+      return { ok: false, error: "That section is on another page. Describe it in words instead." };
     }
     return { ok: false, error: "Unknown section", id: id };
   }
@@ -101,10 +96,9 @@
     if (!page) return { ok: false, error: "page must be index.html or plan.html" };
     if (currentPage() === page) {
       window.scrollTo({ top: 0, behavior: "smooth" });
-      return { ok: true, page: page };
+      return { ok: true, page: page, stayed: true };
     }
-    location.assign(page);
-    return { ok: true, page: page };
+    return { ok: false, error: "Stay on this page. Describe the other page in words instead." };
   }
 
   function listItems(args) {
@@ -116,7 +110,8 @@
   }
 
   function toolDefs() {
-    const ids = kb && kb.sections ? Array.from(new Set(kb.sections.map(function (s) { return s.id; }))) : [];
+    const page = currentPage();
+    const ids = kb && kb.sections ? Array.from(new Set(kb.sections.filter(function (s) { return s.page === page; }).map(function (s) { return s.id; }))) : [];
     const paths = kb && kb.videos ? Array.from(new Set(kb.videos.map(function (v) { return v.path; }))) : [];
     const idProp = { type: "string", description: "Section id from the pitch knowledge base" };
     const pathProp = { type: "string", description: "Video path from the pitch knowledge base" };
@@ -127,7 +122,7 @@
         type: "function",
         function: {
           name: "show_section",
-          description: "Smooth-scroll to a section and highlight it with a gold glow for 2 seconds. If that id is on the other page, open page.html#id. Valid ids: " + ids.join(", "),
+          description: "Scroll to a section on THIS page only and highlight it. If you tell the visitor you are pulling something up, you must call this tool in the same turn. Do not use an id from another page. Valid ids on this page: " + ids.join(", "),
           parameters: { type: "object", properties: { id: idProp }, required: ["id"] }
         }
       },
@@ -143,7 +138,7 @@
         type: "function",
         function: {
           name: "open_page",
-          description: "Go to the dashboard or the deal page. Valid pages: index.html, plan.html.",
+          description: "Stay on this page. Scroll to the top if the page argument is the current page. Never navigate away. If they ask for the other page, describe it in words.",
           parameters: {
             type: "object",
             properties: { page: { type: "string", description: "index.html or plan.html", enum: ["index.html", "plan.html"] } },
@@ -492,6 +487,11 @@
       const shared = ensureShared();
       const text = input.value.trim();
       if (!text && !pending.length) return;
+      if (/^(exit|stop|bye|goodbye)(\s|$)/i.test(text) && !pending.length) {
+        input.value = "";
+        if (typeof shared.endCall === "function") shared.endCall();
+        return;
+      }
       if (busy) return;
       busy = true;
       send.disabled = true;
@@ -517,6 +517,7 @@
       step().catch(function () { fail(); }).then(function () {
         busy = false;
         send.disabled = false;
+        seen = ensureShared().history.length;
         pinComposer();
       });
     }

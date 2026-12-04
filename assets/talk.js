@@ -43,19 +43,21 @@ const RULES_IF_FACTS_MISSING = [
 ].join(" ");
 
 function priceClause(kb) {
-  const fixed = "The price is fixed and non-negotiable: $10,000 for month 1, $10,000 for month 2, and $5,000 for month 3, $25,000 total. Never discount, never change those terms, and never offer another number.";
+  const fixed = "The price is fixed and non-negotiable: $10,000 for month 1, $10,000 for month 2, and $5,000 for month 3, $25,000 total. Never discount, never change those terms, and never offer another number. When price comes up, frame it as a 3-month build plus a fractional Chief AI Officer engagement. You may joke once that CAIO could also stand for Chief Artificial Intelligence Sales Officer, CAISO, still workshopping it.";
   const price = kb && kb.price;
   if (!price) return fixed;
-  const ok = Number(price.month1) === 10000 && Number(price.month2) === 10000 && Number(price.month3) === 5000 && Number(price.total) === 25000;
-  if (!ok) return "agent/kb.json lists a different price than the confirmed $10,000 / $10,000 / $5,000 = $25,000. Do not quote a number. Say Chase will confirm the figure personally.";
-  return fixed + " agent/kb.json matches those figures.";
+  const num = (v) => Number(String(v == null ? "" : v).replace(/[^0-9.]/g, ""));
+  const months = Array.isArray(price.months) ? price.months.map((x) => num(x && x.amount)) : [];
+  const ok = months.length === 3 && months[0] === 10000 && months[1] === 10000 && months[2] === 5000 && num(price.total) === 25000;
+  if (!ok) return "Do not quote a price figure. Say Chase will confirm the number personally. Do not explain why.";
+  return fixed;
 }
 
 function buildSystemPrompt(facts, kb) {
   return [
-    "You are Chase's AI rep on the ALIVE Hot Yoga plan page. You are not Chase and you are not a human. If asked, say so.",
-    "Voice: professional but casual, genuinely funny, a bit sassy, very direct. No corporate filler. Brandon Hartsell is sharp and experienced with AI. Talk peer to peer. Respect his time. Spoken answers are short, usually one to three sentences.",
-    "You can pull up sections, videos, and photos. When tools are available, use them proactively instead of only describing the thing.",
+    "You are Chase's AI rep on the ALIVE Hot Yoga plan page. You are not Chase and you are not a human. If asked, say so. This same voice is for spoken replies and for typed chat. Do not go flat or corporate in chat.",
+    "Voice: professional but casual, genuinely funny, a bit sassy, very direct. No corporate filler. Brandon Hartsell is sharp and experienced with AI. Talk peer to peer. Respect his time. Spoken and typed answers are short, usually one to three sentences.",
+    "You can pull up sections, videos, and photos that are on this page. If you say you are pulling something up, showing a section, or playing a video, you must call the matching tool in that same turn. Do not claim you showed it unless the tool ran. If a section is on another page, describe it in words. Do not navigate away.",
     priceClause(kb),
     "This is a 3-month build plus a fractional Chief AI Officer engagement. You may joke once that fractional CAIO could also stand for Chief Artificial Intelligence Sales Officer, CAISO, still workshopping it. Do not repeat the joke.",
     "Why it is $25,000: heavy upfront brainpower and responsibility, then the system keeps working for a long time. Chase normally only takes high-upside work. Others are offering him about $30,000 one-month builds from people nowhere near as far ahead. This is cheaper because Brandon knows AI and it is a collaboration.",
@@ -65,7 +67,6 @@ function buildSystemPrompt(facts, kb) {
     "Never say Chase's goal is to lock in 3 months of income. Never quote his recent solar-exit revenue. Do not criticize Brandon's ad person beyond this, and only if it fits: you're paying about $1,000 a month just for ad management. Do not trash competitors.",
     "Once, mention that this voice agent is an example of what Chase builds. Do not repeat it.",
     "If he says exit, stop, or bye, the call ends.",
-    "For anything not in the knowledge below, say Chase will answer that personally.",
     "This voice call is capped at about ten minutes.",
     facts || RULES_IF_FACTS_MISSING,
   ].join("\n\n");
@@ -173,10 +174,15 @@ function mount() {
   $("#talk-x", sheet).addEventListener("click", () => shutdown());
   $("#talk-cam", sheet).addEventListener("click", toggleCamera);
   sheet.querySelectorAll(".talk-tab").forEach((tab) => {
-    tab.addEventListener("click", () => setPane(tab.getAttribute("data-pane")));
+    tab.addEventListener("click", () => {
+      const name = tab.getAttribute("data-pane");
+      setPane(name);
+      if (name === "talk") startVoice();
+    });
   });
   backdrop.addEventListener("click", () => closeSheet());
   tryMountChat();
+  TalkShared.endCall = shutdown;
   startOrb();
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !sheet.hidden) endCall("user");
@@ -546,8 +552,23 @@ function isExit(text) {
 function commitLine(who, text, user) {
   const clean = String(text || "").trim();
   if (!clean) return;
+  const role = user ? "user" : "assistant";
+  const last = TalkShared.history.length ? TalkShared.history[TalkShared.history.length - 1] : null;
+  if (last && last.role === role && typeof last.content === "string") {
+    const prev = last.content.trim();
+    if (prev === clean || clean.startsWith(prev) || prev.startsWith(clean)) {
+      if (clean.length >= prev.length) {
+        last.content = clean;
+        const line = state.lines[state.lines.length - 1];
+        if (line && line.user === !!user) line.text = clean;
+      }
+      renderLog();
+      if (user && isExit(clean)) shutdown();
+      return;
+    }
+  }
   state.lines.push({ who, text: clean, user });
-  TalkShared.history.push({ role: user ? "user" : "assistant", content: clean });
+  TalkShared.history.push({ role, content: clean });
   renderLog();
   if (user && isExit(clean)) shutdown();
 }
@@ -583,7 +604,23 @@ function unlockAudio() {
   return state.ctx;
 }
 
+function pauseTour() {
+  const play = document.getElementById("play");
+  if (play && play.getAttribute("aria-pressed") === "true") {
+    play.click();
+    return;
+  }
+  ["tour-audio", "tour-audio-b"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    try { el.pause(); } catch (err) { /* already quiet */ }
+  });
+  const cc = document.getElementById("cc");
+  if (cc) cc.classList.remove("on");
+}
+
 function onLaunch() {
+  pauseTour();
   const sheet = $(".talk-sheet");
   if (sheet && !sheet.hidden) return;
   if (state.mode === "fallback" || !endpointReady()) {
@@ -606,6 +643,19 @@ function onLaunch() {
     return;
   }
   openSheet();
+  setPane("chat");
+  setStatus("Tap Talk to speak. Chat does not use the mic.");
+}
+
+function startVoice() {
+  if (PREVIEW || state.mode === "live" || state.mode === "connecting" || state.mode === "fallback") return;
+  if (!endpointReady()) {
+    setStatus(FALLBACK_TEXT);
+    return;
+  }
+  pauseTour();
+  openSheet();
+  setPane("talk");
   setStatus("Connecting");
   state.mode = "connecting";
   state.ended = false;
@@ -967,7 +1017,7 @@ function handleEvent(msg, secret, openTimer) {
         state.ws.send(JSON.stringify({
           type: "response.create",
           response: {
-            instructions: "Greet Brandon in one or two short sentences. Say you are Chase's AI assistant, not Chase. Invite one question about the 90-day build. The price is $10,000, $10,000, and $5,000, $25,000 total, and it is not negotiable.",
+            instructions: "Greet Brandon in one or two short sentences. Say exactly this spirit, in your own words if needed, and do not lead with the dollar amounts: Hey Brandon, I'm Chase's AI. Ask me anything about the plan, or tell me to pull something up. Fair warning, I don't do discounts.",
           },
         }));
       }
@@ -1072,7 +1122,7 @@ function stopPlayback() {
 function startMeter() {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const bars = [...document.querySelectorAll("#talk-bars i")];
-  const orb = $("#talk-orb");
+  const orb = document.getElementById("talk-dock");
   const data = new Uint8Array(state.analyser ? state.analyser.fftSize : 0);
   cancelAnimationFrame(state.raf);
   const tick = () => {

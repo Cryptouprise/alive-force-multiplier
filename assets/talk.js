@@ -509,13 +509,12 @@ function ensureJarvis(canvas) {
     "float r=length(p);float ang=atan(p.y,p.x);",
     "float amp=0.012+uLevel*0.07;",
     "vec3 col=vec3(0.0);",
-    "col+=vec3(1.0)*exp(-r*r*40.0)*1.15;",
-    "col+=vec3(0.45,0.9,1.0)*exp(-r*r*14.0)*0.55;",
-    "float inner=0.11+jag(ang*1.3)*amp*0.35;",
-    "col+=vec3(0.25,0.72,1.0)*exp(-abs(r-inner)*55.0)*0.9;",
-    "float rim=0.27+jag(ang)*amp;",
-    "col+=vec3(0.35,0.92,1.0)*exp(-abs(r-rim)*70.0)*(0.85+uLevel*1.4);",
-    "col+=vec3(0.05,0.28,0.6)*smoothstep(rim,0.05,r)*0.22;",
+    "col+=vec3(1.0)*exp(-r*r*70.0)*0.9;",
+    "col+=vec3(0.35,0.85,1.0)*exp(-r*r*22.0)*0.35;",
+    "float inner=0.14+jag(ang*1.4)*amp*0.4;",
+    "col+=vec3(0.3,0.8,1.0)*exp(-abs(r-inner)*48.0)*0.7;",
+    "float rim=0.33+jag(ang)*amp;",
+    "col+=vec3(0.45,0.95,1.0)*exp(-abs(r-rim)*55.0)*(0.9+uLevel*2.2);",
     "float flare=exp(-abs(p.y)*52.0)*exp(-p.x*p.x*4.2);",
     "col+=vec3(0.8,0.95,1.0)*flare;",
     "float eq=length(vec2(p.x/0.46,p.y/0.04));",
@@ -550,7 +549,7 @@ function ensureJarvis(canvas) {
     "float fade=0.25+0.75*abs(sin(uTime*1.3+aSeed*9.0));",
     "float z=2.35+p.z*uFit;",
     "gl_Position=vec4(p.xy*uFit/z,0.0,1.0);",
-    "gl_PointSize=clamp((2.4+uLevel*4.0+fade*2.2)*(6.5/z),1.0,16.0);",
+    "gl_PointSize=clamp((1.5+uLevel*2.2+fade*1.2)*(5.2/z),1.0,7.0);",
     "vSeed=aSeed;vFade=fade*(0.35+0.65*p.z);",
     "}",
   ].join("");
@@ -595,9 +594,10 @@ function ensureJarvis(canvas) {
     const y = 1 - (i / (JARVIS_MAX - 1)) * 2;
     const radius = Math.sqrt(Math.max(0, 1 - y * y));
     const theta = golden * i;
-    pos[i * 3] = Math.cos(theta) * radius;
-    pos[i * 3 + 1] = y;
-    pos[i * 3 + 2] = Math.sin(theta) * radius;
+    const shell = i % 6 === 0 ? 0.42 + Math.random() * 0.16 : 0.78 + Math.random() * 0.22;
+    pos[i * 3] = Math.cos(theta) * radius * shell;
+    pos[i * 3 + 1] = y * shell;
+    pos[i * 3 + 2] = Math.sin(theta) * radius * shell;
     seeds[i] = Math.random();
   }
   const specs = [
@@ -668,15 +668,22 @@ function drawJarvis(canvas, now, level, reduce, slow) {
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE);
+  gl.useProgram(jarvis.glow);
+  gl.uniform2f(gl.getUniformLocation(jarvis.glow, "uRes"), canvas.width, canvas.height);
+  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uTime"), t);
+  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uLevel"), energy);
+  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uReduce"), reduce ? 1 : 0);
+  bindFloat(gl, jarvis.glow, jarvis.quad, "a", 2);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
   gl.useProgram(jarvis.points);
   bindFloat(gl, jarvis.points, jarvis.pos, "aPos", 3);
   bindFloat(gl, jarvis.points, jarvis.seeds, "aSeed", 1);
   gl.uniform1f(gl.getUniformLocation(jarvis.points, "uTime"), t);
   gl.uniform1f(gl.getUniformLocation(jarvis.points, "uLevel"), energy);
-  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uFit"), fit * 0.42);
+  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uFit"), fit * 0.7);
   gl.uniform1f(gl.getUniformLocation(jarvis.points, "uSpin"), -t * (reduce ? 0.2 : 0.7 + energy));
-  gl.drawArrays(gl.POINTS, 0, Math.max(40, Math.floor(count * 0.4)));
-  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uFit"), fit * 0.72);
+  gl.drawArrays(gl.POINTS, 0, Math.max(40, Math.floor(count * 0.35)));
+  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uFit"), fit * 1.2);
   gl.uniform1f(gl.getUniformLocation(jarvis.points, "uSpin"), t * (reduce ? 0.12 : 0.4 + energy * 0.7));
   gl.drawArrays(gl.POINTS, 0, count);
   gl.useProgram(jarvis.rings);
@@ -702,13 +709,6 @@ function drawJarvis(canvas, now, level, reduce, slow) {
       gl.drawArrays(gl.LINES, 0, spec.tickCount);
     }
   });
-  gl.useProgram(jarvis.glow);
-  gl.uniform2f(gl.getUniformLocation(jarvis.glow, "uRes"), canvas.width, canvas.height);
-  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uTime"), t);
-  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uLevel"), energy);
-  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uReduce"), reduce ? 1 : 0);
-  bindFloat(gl, jarvis.glow, jarvis.quad, "a", 2);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 
 function showPreviewCamera() {

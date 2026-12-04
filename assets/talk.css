@@ -156,7 +156,7 @@ html.talk-open body {
   100% { transform: scale(1.08); opacity: 0; }
 }
 .talk-bars {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: 3px;
@@ -167,7 +167,7 @@ html.talk-open body {
   width: 3px;
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(#3ddc84, #ffd700);
+  background: linear-gradient(#7ee8ff, #2aa8ff);
 }
 .talk-log {
   flex: 1 1 auto;

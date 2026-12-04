@@ -2422,6 +2422,11 @@ async function playPillarSilent(my,i){
     setPillar(beat.step);
     $('#cct').textContent=beat.text;
     placeCaption();
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    if(my!==token)return 'stopped';
+    landPillar();
+    await wait(220,my);
+    if(my!==token)return 'stopped';
     landPillar();
     const words=beat.text.split(/\s+/).length;
     const ms=Math.max(3700,Math.round(words*340));

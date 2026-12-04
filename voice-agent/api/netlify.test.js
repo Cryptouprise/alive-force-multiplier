@@ -11,25 +11,34 @@ test("Netlify functions serve /api/token and /api/chat", () => {
 });
 
 test("the key is read from Netlify.env and never returned", async () => {
-  const previous = globalThis.Netlify;
-  globalThis.Netlify = { env: { get: (name) => (name === "XAI_API_KEY" ? "netlify-secret-value" : "") } };
-  assert.equal(readKey(), "netlify-secret-value");
-  globalThis.Netlify = previous;
+  const previousNetlify = globalThis.Netlify;
   const envKey = process.env.XAI_API_KEY;
-  process.env.XAI_API_KEY = "env-secret-value";
-  assert.equal(readKey(), "env-secret-value");
-  if (envKey === undefined) delete process.env.XAI_API_KEY;
-  else process.env.XAI_API_KEY = envKey;
-  delete process.env.XAI_API_KEY;
+  try {
+    delete process.env.XAI_API_KEY;
+    globalThis.Netlify = { env: { get: (name) => (name === "XAI_API_KEY" ? "netlify-secret-value" : "") } };
+    assert.equal(readKey(), "netlify-secret-value");
 
-  const res = await tokenHandler(new Request("https://example.test/api/token", {
-    method: "POST",
-    headers: { origin: "https://cryptouprise.github.io" },
-  }));
-  const text = await res.text();
-  assert.equal(text.includes("netlify-secret-value"), false);
-  assert.equal(text.includes("env-secret-value"), false);
-  assert.equal(res.status, 503);
-  if (envKey === undefined) delete process.env.XAI_API_KEY;
-  else process.env.XAI_API_KEY = envKey;
+    process.env.XAI_API_KEY = "xai-real-looking-value";
+    assert.equal(readKey(), "xai-real-looking-value");
+
+    globalThis.Netlify = previousNetlify;
+    delete process.env.XAI_API_KEY;
+    process.env.XAI_API_KEY = "env-secret-value";
+    assert.equal(readKey(), "env-secret-value");
+    delete process.env.XAI_API_KEY;
+
+    const res = await tokenHandler(new Request("https://example.test/api/token", {
+      method: "POST",
+      headers: { origin: "https://cryptouprise.github.io" },
+    }));
+    const text = await res.text();
+    assert.equal(text.includes("netlify-secret-value"), false);
+    assert.equal(text.includes("env-secret-value"), false);
+    assert.equal(text.includes("xai-real-looking-value"), false);
+    assert.equal(res.status, 503);
+  } finally {
+    globalThis.Netlify = previousNetlify;
+    if (envKey === undefined) delete process.env.XAI_API_KEY;
+    else process.env.XAI_API_KEY = envKey;
+  }
 });

@@ -3,7 +3,7 @@
 // { messages, tools } and this function forwards them to xAI chat completions.
 // grok-4.7 accepts text and image input.
 
-import { ALLOW_ORIGIN } from "./token.js";
+import { isAllowedOrigin } from "./token.js";
 
 const UPSTREAM = "https://api.x.ai/v1/chat/completions";
 export const CHAT_MODEL = "grok-4.7";
@@ -36,8 +36,8 @@ function allow(ip, now = Date.now()) {
 
 function corsHeaders(origin) {
   const headers = { Vary: "Origin", "Cache-Control": "no-store" };
-  if (origin === ALLOW_ORIGIN) {
-    headers["Access-Control-Allow-Origin"] = ALLOW_ORIGIN;
+  if (origin && isAllowedOrigin(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
     headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
     headers["Access-Control-Allow-Headers"] = "Content-Type";
   }
@@ -57,7 +57,7 @@ export async function handleChatRequest(request, deps = {}) {
   const now = deps.now;
   const origin = request.headers.get("origin");
 
-  if (origin && origin !== ALLOW_ORIGIN) {
+  if (origin && !isAllowedOrigin(origin)) {
     return json({ error: "origin" }, 403, null);
   }
 

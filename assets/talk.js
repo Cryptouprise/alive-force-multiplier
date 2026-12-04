@@ -1,12 +1,12 @@
 /* Talk to Chase's AI.
-   API_BASE is the deployed voice-agent origin, with no path, for example
-   "https://alive-chase-voice.vercel.app"
-   Leave it empty until that project is live. Voice uses API_BASE + "/api/token".
+   API_BASE is the deployed voice-agent origin, with no path.
+   Same-origin on the Netlify site, and used by GitHub Pages too.
+   Voice uses API_BASE + "/api/token". Chat uses API_BASE + "/api/chat".
    Chat mode is mounted by assets/talk-chat.js into #talk-chat-pane. */
 (function () {
-const API_BASE = "https://disks-poll-sir-celebration.trycloudflare.com";
-const TOKEN_ENDPOINT = API_BASE ? API_BASE.replace(/\/$/, "") + "/api/token" : "";
-const CHAT_ENDPOINT = API_BASE ? API_BASE.replace(/\/$/, "") + "/api/chat" : "";
+const API_BASE = "https://alive-chase-ai.netlify.app";
+const TOKEN_ENDPOINT = (API_BASE || "").replace(/\/$/, "") + "/api/token";
+const CHAT_ENDPOINT = (API_BASE || "").replace(/\/$/, "") + "/api/chat";
 
 const TalkShared = window.TalkShared = {
   apiBase: API_BASE,

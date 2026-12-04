@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   ALLOW_ORIGIN,
+  ALLOW_ORIGINS,
+  NETLIFY_ORIGIN,
   handleTokenRequest,
   resetRateLimits,
   MAX_TOKENS_PER_HOUR,
@@ -153,4 +155,13 @@ test("rate-limits one address and still serves another", async () => {
 
 test("CORS origin stays the GitHub Pages site", () => {
   assert.equal(ALLOW_ORIGIN, ORIGIN);
+  assert.equal(NETLIFY_ORIGIN, "https://alive-chase-ai.netlify.app");
+  assert.deepEqual(ALLOW_ORIGINS, [ORIGIN, NETLIFY_ORIGIN]);
+});
+
+test("allows the Netlify site origin", async () => {
+  const fetchImpl = async () => new Response(JSON.stringify({ value: "tok", expires_at: 1 }), { status: 200 });
+  const res = await call("POST", { origin: NETLIFY_ORIGIN, fetchImpl, env: { XAI_API_KEY: "test-key" } });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("access-control-allow-origin"), NETLIFY_ORIGIN);
 });

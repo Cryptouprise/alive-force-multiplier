@@ -3,7 +3,13 @@
 // or in the browser. The browser only receives a short-lived client secret.
 
 export const ALLOW_ORIGIN = "https://cryptouprise.github.io";
+export const NETLIFY_ORIGIN = "https://alive-chase-ai.netlify.app";
+export const ALLOW_ORIGINS = [ALLOW_ORIGIN, NETLIFY_ORIGIN];
 const UPSTREAM = "https://api.x.ai/v1/realtime/client_secrets";
+
+export function isAllowedOrigin(origin) {
+  return !origin || ALLOW_ORIGINS.includes(origin);
+}
 
 /** Matches the in-page session cap of about 10 minutes. */
 export const TOKEN_TTL_SECONDS = 600;
@@ -42,8 +48,8 @@ export function allowRequest(ip, now = Date.now()) {
 
 function corsHeaders(origin) {
   const headers = { Vary: "Origin", "Cache-Control": "no-store" };
-  if (origin === ALLOW_ORIGIN) {
-    headers["Access-Control-Allow-Origin"] = ALLOW_ORIGIN;
+  if (origin && isAllowedOrigin(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
     headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
     headers["Access-Control-Allow-Headers"] = "Content-Type";
   }
@@ -63,7 +69,7 @@ export async function handleTokenRequest(request, deps = {}) {
   const now = deps.now;
   const origin = request.headers.get("origin");
 
-  if (origin && origin !== ALLOW_ORIGIN) {
+  if (origin && !isAllowedOrigin(origin)) {
     return json({ error: "origin" }, 403, null);
   }
 

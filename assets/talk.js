@@ -53,11 +53,22 @@ function priceClause(kb) {
   return fixed;
 }
 
-function buildSystemPrompt(facts, kb) {
+function mediaClause(items) {
+  if (!items || !items.length) return "";
+  const lines = items.map((item) => "- " + item.id + " (" + item.type + ") " + item.title + ". " + item.when);
+  return [
+    "Real things you can pull up with show_media. Use the id exactly. Never invent an id.",
+    lines.join("\n"),
+    "show_section scrolls this page to a section id. show_media with a section id also scrolls. show_media with a video or image swaps the orb for that asset. show_infographic draws a branded card in that same slot: a title and 3 to 6 items, using only numbers that already appear in the knowledge. If you do not have a number, leave it out. Never invent a count, a price, or a date.",
+  ].join("\n");
+}
+
+function buildSystemPrompt(facts, kb, mediaItems) {
   return [
     "You are Chase's AI rep on the ALIVE Hot Yoga plan page. You are not Chase and you are not a human. If asked, say so. This same voice is for spoken replies and for typed chat. Do not go flat or corporate in chat.",
     "Voice: professional but casual, genuinely funny, a bit sassy, very direct. No corporate filler. Brandon Hartsell is sharp and experienced with AI. Talk peer to peer. Respect his time. Spoken and typed answers are short, usually one to three sentences.",
-    "Do not scroll, move the page, or open a video unless Brandon's latest words explicitly ask to see one thing, such as show me the pricing or where's the scrape. Then call the one matching tool once and stop. Never call a tool because you mentioned a section, and never call tools in a greeting. If he did not ask to see it, answer in words and stay put.",
+    "Do not scroll, move the page, or open media unless Brandon's latest words explicitly ask to see one thing, such as show me the pricing, take me to the pillars, or show me an ad. Then call the one matching tool once and stop. Never call a tool because you mentioned a section, and never call tools in a greeting. If he did not ask to see it, answer in words and stay put.",
+    mediaClause(mediaItems),
     priceClause(kb),
     "This is a $25,000 partnership. Chase is co-captain with Brandon on building Brandon's AI sales ship, priced over 3 months: $10,000 month one, $10,000 month two, $5,000 month three. Fractional CAIO is flavor. You may joke once that fractional CAIO could also stand for Chief Artificial Intelligence Sales Officer, CAISO, still workshopping it. Do not repeat the joke.",
     "Everything is built inside Brandon's own system. You build it, run it, and test it with him the whole time, so he already has the playbook and all the information on the journey. Never say hand off, handover, hand over, or hand over the playbook. Never say 30-day. If a tool result or a page label uses those words, do not repeat them.",
@@ -73,7 +84,7 @@ function buildSystemPrompt(facts, kb) {
     "If he says exit, stop, or bye, the call ends.",
     "This voice call is capped at about ten minutes.",
     facts || RULES_IF_FACTS_MISSING,
-  ].join("\n\n");
+  ].filter(Boolean).join("\n\n");
 }
 
 const FALLBACK_TEXT = "The agent is offline. Text Chase at chase@myinfinite.ai.";
@@ -95,7 +106,7 @@ function dbg(event, detail) {
 }
 
 function wantsLook(text) {
-  return /\b(show me|show the|pull up|scroll to|take me|let me see|play the|play that|where(?:'s| is) the|open the)\b/i.test(String(text || ""));
+  return /\b(show me|show the|show an|show a|pull up|scroll to|take me|let me see|want to see|play the|play that|play an|play it|where(?:'s| is) the|open the|infographic)\b/i.test(String(text || ""));
 }
 
 const state = {
@@ -133,6 +144,8 @@ const state = {
   micAnalyser: null,
   outAnalyser: null,
   meterBuf: null,
+  mediaHold: false,
+  mediaId: "",
 };
 
 function $(sel, root) {
@@ -168,20 +181,22 @@ function mount() {
   backdrop.hidden = true;
   const sheet = document.createElement("div");
   sheet.className = "talk-sheet";
-  sheet.setAttribute("role", "dialog");
-  sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("role", "region");
   sheet.setAttribute("aria-labelledby", "talk-title");
   sheet.hidden = true;
   sheet.innerHTML = [
-    '<div class="talk-top"><h2 id="talk-title">Talk to Chase\'s AI</h2><button type="button" class="talk-x" id="talk-x" aria-label="Exit">X</button></div>',
+    '<div class="talk-top"><h2 id="talk-title">Talk to Chase\'s AI</h2><div class="talk-top-actions"><button type="button" class="talk-min" id="talk-min" aria-label="Minimize">–</button><button type="button" class="talk-x" id="talk-x" aria-label="Exit">X</button></div></div>',
     '<div class="talk-modes" role="tablist">',
     '<button type="button" class="talk-tab is-on" data-pane="talk" role="tab" aria-selected="true">Talk</button>',
     '<button type="button" class="talk-tab" data-pane="chat" role="tab" aria-selected="false">Chat</button>',
     '</div>',
+    '<div id="talk-stage">',
+    '<div id="talk-orb-stage"><img id="talk-orb-art" alt="" width="800" height="800" src="assets/orb-base.webp" srcset="assets/orb-base.webp 1x, assets/orb-base@2x.webp 2x"><canvas id="talk-orb-canvas" width="480" height="480" aria-hidden="true"></canvas></div>',
+    '<div id="talk-media" hidden><div id="talk-media-view"></div><img id="talk-orb-badge" alt="" src="assets/orb-base.webp"><div class="talk-media-bar"><button type="button" id="talk-media-play" hidden>Pause</button><button type="button" id="talk-media-big">Enlarge</button><button type="button" id="talk-media-orb">Orb</button><button type="button" id="talk-media-x">Close</button></div></div>',
+    '</div>',
     '<div class="talk-camrow"><button type="button" id="talk-cam" aria-pressed="false">Camera</button><div class="talk-self" id="talk-self-wrap" hidden><video id="talk-self" playsinline autoplay muted></video></div></div>',
     '<p class="talk-status" id="talk-status">Connecting</p>',
     '<div id="talk-pane-talk">',
-    '<div id="talk-orb-stage"><img id="talk-orb-art" alt="" width="800" height="800" src="assets/orb-base.webp" srcset="assets/orb-base.webp 1x, assets/orb-base@2x.webp 2x"><canvas id="talk-orb-canvas" width="480" height="480" aria-hidden="true"></canvas></div>',
     '<div class="talk-bars" id="talk-bars" aria-hidden="true"></div>',
     '<pre id="talk-debug" hidden></pre>',
     '<div class="talk-log" id="talk-log" aria-live="polite"></div>',
@@ -202,6 +217,11 @@ function mount() {
   });
   $("#talk-end", sheet).addEventListener("click", () => shutdown());
   $("#talk-x", sheet).addEventListener("click", () => shutdown());
+  $("#talk-min", sheet).addEventListener("click", () => minimizePanel());
+  $("#talk-media-play", sheet).addEventListener("click", () => toggleMediaPlay());
+  $("#talk-media-big", sheet).addEventListener("click", () => toggleEnlarge());
+  $("#talk-media-orb", sheet).addEventListener("click", () => clearMedia("closed"));
+  $("#talk-media-x", sheet).addEventListener("click", () => clearMedia("closed"));
   $("#talk-cam", sheet).addEventListener("click", toggleCamera);
   sheet.querySelectorAll(".talk-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -211,27 +231,26 @@ function mount() {
       if (name === "talk") startVoice();
     });
   });
-  backdrop.addEventListener("click", () => closeSheet());
   tryMountChat();
   TalkShared.endCall = shutdown;
   TalkShared.speak = sayAloud;
-  document.addEventListener("touchmove", (event) => {
-    if (!document.documentElement.classList.contains("talk-open")) return;
-    const sheet = document.querySelector(".talk-sheet");
-    if (sheet && sheet.contains(event.target)) return;
-    event.preventDefault();
-  }, { passive: false });
-  if (!Element.prototype.__talkScroll) {
-    const original = Element.prototype.scrollIntoView;
-    Element.prototype.__talkScroll = true;
-    Element.prototype.scrollIntoView = function talkScroll(...args) {
-      if (document.documentElement.classList.contains("talk-open") && !(window.TalkShared && window.TalkShared.look)) return undefined;
-      return original.apply(this, args);
-    };
-  }
+  TalkShared.presentMedia = presentMedia;
+  TalkShared.clearMedia = clearMedia;
+  TalkShared.presentInfographic = presentInfographic;
   startOrb();
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !sheet.hidden) endCall("user");
+    if (event.key !== "Escape") return;
+    const lb = document.getElementById("talk-lightbox");
+    if (lb && lb.classList.contains("is-on")) {
+      shrinkMedia();
+      return;
+    }
+    const stage = document.getElementById("talk-stage");
+    if (stage && stage.classList.contains("is-media")) {
+      clearMedia("closed");
+      return;
+    }
+    if (!sheet.hidden) minimizePanel();
   });
   if (PREVIEW) setReady();
   else if (!endpointReady()) setFallback();
@@ -319,27 +338,19 @@ function setStatus(text) {
   if (el) el.textContent = text;
 }
 
-let tourHold = 0;
 function lockPage(on) {
-  document.documentElement.classList.toggle("talk-open", on);
-  clearInterval(tourHold);
-  if (on) {
-    pauseTour();
-    tourHold = setInterval(() => {
-      const play = document.getElementById("play");
-      if (play && play.getAttribute("aria-pressed") === "true") pauseTour();
-    }, 400);
-  }
+  document.documentElement.classList.toggle("talk-min", false);
   const dock = $("#talk-dock");
-  if (dock) dock.hidden = on;
+  if (dock) dock.hidden = !!on;
 }
 
 function openSheet() {
   const sheet = $(".talk-sheet");
   const backdrop = $(".talk-backdrop");
-  if (!sheet || !backdrop) return;
+  if (!sheet) return;
+  document.documentElement.classList.remove("talk-min");
   sheet.hidden = false;
-  backdrop.hidden = false;
+  if (backdrop) backdrop.hidden = true;
   lockPage(true);
   if (DEBUG) dbg("sheet", "open");
 }
@@ -349,7 +360,257 @@ function closeSheet() {
   const backdrop = $(".talk-backdrop");
   if (sheet) sheet.hidden = true;
   if (backdrop) backdrop.hidden = true;
+  document.documentElement.classList.remove("talk-min");
   lockPage(false);
+}
+
+function mediaNode() {
+  const lb = document.getElementById("talk-lightbox");
+  if (lb && lb.classList.contains("is-on")) return lb.querySelector("video, img, .talk-info");
+  const view = document.getElementById("talk-media-view");
+  return view ? view.querySelector("video, img, .talk-info") : null;
+}
+
+function holdForVideo() {
+  state.mediaHold = true;
+  stopPlayback();
+  if (state.ws && state.ws.readyState === 1) {
+    try { state.ws.send(JSON.stringify({ type: "response.cancel" })); } catch (err) { /* already quiet */ }
+  }
+  setStatus("Playing");
+}
+
+function resumeAfterMedia(reason) {
+  if (!state.ws || state.ws.readyState !== 1 || state.ended) return;
+  const why = reason === "ended" ? "finished" : "was closed";
+  state.ws.send(JSON.stringify({
+    type: "response.create",
+    response: {
+      instructions: "The video " + why + ". Say one short sentence, then listen. Do not start another video unless Brandon asks. Do not scroll.",
+    },
+  }));
+}
+
+function shrinkMedia() {
+  const lb = document.getElementById("talk-lightbox");
+  const view = document.getElementById("talk-media-view");
+  if (!lb || !view) return;
+  const node = lb.querySelector("video, img, .talk-info");
+  if (node) view.appendChild(node);
+  lb.classList.remove("is-on");
+  const big = document.getElementById("talk-media-big");
+  if (big) big.textContent = "Enlarge";
+}
+
+function ensureLightbox() {
+  let lb = document.getElementById("talk-lightbox");
+  if (lb) return lb;
+  lb = document.createElement("div");
+  lb.id = "talk-lightbox";
+  lb.className = "talk-lightbox";
+  const bar = document.createElement("div");
+  bar.className = "talk-lightbox-bar";
+  const shrink = document.createElement("button");
+  shrink.type = "button";
+  shrink.id = "talk-lightbox-shrink";
+  shrink.textContent = "Shrink";
+  shrink.addEventListener("click", (event) => {
+    event.stopPropagation();
+    shrinkMedia();
+  });
+  bar.appendChild(shrink);
+  lb.appendChild(bar);
+  lb.addEventListener("click", (event) => {
+    if (event.target === lb) shrinkMedia();
+  });
+  document.body.appendChild(lb);
+  return lb;
+}
+
+function toggleEnlarge() {
+  const view = document.getElementById("talk-media-view");
+  if (!view || !view.querySelector("video, img, .talk-info")) {
+    if (document.getElementById("talk-lightbox") && document.getElementById("talk-lightbox").classList.contains("is-on")) shrinkMedia();
+    return;
+  }
+  const lb = ensureLightbox();
+  if (lb.classList.contains("is-on")) {
+    shrinkMedia();
+    return;
+  }
+  const node = view.querySelector("video, img, .talk-info");
+  if (node) lb.appendChild(node);
+  lb.classList.add("is-on");
+  const big = document.getElementById("talk-media-big");
+  if (big) big.textContent = "Shrink";
+}
+
+function toggleMediaPlay() {
+  const video = mediaNode();
+  if (!video || video.tagName !== "VIDEO") return;
+  const btn = document.getElementById("talk-media-play");
+  if (video.paused) {
+    video.muted = false;
+    const play = video.play();
+    if (play && typeof play.then === "function") {
+      play.then(() => {
+        holdForVideo();
+        if (btn) btn.textContent = "Pause";
+      }).catch(() => setStatus("Tap play"));
+    }
+    return;
+  }
+  video.pause();
+  if (btn) btn.textContent = "Play";
+}
+
+function clearMedia(reason) {
+  shrinkMedia();
+  const view = document.getElementById("talk-media-view");
+  const stage = document.getElementById("talk-stage");
+  const box = document.getElementById("talk-media");
+  if (view) {
+    view.querySelectorAll("video").forEach((video) => {
+      try { video.pause(); } catch (err) { /* already stopped */ }
+      video.removeAttribute("src");
+      try { video.load(); } catch (err) { /* already unloaded */ }
+    });
+    view.textContent = "";
+  }
+  if (stage) stage.classList.remove("is-media");
+  if (box) box.hidden = true;
+  const play = document.getElementById("talk-media-play");
+  if (play) play.hidden = true;
+  const wasHold = state.mediaHold;
+  state.mediaHold = false;
+  state.mediaId = "";
+  if (wasHold) resumeAfterMedia(reason || "closed");
+  if (state.mode === "live") setStatus("Listening");
+}
+
+function showInSlot(node, item) {
+  const stage = document.getElementById("talk-stage");
+  const view = document.getElementById("talk-media-view");
+  const box = document.getElementById("talk-media");
+  if (!stage || !view || !box) return { ok: false, error: "The panel is not on this page." };
+  shrinkMedia();
+  view.querySelectorAll("video").forEach((video) => {
+    try { video.pause(); } catch (err) { /* already stopped */ }
+  });
+  view.textContent = "";
+  view.appendChild(node);
+  box.hidden = false;
+  stage.classList.add("is-media");
+  state.mediaId = item && item.id ? item.id : "";
+  const play = document.getElementById("talk-media-play");
+  if (play) {
+    play.hidden = !(node.tagName === "VIDEO");
+    play.textContent = "Pause";
+  }
+  const big = document.getElementById("talk-media-big");
+  if (big) big.textContent = "Enlarge";
+  return { ok: true, id: state.mediaId, type: item && item.type, title: item && item.title };
+}
+
+function presentMedia(item) {
+  if (!item || !item.src) return { ok: false, error: "Missing media." };
+  if (item.type === "section") {
+    const id = String(item.src || "").replace(/^#/, "");
+    const el = document.getElementById(id);
+    if (!el) return { ok: false, error: "That section is not on this page. Describe it in words." };
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72);
+    window.scrollTo({ top: top, behavior: "smooth" });
+    el.classList.add("talk-glow");
+    setTimeout(() => el.classList.remove("talk-glow"), 2000);
+    return { ok: true, id: item.id, type: "section", title: item.title };
+  }
+  if (item.type === "video") {
+    const video = document.createElement("video");
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.poster = item.poster || "";
+    video.src = item.src;
+    video.muted = false;
+    const shown = showInSlot(video, item);
+    holdForVideo();
+    video.addEventListener("ended", () => {
+      const btn = document.getElementById("talk-media-play");
+      if (btn) btn.textContent = "Play";
+      if (state.mediaHold) {
+        state.mediaHold = false;
+        resumeAfterMedia("ended");
+        if (state.mode === "live") setStatus("Listening");
+      }
+    });
+    const play = video.play();
+    if (play && typeof play.catch === "function") {
+      play.catch(() => {
+        const btn = document.getElementById("talk-media-play");
+        if (btn) btn.textContent = "Play";
+        setStatus("Tap play");
+      });
+    }
+    return shown;
+  }
+  const img = document.createElement("img");
+  img.alt = item.title || "";
+  img.src = item.src;
+  state.mediaHold = false;
+  quietStatus();
+  return showInSlot(img, item);
+}
+
+function presentInfographic(data) {
+  const card = document.createElement("div");
+  card.className = "talk-info";
+  const kicker = document.createElement("div");
+  kicker.className = "k";
+  kicker.textContent = "ALIVE · CHASE'S AI";
+  const title = document.createElement("h3");
+  title.textContent = String(data.title || "").slice(0, 80);
+  const list = document.createElement("ol");
+  (data.items || []).forEach((item, index) => {
+    const li = document.createElement("li");
+    const n = document.createElement("i");
+    n.textContent = String(index + 1);
+    const copy = document.createElement("div");
+    const label = document.createElement("b");
+    label.textContent = String(item.label || "").slice(0, 80);
+    const detail = document.createElement("span");
+    detail.textContent = String(item.detail || "").slice(0, 160);
+    copy.appendChild(label);
+    copy.appendChild(detail);
+    li.appendChild(n);
+    li.appendChild(copy);
+    list.appendChild(li);
+  });
+  card.appendChild(kicker);
+  card.appendChild(title);
+  card.appendChild(list);
+  state.mediaHold = false;
+  const shown = showInSlot(card, { id: "infographic", type: "infographic", title: data.title });
+  quietStatus();
+  return shown;
+}
+
+function quietStatus() {
+  if (state.mediaHold) return;
+  if (state.mode === "live" || state.mode === "connecting") setStatus("Listening");
+  else if (state.pane === "chat") setStatus("Tap Talk to speak. Chat does not use the mic.");
+}
+TalkShared.presentMedia = presentMedia;
+TalkShared.clearMedia = clearMedia;
+TalkShared.presentInfographic = presentInfographic;
+
+function minimizePanel() {
+  const sheet = $(".talk-sheet");
+  if (sheet) sheet.hidden = true;
+  const dock = $("#talk-dock");
+  if (dock) dock.hidden = false;
+  document.documentElement.classList.add("talk-min");
+  const video = document.querySelector("#talk-media-view video, #talk-lightbox video");
+  if (video && !video.paused) video.pause();
+  state.mediaHold = false;
 }
 
 function shutdown() {
@@ -417,6 +678,11 @@ function startOrb() {
     const dock = $("#talk-dock");
     if (dock) dock.dataset.mood = mood;
     if (bigCanvas) bigCanvas.dataset.mood = mood;
+    const badge = document.getElementById("talk-orb-badge");
+    if (badge) {
+      const scale = mood === "agent" ? Math.min(1.08, 1 + level * 0.08) : 1;
+      badge.style.transform = "scale(" + scale.toFixed(3) + ")";
+    }
     if (dockCanvas) {
       fitCanvas(dockCanvas);
       paintDock(dockCanvas.getContext("2d"), dockCanvas.width, now, level, reduce);
@@ -504,7 +770,7 @@ function drawPlate(canvas, now, level, mood, reduce, slow) {
   if (!art) return;
   const idle = 1.015 + (reduce ? 0 : Math.sin(t * 1.15) * 0.015);
   const scale = Math.min(1.08, idle + energy * 0.05);
-  art.style.transform = "scale(" + scale.toFixed(4) + ")";
+  art.style.transform = "translate(-50%, -50%) scale(" + scale.toFixed(4) + ")";
   art.style.filter = "brightness(" + (1 + Math.min(0.14, energy * 0.14)).toFixed(3) + ") saturate(" + (1 + Math.min(0.18, energy * 0.2)).toFixed(3) + ")";
 }
 
@@ -882,6 +1148,10 @@ function pauseTour() {
 }
 
 function onLaunch() {
+  if (document.documentElement.classList.contains("talk-min")) {
+    openSheet();
+    return;
+  }
   pauseTour();
   const sheet = $(".talk-sheet");
   if (sheet && !sheet.hidden) return;
@@ -1038,24 +1308,40 @@ async function loadFacts() {
   const timer = setTimeout(() => ctrl.abort(), 8000);
   let facts = "";
   let kb = null;
+  let mediaItems = [];
   try {
     const factsUrl = new URL("agent/facts.md", document.baseURI).href;
     const kbUrl = new URL("agent/kb.json", document.baseURI).href;
-    const [factsRes, kbRes] = await Promise.all([
+    const mediaUrl = new URL("assets/agent-media.json", document.baseURI).href;
+    const [factsRes, kbRes, mediaRes] = await Promise.all([
       fetch(factsUrl, { cache: "no-store", signal: ctrl.signal }),
       fetch(kbUrl, { cache: "no-store" }).catch(() => null),
+      fetch(mediaUrl, { cache: "no-store" }).catch(() => null),
     ]);
     if (factsRes && factsRes.ok) facts = (await factsRes.text()).trim();
     if (kbRes && kbRes.ok) {
       try { kb = await kbRes.json(); } catch (err) { kb = null; }
+    }
+    if (mediaRes && mediaRes.ok) {
+      try {
+        const media = await mediaRes.json();
+        mediaItems = Array.isArray(media.items) ? media.items : [];
+      } catch (err) { mediaItems = []; }
     }
   } catch (err) {
     facts = "";
   } finally {
     clearTimeout(timer);
   }
-  const prompt = buildSystemPrompt(facts, kb);
+  TalkShared.mediaItems = mediaItems;
+  TalkShared.corpus = (facts || "") + "\n" + JSON.stringify(kb || {});
+  const prompt = buildSystemPrompt(facts, kb, mediaItems);
   TalkShared.systemPrompt = prompt;
+  if (state.ws && state.ws.readyState === 1 && state.sessionReady) {
+    try {
+      state.ws.send(JSON.stringify({ type: "session.update", session: voiceSession(prompt) }));
+    } catch (err) { /* keep the current session */ }
+  }
   return prompt;
 }
 
@@ -1153,6 +1439,7 @@ function floatTo16(samples) {
 }
 
 function enqueue(int16) {
+  if (state.mediaHold) return;
   for (let i = 0; i < int16.length; i += 1) state.pending.push(int16[i]);
   const max = SAMPLE_RATE * 2;
   if (!state.sessionReady) {
@@ -1255,7 +1542,7 @@ function seedHistory() {
   });
 }
 
-const MOVE_TOOLS = { show_section: 1, play_video: 1, open_page: 1 };
+const MOVE_TOOLS = { show_section: 1, play_video: 1, open_page: 1, show_media: 1, show_infographic: 1 };
 let toolQueue = [];
 let toolTimer = 0;
 function rejectMove(msg) {
@@ -1311,6 +1598,7 @@ async function flushTools() {
       },
     }));
   }
+  if (state.mediaHold) return;
   if (state.ws && state.ws.readyState === 1 && !state.ended) {
     state.ws.send(JSON.stringify({ type: "response.create" }));
   }
@@ -1431,6 +1719,7 @@ function handleEvent(msg, secret, openTimer) {
     return;
   }
   if (type === "response.output_audio.delta" || type === "response.audio.delta") {
+    if (state.mediaHold) return;
     setStatus("Speaking");
     const b64 = msg.delta || msg.audio;
     if (typeof b64 === "string" && b64) playPcm(b64ToPcm(b64));
@@ -1453,7 +1742,7 @@ function handleEvent(msg, secret, openTimer) {
       state.assistantLive = "";
       renderLog();
     }
-    if (state.mode === "live" && !state.sources.size) setStatus("Listening");
+    if (state.mode === "live" && !state.sources.size && !state.mediaHold) setStatus("Listening");
     return;
   }
   if (type === "error") {
@@ -1498,6 +1787,7 @@ function resamplePcm(int16, inRate, outRate) {
 }
 
 function playPcm(int16) {
+  if (state.mediaHold) return;
   const ctx = state.ctx;
   if (!ctx || !int16 || !int16.length) return;
   if (ctx.state === "suspended") {

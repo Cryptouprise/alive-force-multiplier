@@ -376,6 +376,23 @@ kb.videos = kb.videos.filter((v) => {
 
 Object.assign(kb, walkSpeak(kb));
 
+const videoNote = "The content and video pillar is optional and Brandon's choice. Scope is open to discuss. He already runs about 10 ads, so he may or may not use videos. If he picks it, month one of the $25,000 partnership includes 20 custom videos plus help boosting his social media with attention systems, analytics, and focus. Blogs and other social content only where he needs them. Chase's normal Revboo offer is $2,000 a month for 10 videos. That does not change the $25,000 price.";
+for (const section of kb.sections) {
+  if (section.id === "pillar-video") section.summary = videoNote;
+}
+if (kb.price && Array.isArray(kb.price.afterDay90)) {
+  kb.price.afterDay90 = kb.price.afterDay90.map((line) => (
+    /\$2,000 a month for 20 fresh video ads/i.test(line)
+      ? "Chase's normal Revboo offer is $2,000 a month for 10 videos. The content and video pillar is optional."
+      : line
+  ));
+}
+for (const section of kb.sections) {
+  if (section.id === "after90" && typeof section.summary === "string") {
+    section.summary = section.summary.replace(/From \$2,000 a month\b[^.]*/, "Chase's normal Revboo offer is $2,000 a month for 10 videos");
+  }
+}
+
 const outDir = path.join(root, "agent");
 fs.mkdirSync(outDir, { recursive: true });
 const outFile = path.join(outDir, "kb.json");

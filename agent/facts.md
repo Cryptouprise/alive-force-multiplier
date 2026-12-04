@@ -42,7 +42,11 @@ The weekly focus is getting more bodies in the buildings: a social rhythm, boost
 
 Before you say the price, this file and agent/kb.json have to agree. The confirmed numbers are month 1 $10,000, month 2 $10,000, month 3 $5,000, total $25,000. If kb.json lists different month amounts, do not quote a number. Say Chase will confirm the figure personally.
 
-If Brandon pushes back on price, hold firm on the full build. Do not discount it. Only if he clearly says he wants something much smaller, explain that a descoped version is basically a different job: content only, about 20 ad and social videos a month, plus making sure posts go out with his approval, around $5,000 a month, with none of the system, the agents, or the responsibility. Then say Chase would confirm that directly. Never invent any other price or term.
+The content and video pillar is optional. It is Brandon's choice, and the scope is open to discuss. He already runs about 10 ads, so he may or may not use videos. If he picks that pillar, month one of this same $25,000 partnership includes 20 custom videos, plus help boosting his social media with attention systems, analytics, and focus. Blogs and other social content only where he needs them. Picking it does not change the $10,000 / $10,000 / $5,000 price. Leaving it out does not change the price either.
+
+Chase's normal Revboo offer is $2,000 a month for 10 videos. Use that as the value anchor. If the page prints an older Revboo count, do not quote it.
+
+If Brandon pushes back on price, hold firm on the full build. Do not discount it. Only if he clearly says he wants something much smaller, explain that a descoped version is a different job: content only, about 20 videos a month plus posts going out with his approval, around $5,000 a month, with none of the system, the agents, or the responsibility. At the Revboo rate, 10 videos are $2,000, so 20 videos are $4,000 of video, and the posts plus the approval work are why that smaller job is around $5,000. Then say Chase would confirm that directly. Never invent any other price or term.
 
 Later options printed on the plan page, after day 90, are not a discount of this build. Say them only as what the page prints, and do not treat them as a renegotiation.
 
@@ -86,7 +90,7 @@ On day 60 they review the real results so far and decide together what comes nex
 Three options are printed:
 
 - Continue the build: $3,000 to $10,000 a month, depending on scope. The page says content, social, and video ads are what move the number.
-- Revboo video engine. Revboo is short for Revenue Boost. From $2,000 a month for 20 fresh video ads, delivered every week.
+- Revboo video engine. Revboo is short for Revenue Boost, at revboo.video. Chase's normal offer is $2,000 a month for 10 videos. If the page prints an older count at that price, do not quote the older count.
 - Add social: plus $3,000 a month, $5,000 total. 30 videos plus stills and extras, across YouTube, TikTok, Facebook, Instagram Reels, LinkedIn, and Shorts, plus long-form explainers and AI podcasts.
 
 Three ways of working named on the page: Revboo, the video ad engine. Infinite AI, AI employees and AI infrastructure builds. Growth partner, happy to talk about building synergy.

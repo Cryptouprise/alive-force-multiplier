@@ -23,6 +23,14 @@ test("facts keep the firm price and the smaller job as a different offer", () =>
   assert.match(facts, /Never say 30-day/);
   assert.doesNotMatch(facts, /tune and hand off/i);
   assert.doesNotMatch(facts, /30-day build/i);
+  assert.match(facts, /content and video pillar is optional/);
+  assert.match(facts, /Brandon's choice/);
+  assert.match(facts, /20 custom videos/);
+  assert.match(facts, /about 10 ads/);
+  assert.match(facts, /\$2,000 a month for 10 videos/);
+  assert.match(facts, /20 videos are \$4,000 of video/);
+  assert.doesNotMatch(facts, /\$2,000 a month for 20/);
+  assert.doesNotMatch(facts, /\$2,000 for 20 videos/);
 });
 
 test("facts include the scale proof and forbid the private lines", () => {
@@ -66,7 +74,13 @@ test("the real knowledge file price matches the firm 10/10/5 build", () => {
   assert.match(talk, /co-captain with Brandon/);
   assert.match(talk, /Never say hand off/);
   assert.match(talk, /Never say 30-day/);
+  assert.match(talk, /content and video pillar is optional/);
+  assert.match(talk, /\$2,000 a month for 10 videos/);
+  assert.match(talk, /around \$5,000 a month/);
   const raw = JSON.stringify(kb);
+  assert.match(raw, /\$2,000 a month for 10 videos/);
+  assert.match(raw, /pillar is optional/);
+  assert.doesNotMatch(raw, /\$2,000 a month for 20 fresh video ads/);
   assert.doesNotMatch(raw, /HAND OFF|handover|hand over|30-day/i);
   assert.match(raw, /RUN WITH HIM/);
 });

@@ -1,0 +1,8 @@
+{
+  "name": "alive-chase-voice",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test api/token.test.js api/chat.test.js api/facts.test.js api/netlify.test.js"
+  }
+}

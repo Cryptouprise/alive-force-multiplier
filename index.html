@@ -31,7 +31,7 @@ h1{font-size:30px;margin:4px 0 2px;font-weight:700;letter-spacing:-.5px}h1 span{
 .grid3{display:grid;grid-template-columns:560px 1fr 380px;gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
 .card h3{margin:0 0 10px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:600;display:flex;justify-content:space-between;align-items:center}
-#map{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 50%,#0f1a14,#08090b 70%);border-radius:12px}
+#map{width:100%;max-width:100%;height:auto;aspect-ratio:1/1;display:block;overflow:visible;background:radial-gradient(circle at 50% 50%,#0f1a14,#08090b 70%);border-radius:12px;flex:0 0 auto}
 .grid{stroke:#ffffff08}.ring{fill:none;stroke:rgba(255,215,0,.45);stroke-dasharray:4 5}.ringlbl{fill:var(--gold);font-size:11px;font-family:'Geist Mono'}
 .pinlbl{fill:#fff;font-size:11px;font-weight:600}.pinpulse,.sweep{transform-box:view-box}.pinpulse{fill:rgba(255,215,0,.25);animation:pp 2s infinite;transform-origin:260px 260px}
 @keyframes pp{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
@@ -156,7 +156,7 @@ header{padding-top:env(safe-area-inset-top)}
 @media(max-width:420px){.mininav{font-size:12px}}
 </style></head><body><div class="wrap">
 <header>
-  <nav class="mininav" aria-label="Pages"><a href="index.html" class="on">Page one</a><span>·</span><a href="plan.html">The plan</a></nav>
+  <nav class="mininav" aria-label="Pages"><a href="index.html" class="on">Dashboard</a><span>·</span><a href="plan.html">The plan</a></nav>
   <div class="brand"><span class="inf">INFINITE AI</span><span class="x">×</span><img src="alive-white.png" alt="ALIVE"><span class="pill theirs">ALIVE's own</span><span class="fm">Force Multiplier</span></div>
   <nav class="topnav">
     <a href="index.html" id="open-dashboard" class="on">Dashboard</a>
@@ -301,6 +301,8 @@ const fmt = n => n.toLocaleString("en-US");
 
 /* ---------- MAP ---------- */
 const svg = $("#map"), W = 520, R_MI = 0.55, sc = (W/2 - 20) / R_MI, C = W/2;
+svg.setAttribute('viewBox','-28 -28 576 576');
+svg.setAttribute('preserveAspectRatio','xMidYMid meet');
 const ns = "http://www.w3.org/2000/svg";
 function el(t, a, p = svg) { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
 const defs = el("defs", {});

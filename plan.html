@@ -155,88 +155,143 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 @media(max-width:700px){header .fm,header .pill.theirs{display:none}.inf{font-size:16px}.brand img{height:26px}html,body{overflow-x:hidden}}
 
 @media(max-width:1100px){.hero,.brainwrap{grid-template-columns:1fr}.flow1{grid-template-columns:repeat(4,1fr)}.tlm{grid-template-columns:1fr}.hero h1{font-size:32px}.f1:after{display:none}}
-/* glance:start */
-.wib-tune{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45;color:#cfd3d8}.wib-tune li{padding-left:18px;position:relative}.wib-tune li:before{content:"\2713";position:absolute;left:0;color:var(--live);font-weight:800}.wib-tune b{color:#fff}
-.glance{padding:24px;border-color:rgba(255,215,0,.35);background:radial-gradient(120% 60% at 50% 0,rgba(255,215,0,.07),transparent 60%),var(--panel)}
+/* glance:start */.wib-tune{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45;color:#cfd3d8}.wib-tune li{padding-left:18px;position:relative}.wib-tune li:before{content:"\2713";position:absolute;left:0;color:var(--live);font-weight:800}.wib-tune b{color:#fff}
+.glance{padding:24px;border-color:rgba(255,215,0,.35);background:radial-gradient(120% 40% at 50% 0,rgba(255,215,0,.07),transparent 60%),var(--panel)}
 .glance .gl-k{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700;text-transform:uppercase}
-.glance h2.gl-h{margin:8px 0 10px;font-size:34px;line-height:1.08;letter-spacing:-.7px;max-width:820px}.glance .gl-h span{color:var(--gold)}
+.glance h2.gl-h{margin:8px 0 4px;font-size:36px;line-height:1.08;letter-spacing:-.7px}
+.gl-h2{font-size:19px;font-weight:700;color:var(--gold);margin-bottom:12px;line-height:1.25}
 .glance p{margin:0;color:#c9ced3;font-size:15.5px;line-height:1.55}
-.gl-sum{font-size:17px!important;color:#eef0f2!important;max-width:760px}
-.gl-co{margin-top:14px!important;font-size:15px!important}
-/* infographic */
-.gx{position:relative;margin:22px 0 4px;padding:22px 18px 18px;border:1px solid rgba(255,215,0,.28);border-radius:18px;background:linear-gradient(180deg,rgba(255,215,0,.06),rgba(255,215,0,.015));overflow:hidden}
+.glance p+p{margin-top:8px}
+.glance .gl-sum{font-size:16.5px;color:#eef0f2;max-width:820px}
+.glance .gl-scope{margin-top:10px;font-size:14.5px;color:#aeb4bb;max-width:820px}
+.gl-pos{margin-top:16px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(255,215,0,.06);border-radius:0 12px 12px 0;display:flex;flex-direction:column;gap:4px}
+.gl-pos b{font-size:17px;color:#fff}.gl-pos span{font-size:15.5px;color:#eef0f2;line-height:1.5}
+.gl-bt{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+.gl-dt{margin:26px 0 10px}
+.gl-note{margin-top:10px!important;font-size:13.5px!important;color:var(--mut)!important;font-style:italic}
+.gl-lead{color:#eef0f2!important;margin-bottom:10px!important}
+.gl-h3{margin:0 0 10px;font-size:22px;line-height:1.2;color:#fff;letter-spacing:-.3px}
+.gl-box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.gl-small{margin-top:10px!important;font-size:13.5px!important;color:var(--mut)!important}
+/* architecture */
+.ar{position:relative;border:1.5px solid rgba(91,140,255,.55);border-radius:20px;padding:0 0 16px;background:linear-gradient(180deg,rgba(91,140,255,.08),rgba(91,140,255,.02));overflow:hidden}
+.ar-layer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 16px;background:rgba(91,140,255,.16);border-bottom:1px solid rgba(91,140,255,.4)}
+.ar-layer i,.ar-n i,.ar-cr i{font-style:normal;font-family:'Geist Mono',monospace;font-size:11px;color:var(--gold);font-weight:700}
+.ar-layer b{font-size:16px;color:#fff}.ar-layer small{font-size:13px;color:#c9d6ff}
+.ar-body{padding:16px 16px 4px;display:flex;flex-direction:column;align-items:center}
+.ar-k{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:8px}
+.ar-ins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:760px}
+.ar-n{background:var(--panel2);border:1px solid rgba(255,215,0,.4);border-radius:14px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:3px}
+.ar-n b{font-size:15.5px;color:#fff;line-height:1.2}
+.ar-join{position:relative;width:100%;max-width:760px;height:34px}
+.ar-join span{position:absolute;top:0;width:2px;height:17px;background:var(--gold)}
+.ar-join span:nth-child(1){left:16.66%}.ar-join span:nth-child(2){left:50%}.ar-join span:nth-child(3){left:83.33%}
+.ar-join:before{content:"";position:absolute;left:16.66%;right:16.66%;top:16px;height:2px;background:var(--gold)}
+.ar-join:after{content:"";position:absolute;left:50%;top:16px;width:2px;height:18px;background:var(--gold)}
+.ar-cr{width:100%;max-width:520px;text-align:center;padding:14px;border-radius:14px;border:1px solid rgba(61,220,132,.55);background:rgba(61,220,132,.1);display:flex;flex-direction:column;gap:3px}
+.ar-cr b{font-size:18px;color:#fff}.ar-cr small{font-size:12.5px;color:#bfe9d0}
+.ar-down{width:2px;height:22px;background:var(--gold);position:relative}
+.ar-down:after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top:8px solid var(--gold);border-bottom:0}
+.ar-pm{margin-top:6px;padding:11px 26px;border-radius:999px;background:var(--gold);color:#111;box-shadow:0 0 30px rgba(255,215,0,.35)}.ar-pm b{font-size:17px}
+.ar-cyc{margin:16px 16px 0;padding:12px;border-radius:14px;background:rgba(91,140,255,.1);border:1px dashed rgba(91,140,255,.5)}
+.ar-ck{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#c9d6ff;font-weight:700;margin-bottom:8px;text-align:center}
+.ar-cyc ol{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px}
+.ar-cyc li{position:relative;font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:6px}
+.ar-cyc li span{font-family:'Geist Mono',monospace;font-size:10px;color:#111;background:#8fb0ff;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center}
+.ar-cyc li:not(:last-child):after{content:"→";position:absolute;right:-17px;color:#8fb0ff;font-weight:700}
+.ar-rep{text-align:center;font-size:12px;color:#c9d6ff;margin-top:6px}
+.ar.pre:not(.in) .ar-n,.ar.pre:not(.in) .ar-cr,.ar.pre:not(.in) .ar-pm{opacity:0;transform:translateY(10px)}
+.ar.in .ar-n,.ar.in .ar-cr,.ar.in .ar-pm{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*120ms)}
+.ar.in .ar-cr{transition-delay:450ms}.ar.in .ar-pm{transition-delay:750ms}
+.ar.in .ar-pm{animation:arp 2.8s ease-in-out 1.4s infinite}
+@keyframes arp{0%,100%{box-shadow:0 0 30px rgba(255,215,0,.35)}50%{box-shadow:0 0 44px rgba(255,215,0,.6)}}
+/* pillars */
+.pz-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pz{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pz:last-child{grid-column:1/-1;border-color:rgba(91,140,255,.5)}
+.pz-h{display:flex;align-items:center;gap:10px}.pz-n{font-family:'Geist Mono',monospace;font-weight:800;color:#111;background:var(--gold);border-radius:8px;padding:3px 7px;font-size:13px}
+.pz:last-child .pz-n{background:#8fb0ff}
+.pz-h b{font-size:19px;color:#fff}
+.glance .pz p{font-size:15px}
+.pz-ex{border-top:1px dashed var(--line);padding-top:8px}.pz-ex span{display:block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:6px}
+.pz-ex ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.pz-ex li{font-size:13.5px;color:#eef0f2;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#0c0d10}
+.gl-crit{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gl-crit li{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#eef0f2;font-weight:600;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,215,0,.3);background:rgba(255,215,0,.05)}
+.gl-crit li span{font-family:'Geist Mono',monospace;color:var(--gold);font-weight:800}
+/* journey */
+.gx{position:relative;margin:4px 0;padding:22px 18px 18px;border:1px solid rgba(255,215,0,.28);border-radius:18px;background:linear-gradient(180deg,rgba(255,215,0,.06),rgba(255,215,0,.015));overflow:hidden}
 .gx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative;z-index:1}
-.gx-s{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.gx-s{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:relative}
+.gx-s:not(:last-child):after{content:"";position:absolute;top:28px;left:calc(50% + 36px);width:calc(100% + 12px - 72px);height:2px;background:linear-gradient(90deg,var(--gold),rgba(255,215,0,.35));transform-origin:0 50%;z-index:0}
 .gx-dot{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0c0d10;border:2px solid var(--gold);color:var(--gold);box-shadow:0 0 0 6px rgba(255,215,0,.07),0 0 22px rgba(255,215,0,.18);flex:none}
 .gx-ic{width:26px;height:26px}
 .gx-goal .gx-dot{background:var(--gold);color:#111;box-shadow:0 0 0 7px rgba(255,215,0,.14),0 0 34px rgba(255,215,0,.45)}
-.gx-num{font-family:'Geist Mono',monospace;font-weight:800;font-size:19px;letter-spacing:-.5px}
+.gx-num{font-family:'Geist Mono',monospace;font-weight:800;font-size:19px}
 .gx-tx{display:flex;flex-direction:column;gap:3px}
-.gx-n{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:700}
-.gx-tx b{font-size:19px;color:#fff;line-height:1.15}.gx-goal .gx-tx b{color:var(--gold)}
-.gx-tx small{font-size:11.5px;color:var(--gold);font-weight:600;letter-spacing:.3px}
+.gx-n{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:800}
+.gx-tx b{font-size:18px;color:#fff;line-height:1.15}
 .gx .gx-tx p{font-size:13.5px;line-height:1.45;color:#c9ced3;margin-top:3px}
-.gx-s{position:relative}
-.gx-s:not(:last-child):after{content:"";position:absolute;top:28px;left:calc(50% + 36px);width:calc(100% + 12px - 72px);height:2px;background:linear-gradient(90deg,var(--gold),rgba(255,215,0,.35));transform-origin:0 50%;z-index:0}
-.gx-bands{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:8px;margin-top:20px}
-.gx-b,.gx-tot{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column;gap:2px}
-.gx-b span,.gx-tot span{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.gx-bands{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:20px}
+.gx-b,.gx-tot{border-radius:12px;padding:11px 12px;border:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column;gap:3px}
+.gx-b span,.gx-tot span{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700}
 .gx-b b,.gx-tot b{font-family:'Geist Mono',monospace;font-size:21px;color:#fff;line-height:1.15}
-.gx-b i{font-style:normal;font-size:12.5px;color:#aeb4bb;line-height:1.35}
-.gx-tot{background:linear-gradient(90deg,rgba(255,215,0,.18),rgba(255,215,0,.06));border-color:rgba(255,215,0,.5);justify-content:center}.gx-tot b{color:var(--gold);font-size:25px}
-.gx.pre .gx-s,.gx.pre .gx-b,.gx.pre .gx-tot{opacity:0;transform:translateY(14px)}
-.gx.pre .gx-s:after{transform:scaleX(0)}
-.gx.in .gx-s,.gx.in .gx-b,.gx.in .gx-tot{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*140ms)}
+.gx-b em{font-style:normal;font-size:14.5px;font-weight:700;color:#fff}
+.gx-b i,.gx-tot i{font-style:normal;font-size:12.5px;color:#aeb4bb;line-height:1.4}
+.gx-tot{background:linear-gradient(90deg,rgba(255,215,0,.18),rgba(255,215,0,.06));border-color:rgba(255,215,0,.5)}.gx-tot b{color:var(--gold);font-size:25px}
+.gx.pre:not(.in) .gx-s,.gx.pre:not(.in) .gx-b,.gx.pre:not(.in) .gx-tot{opacity:0;transform:translateY(14px)}
+.gx.pre:not(.in) .gx-s:after{transform:scaleX(0)}
+.gx.in .gx-s,.gx.in .gx-b,.gx.in .gx-tot{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*140ms)}
 .gx.in .gx-b,.gx.in .gx-tot{transition-delay:calc(700ms + var(--i)*110ms)}
-.gx.in .gx-s:after{transform:none;transition:transform .5s ease calc(150ms + var(--i)*140ms)}
-.gx.in .gx-goal .gx-dot{animation:gxp 2.6s ease-in-out 1.4s infinite}
-@keyframes gxp{0%,100%{box-shadow:0 0 0 7px rgba(255,215,0,.14),0 0 34px rgba(255,215,0,.45)}50%{box-shadow:0 0 0 11px rgba(255,215,0,.07),0 0 46px rgba(255,215,0,.6)}}
-@media(prefers-reduced-motion:reduce){.gx *{transition:none!important;animation:none!important}}
-@media print{.gx.pre .gx-s,.gx.pre .gx-b,.gx.pre .gx-tot{opacity:1;transform:none}.gx.pre .gx-s:after{transform:none}}
-/* deliverable cards */
-.gd-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
-.gd{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.gd-out{border-color:rgba(255,215,0,.5);background:linear-gradient(90deg,rgba(255,215,0,.1),var(--panel2))}
-.gd-h{display:flex;gap:12px;align-items:center}
-.gd-num{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;font-weight:800;font-size:16px;color:#111;background:var(--gold)}
-.gd-h b{display:block;font-size:20px;line-height:1.2;color:#fff}.gd-h small{display:block;font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
-.gd-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.gd-l{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:4px}.gd-lg{color:var(--live)}
-.glance .gd-get{color:#fff;font-weight:600}
-.gd-x{border-top:1px dashed var(--line);padding-top:10px}
-.gd-xl{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
-.gd-prio{list-style:none;margin:0;padding:0;display:flex;gap:8px;counter-reset:p;flex-wrap:wrap}
-.gd-prio li{counter-increment:p;flex:1 1 160px;display:flex;align-items:center;gap:8px;font-size:14.5px;color:#eef0f2;font-weight:600;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,215,0,.3);background:rgba(255,215,0,.05)}
-.gd-prio li:before{content:counter(p);font-family:'Geist Mono',monospace;color:var(--gold);font-weight:800}
-.gd-board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.gd-board li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:#0c0d10;border:1px solid var(--line);font-size:14px;color:#eef0f2}
-.gd-board em{font-style:normal;font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--live);border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.1);padding:2px 7px;border-radius:999px;white-space:nowrap}
-.gd-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.gd-chips li{font-size:14px;color:#eef0f2;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#0c0d10}
-.gd-ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-.gd-ck li{position:relative;padding-left:26px;font-size:15px;line-height:1.4;color:#e4e7ea}.gd-ck b{color:#fff}
-.gd-ck li:before{content:"\2713";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.5);color:var(--live);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.gl-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}.gl-box p+p{margin-top:8px}.gl-box ul{margin:0;padding-left:18px;color:#c9ced3;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px}
-.gl-bt{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
-.gl-opts{margin-top:14px;border-style:dashed;border-color:rgba(255,215,0,.35)}.gl-on{font-size:14px!important;color:var(--mut)!important;margin-bottom:10px!important}.gl-ol{list-style:none;padding:0!important;gap:10px!important}.gl-ol li{display:flex;flex-direction:column;gap:2px;font-size:14.5px!important}.gl-ol b{color:#fff}.gl-ol span{color:#c9ced3}
-.gl-dt{margin:22px 0 0}.gl-you{color:#fff!important;font-weight:600}.gl-pr{font-family:'Geist Mono',monospace;color:var(--gold);font-size:18px}
-.gl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.gx.in .gx-s:after{transition:transform .5s ease calc(150ms + var(--i)*140ms)}
+/* deliverables */
+.dv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dv li{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.dv-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--gold);background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.35)}
+.dv-svg{width:22px;height:22px}
+.dv-n{position:absolute;top:12px;right:14px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--mut);font-weight:700}
+.glance .dv p{font-size:14.5px;line-height:1.45;color:#eef0f2}
+.dv.pre:not(.in) li{opacity:0;transform:translateY(12px)}
+.dv.in li{transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i)*80ms)}
+.gl-mlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gl-mlist li{padding:9px 12px;border-radius:10px;background:#0c0d10;border:1px solid var(--line);font-size:14px;color:#eef0f2;position:relative;padding-left:28px}
+.gl-mlist li:before{content:"";position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--live)}
+.gl-goal{display:flex;align-items:flex-start;gap:14px;margin-top:14px;padding:14px 16px;border:1px solid rgba(255,215,0,.4);border-radius:16px;background:rgba(255,215,0,.07)}
+.gl-goal>b{font-family:'Geist Mono',monospace;font-size:36px;color:var(--gold);line-height:1}
+.glance .gl-goal p{font-size:14.5px;color:#eef0f2}
+.gl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tt{margin:0;display:flex;flex-direction:column;gap:10px}.tr{display:grid;grid-template-columns:150px 1fr;gap:10px}
+.tt dt{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);font-weight:700;padding-top:2px}.tt dd{margin:0;font-size:14.5px;line-height:1.5;color:#e4e7ea}
+.gp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gp{background:#0c0d10;border:1px solid var(--line);border-radius:12px;padding:12px}.gp b{color:#fff;font-size:15px;display:block;margin-bottom:4px}
+.glance .gl-pend{margin-top:10px;color:#eef0f2}
+.glance .gl-comp{margin-top:14px;font-size:13px;color:var(--mut);padding:10px 12px;border-radius:12px;border:1px dashed var(--line)}.gl-comp b{color:#cfd3d8}
+.glance .gl-close{margin-top:18px;font-size:22px;line-height:1.3;font-weight:800;color:#fff;letter-spacing:-.3px}
 .gl-jump{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
 .gl-jump a:not(.btn-pack){font-size:13.5px;color:#eef0f2;text-decoration:none;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel2)}
 .gl-jump a:not(.btn-pack):hover{border-color:rgba(255,215,0,.5);color:var(--gold)}
 .gl-dl{display:flex;justify-content:center;margin-top:16px;font-size:15px;padding:13px 16px;max-width:420px}.gl-jt{flex:1 1 100%;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin-top:4px}
+@media(prefers-reduced-motion:reduce){.gx *,.ar *,.dv *{transition:none!important;animation:none!important}}
+@media print{.pre .gx-s,.pre .gx-b,.pre .gx-tot,.pre li,.pre .ar-n,.pre .ar-cr,.pre .ar-pm{opacity:1!important;transform:none!important}}
 @media(max-width:900px){
-.glance{padding:18px 16px}.glance h2.gl-h{font-size:29px}
+.glance{padding:18px 15px}.glance h2.gl-h{font-size:30px}.gl-h2{font-size:17px}
+.ar-body{padding:14px 10px 2px}.ar-ins{gap:6px}.ar-n{padding:10px 6px;border-radius:12px}.ar-n b{font-size:13.5px}.ar-layer{padding:11px 13px}.ar-layer b{font-size:15px}.ar-layer small{font-size:12.5px}
+.ar-cr b{font-size:16.5px}.ar-cyc{margin:14px 10px 0}
+.ar-cyc ol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ar-cyc li{justify-content:center;font-size:11.5px;letter-spacing:1px;padding:7px 4px;border-radius:10px;background:rgba(91,140,255,.12)}
+.ar-cyc li:after{display:none}
+.pz-list,.gl-grid,.gp-row{grid-template-columns:1fr}.pz:last-child{grid-column:auto}
+.gl-crit{grid-template-columns:1fr 1fr}.gl-crit li{font-size:13.5px;padding:9px 10px}
 .gx{padding:18px 14px 14px}
 .gx-steps{grid-template-columns:1fr;gap:16px}
 .gx-s{flex-direction:row;align-items:flex-start;text-align:left;gap:14px}
 .gx-dot{width:50px;height:50px}.gx-ic{width:23px;height:23px}.gx-num{font-size:16px}
 .gx-s:not(:last-child):after{top:58px;left:24px;width:2px;height:calc(100% + 16px - 66px);background:linear-gradient(180deg,var(--gold),rgba(255,215,0,.35));transform-origin:50% 0}
 .gx.pre:not(.in) .gx-s:after{transform:scaleY(0)}
-.gx-tx b{font-size:20px}.gx .gx-tx p{font-size:14.5px}
-.gx-bands{grid-template-columns:1fr 1fr 1fr;gap:6px}.gx-b{padding:9px 9px}.gx-b b{font-size:17px}.gx-b span{font-size:9.5px;letter-spacing:1.5px}.gx-b i{font-size:11.5px}
-.gx-tot{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
-.gd{padding:15px}.gd-cols,.gd-board,.gl-grid{grid-template-columns:1fr}.gd-cols{gap:10px}.gd-h b{font-size:19px}
+.gx-tx b{font-size:19px}.gx .gx-tx p{font-size:14.5px}
+.gx-bands{grid-template-columns:1fr}
+.dv{grid-template-columns:1fr 1fr;gap:8px}.dv li{padding:12px}.glance .dv p{font-size:13.5px}
+.gl-mlist{grid-template-columns:1fr}
+.tr{grid-template-columns:1fr;gap:2px}
+.glance .gl-close{font-size:20px}
 .gl-dl{max-width:none}}
 /* glance:end */
 </style></head><body><div id="talk"></div><canvas id="stars"></canvas><div class="wrap">
@@ -251,12 +306,12 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <div class="card" style="padding:24px">
     <span class="k">The Plan · 90 days</span>
     <h1>The dashboard is the homing beacon.<br><span>This page is the whole engine.</span></h1>
-    <p>On the dashboard, one agent locks onto the neighborhood around Las Colinas: it finds every business, skip traces the owner, finds their email, socials and SHA-256 match, then warms them up with likes, a cold email, a postcard, a knock, and a friendly call from Jamie. ALIVE can grow through about sixteen pillars. In 90 days we find all of them, test which ones are worth it, build the winners into your stack, and put every one of them on one board. You make the calls. We multiply them.</p>
+    <p>On the dashboard, a demonstration agent shows the idea around Las Colinas: it finds every business, skip traces the owner, finds their email, socials and SHA-256 match, then warms them up with likes, a cold email, a postcard, a knock, and a friendly call from Jamie. It is a demo, and nothing has been sent. ALIVE has about sixteen growth opportunities, organized into five pillars. In 90 days we assess them, prioritize the most valuable, test the selected ones and build what works inside your existing system, with the implemented initiatives on one board. You make the calls. We multiply them.</p>
     <div class="stats">
-      <div class="stat"><b class="g" data-count="16">0</b><small>pillars mapped</small></div>
+      <div class="stat"><b class="g" data-count="16">0</b><small>opportunities mapped</small></div>
       <div class="stat"><b data-count="217">0</b><small>real businesses found</small></div>
       <div class="stat"><b data-count="3">0</b><small>studios, one engine</small></div>
-      <div class="stat"><b data-count="90">0</b><small>days to build it</small></div>
+      <div class="stat"><b data-count="90">0</b><small>day engagement</small></div>
     </div>
     <div class="from1"><a class="btn-pack" href="#glance">See the proposal ↓</a><a class="btn-pack" style="background:transparent;border-color:var(--line);box-shadow:none" href="#s-brain">See the engine ↓</a><a class="btn-pack" style="background:transparent;border-color:var(--line);box-shadow:none" href="index.html">← Back to the live dashboard</a><span class="pill made">Made by Infinite AI</span></div>
   </div>
@@ -269,35 +324,61 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 
 <section class="card sec glance" id="glance" aria-label="The proposal at a glance">
   <div class="gl-k">The proposal at a glance</div>
-  <h2 class="gl-h">A 90-day journey to the fastest path to <span>300 new members.</span></h2>
-  <p class="gl-sum">About 100 a month once the flow gets good. We build an engine that tests every path, lets the time wasters waste time faster so we know, and builds only what wins.</p>
-  <div class="gx" id="gx" aria-label="The 90-day journey: diagnose, measure, test, build, 300 new members">
-    <ol class="gx-steps"><li class="gx-s" style="--i:0"><span class="gx-dot"><svg class="gx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M7.5 10.5h6"/></svg></span><div class="gx-tx"><span class="gx-n">Step 1</span><b>Diagnose</b><small>Month 1 · first</small><p>Map every customer journey. Find the drop-offs, the leverage points and the fires.</p></div></li><li class="gx-s" style="--i:1"><span class="gx-dot"><svg class="gx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></span><div class="gx-tx"><span class="gx-n">Step 2</span><b>Measure</b><small>Month 1, then weekly</small><p>The board goes up: one scoreboard, updated every week.</p></div></li><li class="gx-s" style="--i:2"><span class="gx-dot"><svg class="gx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span><div class="gx-tx"><span class="gx-n">Step 3</span><b>Test</b><small>Months 1 to 3</small><p>The testing army tries every path. Losers get cut fast.</p></div></li><li class="gx-s" style="--i:3"><span class="gx-dot"><svg class="gx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div class="gx-tx"><span class="gx-n">Step 4</span><b>Build</b><small>Quick wins first</small><p>Build the winners inside your system. You own them.</p></div></li><li class="gx-s gx-goal" style="--i:4"><span class="gx-dot"><span class="gx-num">300</span></span><div class="gx-tx"><span class="gx-n">Goal</span><b>300 new members</b><small>Day 90</small><p>The proven path to 300, with the board showing what works.</p></div></li></ol>
-    <div class="gx-bands"><div class="gx-b" style="--i:0"><span>Month 1</span><b>$10,000</b><i>Diagnose · board live · first fires out</i></div><div class="gx-b" style="--i:1"><span>Month 2</span><b>$10,000</b><i>Testing army running · winners built</i></div><div class="gx-b" style="--i:2"><span>Month 3</span><b>$5,000</b><i>Scale the winners · day‑90 review</i></div><div class="gx-tot" style="--i:3"><span>Total for 90 days</span><b>$25,000</b></div></div>
+  <h2 class="gl-h">What We're Building for ALIVE</h2>
+  <div class="gl-h2">An Integrated Customer Acquisition &amp; Retention System</div>
+  <p class="gl-sum">The objective of this 90-day engagement is to establish a systematic, measurable approach to acquiring, converting and retaining more paying members across ALIVE's three studios.</p><p class="gl-sum">Rather than treating every marketing channel as an independent initiative, we organize ALIVE's growth opportunities into five interconnected pillars.</p>
+  <p class="gl-scope">This is a bounded 90-day assessment, implementation, experimentation and optimization project. Chase is co-captain with you, Brandon, and everything is built inside ALIVE's existing system. It is not an open-ended outsourced marketing department, and InfiniteAI does not take over the running of ALIVE's whole marketing.</p>
+  <div class="gl-pos"><b>ALIVE is not buying 16 marketing services.</b><span>ALIVE is buying a structured system for identifying, implementing, measuring and improving the most valuable opportunities to acquire and retain more paying members.</span></div>
+  <div class="gl-bt gl-dt">The system · how it fits together</div>
+  <div class="ar" id="arch" aria-label="System architecture: paid acquisition, direct outreach and local partnerships feed conversion and retention, which produces paying members. The intelligence and optimization layer monitors everything.">
+    <div class="ar-layer"><i>05</i><b>Intelligence &amp; Optimization</b><small>Monitors the whole system and informs the next decision</small></div>
+    <div class="ar-body">
+      <div class="ar-k">Acquisition inputs</div>
+      <div class="ar-ins"><div class="ar-n" style="--i:0"><i>01</i><b>Paid Acquisition</b></div><div class="ar-n" style="--i:1"><i>02</i><b>Direct Outreach</b></div><div class="ar-n" style="--i:2"><i>03</i><b>Local Partnerships</b></div></div>
+      <div class="ar-join" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="ar-cr"><i>04</i><b>Conversion &amp; Retention</b><small>Speed to lead · follow-up · first visit · win-backs · retention</small></div>
+      <div class="ar-down" aria-hidden="true"></div>
+      <div class="ar-pm"><b>Paying members</b></div>
+    </div>
+    <div class="ar-cyc"><div class="ar-ck">The continuous improvement cycle</div><ol><li style="--i:0"><span>1</span>Observe</li><li style="--i:1"><span>2</span>Identify</li><li style="--i:2"><span>3</span>Prioritize</li><li style="--i:3"><span>4</span>Test</li><li style="--i:4"><span>5</span>Measure</li><li style="--i:5"><span>6</span>Improve</li></ol><div class="ar-rep">↻ then repeat</div></div>
   </div>
-  <p class="gl-co">Chase is co-captain with you, Brandon. Everything is built inside your own system, and you own all of it.</p>
   <a class="btn-pack gl-dl" href="ALIVE-90-day-proposal.pdf" download>⬇ Download proposal (PDF)</a>
-  <div class="gl-bt gl-dt">The deliverables · what you see and get</div>
-  <div class="gd-list"><article class="gd"><div class="gd-h"><span class="gd-num">1</span><div><b>Heavy diagnostic</b><small>Month 1 · first</small></div></div><div class="gd-cols"><div><span class="gd-l">What we do</span><p>We map every customer journey, from the first click or call to the first class to a member. We find the breakage points, where people drop off, and the leverage points, where a small change moves the most.</p></div><div><span class="gd-l gd-lg">What you get</span><p class="gd-get">A clear list of fires to put out for quick wins, in priority order.</p></div></div><div class="gd-x"><span class="gd-xl">How we prioritize</span><ol class="gd-prio"><li>Fastest needle-movers first</li><li>Then we work down the list</li><li>We stay in scope</li></ol></div></article><article class="gd"><div class="gd-h"><span class="gd-num">2</span><div><b>The board (Revenue Command Center)</b><small>Month 1, then every week</small></div></div><div class="gd-cols"><div><span class="gd-l">What we do</span><p>One scoreboard where everything lands and gets measured every week.</p></div><div><span class="gd-l gd-lg">What you get</span><p class="gd-get">One screen that shows what is working, what is not, and where we can spend more.</p></div></div><div class="gd-x"><span class="gd-xl">On the board</span><ul class="gd-board"><li><span>Ad click rates, week over week</span><em>tracked weekly</em></li><li><span>Inbound calls</span><em>tracked weekly</em></li><li><span>What's converting</span><em>tracked weekly</em></li><li><span>Where we can spend more</span><em>tracked weekly</em></li></ul></div></article><article class="gd"><div class="gd-h"><span class="gd-num">3</span><div><b>The testing army</b><small>Months 1 to 3</small></div></div><div class="gd-cols"><div><span class="gd-l">What we do</span><p>AI agents plus simple processes and systems that test every path to find the leverage point. We try new things fast and kill the losers fast.</p></div><div><span class="gd-l gd-lg">What you get</span><p class="gd-get">Answers instead of guesses. The time wasters waste time faster, so we know.</p></div></div><div class="gd-x"><span class="gd-xl">Paths we test</span><ul class="gd-chips"><li>Ads</li><li>Social media</li><li>Inbound calls</li><li>Cold calling</li><li>Competitors: what's working for them</li><li>A one- or two-person sales team?</li></ul></div></article><article class="gd"><div class="gd-h"><span class="gd-num">4</span><div><b>Build the winners</b><small>Quick wins first, then months 2 and 3</small></div></div><div class="gd-cols"><div><span class="gd-l">What we do</span><p>We build what wins, inside your system.</p></div><div><span class="gd-l gd-lg">What you get</span><p class="gd-get">Working systems that you own.</p></div></div><div class="gd-x"><span class="gd-xl">What gets built</span><ul class="gd-ck"><li><b>Speed to lead:</b> every inquiry answered fast.</li><li><b>Follow-up:</b> every first class followed up, plus no-shows.</li><li><b>Win-backs:</b> leads you already own, plus cancelled and lapsed members.</li><li><b>Website widget:</b> chat and call-me-now on the site, booking on the spot.</li><li><b>A/B-tested website pages:</b> we try different versions of your pages and keep what works.</li></ul></div></article><article class="gd gd-out"><div class="gd-h"><span class="gd-num">5</span><div><b>Day-90 outcome</b><small>Day 90</small></div></div><div class="gd-cols"><div><span class="gd-l">What we do</span><p>We sit down with the scorecard. The numbers decide what's next.</p></div><div><span class="gd-l gd-lg">What you get</span><p class="gd-get">The proven path to 300 new members, with the board showing what works.</p></div></div></article></div>
-  <div class="gl-box gl-opts"><div class="gl-bt">Available when it moves the needle · options, not obligations</div><p class="gl-on">You choose which of these to turn on. None of them is assumed.</p><ul class="gl-ol"><li><b>Video (optional Revboo pillar)</b><span>If you choose it, month one includes 20 custom videos. Our normal Revboo offer is $2,000 a month for 10 videos, so those 20 are included in the $25,000.</span></li><li><b>Ads and ad creative</b><span>Intent ads and new ad channels, where they pay off.</span></li><li><b>Mailers</b><span>Picks the photos and offer, builds the postcard, sends on your approval.</span></li><li><b>A local caller</b><span>A part-time caller working the highest-probability local lists.</span></li><li><b>Field</b><span>Door app. One or two days, if we need it.</span></li></ul></div>
-  <div class="gl-grid">
-    <div class="gl-box" id="gl-meet"><div class="gl-bt">How we meet</div><p>One to two meetings a week (30 to 60 minutes) as needed, more early on while we find our flow, plus a weekly scorecard. Chase sends the agenda ahead. You approve the build list.</p></div>
-    <div class="gl-box" id="gl-week1"><div class="gl-bt">Week one</div><p>Week one is layer one of force multiplying. We find the trash we can turn into cash, spot the systems that already work and can be tightened, and point all of it at 300 new members.</p><p class="gl-you">Your part: in the team meeting you pick a pillar, and you approve the build list.</p></div>
-    <div class="gl-box" id="gl-own"><div class="gl-bt">Who owns what</div><ul><li>You own everything we build for ALIVE. It is built in your system, so you already have it.</li><li>You own the outcomes and the responsibility, and the final call stays with you. You make every major decision.</li><li>Chase owns the execution of what we build. His existing tools are licensed to ALIVE's studios for as long as you use them.</li><li>Ad spend and tools (postage, inboxes, phone minutes) run on ALIVE's own accounts, billed to you directly.</li></ul></div>
-    <div class="gl-box" id="gl-price"><div class="gl-bt">The price</div><p><b class="gl-pr">$25,000</b> for 90 days: $10,000 in month one, $10,000 in month two, $5,000 in month three.</p><p>This is the lowest I can charge. No bonus, no revenue share, and nothing per member.</p></div>
+  <div class="gl-bt gl-dt">The five pillars</div>
+  <div class="pz-list"><article class="pz"><div class="pz-h"><span class="pz-n">01</span><b>Paid Acquisition</b></div><p>Identify and improve the advertising channels that can generate qualified interest in ALIVE, including paid social, search, video creative and retargeting.</p><div class="pz-ex"><span>From the opportunity inventory:</span><ul><li>Paid ads</li><li>Video creative (optional)</li><li>Organic social</li><li>New ad channels</li></ul></div></article><article class="pz"><div class="pz-h"><span class="pz-n">02</span><b>Direct Outreach</b></div><p>Evaluate and test direct communication channels that can introduce ALIVE to relevant local audiences, including email, direct mail and appropriate personal outreach.</p><div class="pz-ex"><span>From the opportunity inventory:</span><ul><li>Cold email</li><li>Direct mail</li><li>Door knocking</li><li>Calling, where appropriate</li></ul></div></article><article class="pz"><div class="pz-h"><span class="pz-n">03</span><b>Local Partnerships</b></div><p>Identify opportunities to generate memberships through relationships with local employers, businesses, apartment communities, community organizations and corporate wellness programs.</p><div class="pz-ex"><span>From the opportunity inventory:</span><ul><li>Corporate partners</li><li>Local events</li><li>Sponsorships</li></ul></div></article><article class="pz"><div class="pz-h"><span class="pz-n">04</span><b>Conversion &amp; Retention</b></div><p>Improve the conversion of existing demand into paying memberships through faster lead response, better follow-up, first-visit conversion, database reactivation, referrals and member retention.</p><div class="pz-ex"><span>From the opportunity inventory:</span><ul><li>Speed to lead</li><li>First-visit conversion</li><li>Win-backs</li><li>Reviews + referrals</li><li>Retention</li></ul></div></article><article class="pz"><div class="pz-h"><span class="pz-n">05</span><b>Intelligence &amp; Optimization</b></div><p>Establish a central intelligence layer that measures performance, connects activities to outcomes, identifies opportunities and helps determine where ALIVE should invest its next dollar.</p><div class="pz-ex"><span>Covers:</span><ul><li>Attribution</li><li>Performance monitoring</li><li>Experiment management</li><li>Reporting</li><li>Resource allocation</li></ul></div></article></div>
+  <p class="gl-note">The 16 opportunities shown under the pillars are an opportunity inventory, not a commitment to implement every channel.</p>
+  <div class="gl-box gl-tog"><div class="gl-bt">How the Pillars Work Together</div><p>These pillars are not isolated marketing services. They are components of a coordinated revenue system.</p><p>For example, a local business could discover ALIVE through an advertisement, receive a relevant email, encounter a neighborhood promotion and ultimately book a team class.</p><p>Each appropriate touchpoint reinforces the same offer. Once a prospect expresses interest, the conversion system helps move that opportunity toward a paying membership.</p><p>The intelligence layer measures the results and informs which activities should continue, change, expand or stop.</p></div>
+  <div class="gl-box gl-what"><h3 class="gl-h3">We Don't Build Everything. We Build What Works.</h3><p>At the beginning of the engagement, we evaluate ALIVE's existing systems, membership economics, customer journey and available growth opportunities.</p><p>Together, we identify the highest-value opportunities and prioritize experiments based on:</p><ol class="gl-crit"><li><span>1</span>Potential financial impact</li><li><span>2</span>Implementation effort</li><li><span>3</span>Cost and time to validate</li><li><span>4</span>Existing studio capacity</li><li><span>5</span>Measurability</li><li><span>6</span>Operational sustainability</li></ol><p>We then build, launch and evaluate the selected initiatives.</p><p>When an experiment produces promising results, we validate the economics before allocating additional resources. When an experiment fails to justify further investment, we stop or modify it.</p><p>The goal is not to operate every possible marketing channel. The goal is to establish a repeatable process for identifying and scaling the channels that create the greatest value for ALIVE.</p></div>
+  <div class="gl-bt gl-dt">The 90-Day Journey</div>
+  <div class="gx" id="gx" aria-label="The 90-day journey in three phases">
+    <ol class="gx-steps"><li class="gx-s" style="--i:0"><span class="gx-dot"><svg class="gx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M7.5 10.5h6"/></svg></span><div class="gx-tx"><span class="gx-n">Days 1–7</span><b>Baseline</b><p>Establish baseline economics, current systems, customer journey, studio capacity and revenue leakage.</p></div></li><li class="gx-s" style="--i:1"><span class="gx-dot"><svg class="gx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div class="gx-tx"><span class="gx-n">Days 8–30</span><b>Quick wins</b><p>Implement agreed quick wins, prioritizing existing demand and conversion improvements where justified by the data.</p></div></li><li class="gx-s" style="--i:2"><span class="gx-dot"><svg class="gx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span><div class="gx-tx"><span class="gx-n">Days 31–60</span><b>Build &amp; validate</b><p>Build and validate selected acquisition and retention experiments.</p></div></li><li class="gx-s" style="--i:3"><span class="gx-dot"><svg class="gx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></span><div class="gx-tx"><span class="gx-n">Days 61–90</span><b>Optimize &amp; transfer</b><p>Optimize validated initiatives, document the system, transfer operating knowledge and establish the next roadmap.</p></div></li><li class="gx-s gx-goal" style="--i:4"><span class="gx-dot"><span class="gx-num">90</span></span><div class="gx-tx"><span class="gx-n">Day 90</span><b>Review + next roadmap</b><p>We sit down with the scorecard. The numbers decide what's next.</p></div></li></ol>
+    <div class="gx-bands"><div class="gx-b" style="--i:0"><span>Phase 1 · Month 1</span><b>$10,000</b><em>Understand &amp; Prioritize</em><i>Establish baseline performance, identify revenue leakage, evaluate growth opportunities and implement initial improvements within the agreed scope.</i></div><div class="gx-b" style="--i:1"><span>Phase 2 · Month 2</span><b>$10,000</b><em>Build &amp; Validate</em><i>Launch selected experiments, integrate the relevant systems and measure their commercial performance.</i></div><div class="gx-b" style="--i:2"><span>Phase 3 · Month 3</span><b>$5,000</b><em>Optimize &amp; Transfer</em><i>Improve validated initiatives, document the operating playbook, train the designated ALIVE operator and establish the next priorities based on actual results.</i></div><div class="gx-tot" style="--i:3"><span>Total engagement fee</span><b>$25,000</b><i>Paid in advance of each phase, subject to the final agreement.</i></div></div>
   </div>
+  <p class="gl-note">Not all 16 opportunities need to be active by day 90. Only initiatives that are selected, scoped and approved get built.</p>
+  <div class="gl-bt gl-dt">What ALIVE Receives</div>
+  <p class="gl-lead">At the end of the engagement, ALIVE will have:</p>
+  <ol class="dv" id="dv"><li style="--i:0"><span class="dv-ic"><svg class="dv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M7.5 10.5h6"/></svg></span><span class="dv-n">1</span><p>A documented baseline assessment of its growth opportunities and revenue bottlenecks.</p></li><li style="--i:1"><span class="dv-ic"><svg class="dv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></span><span class="dv-n">2</span><p>A prioritized growth and experimentation roadmap.</p></li><li style="--i:2"><span class="dv-ic"><svg class="dv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span><span class="dv-n">3</span><p>Agreed experiments with documented hypotheses and success criteria.</p></li><li style="--i:3"><span class="dv-ic"><svg class="dv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span class="dv-n">4</span><p>Selected acquisition, conversion and retention systems implemented within its existing infrastructure.</p></li><li style="--i:4"><span class="dv-ic"><svg class="dv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></span><span class="dv-n">5</span><p>A centralized performance dashboard for the implemented initiatives.</p></li><li style="--i:5"><span class="dv-ic"><svg class="dv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="dv-n">6</span><p>Documented experiment results and commercial learnings.</p></li><li style="--i:6"><span class="dv-ic"><svg class="dv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-1.5A5.5 5.5 0 0 1 10.5 14h3a5.5 5.5 0 0 1 5.5 5.5V21"/></svg></span><span class="dv-n">7</span><p>Operating documentation, procedures and operator training for the implemented workflows.</p></li><li style="--i:7"><span class="dv-ic"><svg class="dv-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M9 4h11v11"/></svg></span><span class="dv-n">8</span><p>Clear recommendations for future investment and improvement.</p></li></ol>
+  <p class="gl-note">Channels that have not been selected, scoped and approved are not part of the deliverable.</p>
+  <div class="gl-box gl-meas"><div class="gl-bt">How we measure it · the Revenue Command Center</div><p class="gl-lead">Where data is available, the board tracks:</p><ul class="gl-mlist"><li>Qualified inquiries</li><li>Lead response time</li><li>First classes booked</li><li>First classes attended</li><li>First-visit-to-membership conversion</li><li>New paying members</li><li>Retained members</li><li>Acquisition cost per paying member</li><li>Incremental contribution from new memberships</li><li>Progress toward the shared growth objective</li></ul></div>
+  <div class="gl-goal"><b>300</b><div><p>The initial shared growth objective is 300 new paying members. During the engagement, we will validate the feasibility, economics and appropriate timeline of this objective using ALIVE's actual business data.</p><p>Membership growth is a shared performance objective, rather than a guaranteed contractual result.</p></div></div>
+  <div class="gl-grid">
+    <div class="gl-box" id="gl-terms"><div class="gl-bt">Commercial terms</div><dl class="tt"><div class="tr"><dt>Engagement fee</dt><dd>$25,000 USD for the 90-day engagement.</dd></div><div class="tr"><dt>Payments</dt><dd>Month 1: $10,000. Month 2: $10,000. Month 3: $5,000. Payment in advance of each phase, subject to the final agreement.</dd></div><div class="tr"><dt>Campaign budgets</dt><dd>Campaign budgets and approved third-party expenses (ad spend, postage, inboxes, phone minutes, software) are separate from the fee and funded directly by ALIVE.</dd></div><div class="tr"><dt>Time</dt><dd>Up to 12 hours a week of InfiniteAI delivery time. That covers all of it: meetings, research, building, testing and troubleshooting.</dd></div><div class="tr"><dt>Meetings</dt><dd>One to two meetings a week (30 to 60 minutes) as needed, more early on while we find our flow, plus a weekly scorecard.</dd></div><div class="tr"><dt>Extra work</dt><dd>Additional work requires separate scope and approval.</dd></div><div class="tr"><dt>Optional video</dt><dd>If chosen, month one includes 20 custom videos within the $25,000 (our normal Revboo offer is $2,000 a month for 10 videos). Formats, delivery schedule and revision rounds are defined in the final agreement. There is no unlimited content production.</dd></div></dl></div>
+    <div class="gl-box" id="gl-own"><div class="gl-bt">Ownership and responsibilities</div><dl class="tt"><div class="tr"><dt>ALIVE's data and accounts</dt><dd>ALIVE's. Customer data, ad accounts, CRM and inboxes stay in ALIVE's name.</dd></div><div class="tr"><dt>ALIVE-specific deliverables</dt><dd>ALIVE's, subject to payment: the assessment, roadmap, configured workflows, campaigns, creative, reports and documentation built for ALIVE.</dd></div><div class="tr"><dt>InfiniteAI's software and IP</dt><dd>Stays InfiniteAI's. Existing software, reusable technology and know-how are licensed for use during the engagement. Any continued use and software costs after day 90 are agreed separately.</dd></div><div class="tr"><dt>Third-party services</dt><dd>Run on ALIVE's own accounts, at ALIVE's cost, under each provider's terms.</dd></div></dl><p class="gl-small">Support after day 90 is only by separate agreement. No perpetual access to pre-existing InfiniteAI technology is implied.</p></div>
+  </div>
+  <div class="gl-box gl-part"><div class="gl-bt">Our Partnership</div><div class="gp-row"><div class="gp"><b>InfiniteAI brings</b><p>the technical infrastructure, implementation experience, strategic thinking and experimentation capability.</p></div><div class="gp"><b>ALIVE provides</b><p>its business expertise, operational resources, approved campaign budgets and final decision-making authority.</p></div></div><p class="gl-pend">Together, we build a system that ALIVE can continue to operate, measure and improve beyond the initial engagement.</p></div>
+  <p class="gl-comp"><b>Compliance:</b> All outreach, contact data, ad audiences and automated communications are subject to permissions and compliance review before launch. Prior marketing contact is not consent for automated calls. Demos on these pages are demonstrations and simulations, not live results.</p>
+  <p class="gl-close">The end product is not another marketing campaign. It is a better way for ALIVE to grow.</p>
   <div class="gl-jump" aria-label="Jump to the full sections">
     <span class="gl-jt">Jump to the full section:</span>
-    <a href="#wib">What I'll build you</a><a href="#proposal">The proposal and price</a><a href="#how-we-work">How we meet</a><a href="#after90">After day 90</a><a href="#close">Why it's priced this way</a><a href="#close-week">Week one</a><a href="#close-roles">Who owns what</a>
+    <a href="#deliverable">The opportunity inventory</a><a href="#s-90">The 90 days</a><a href="#wib">What could be built</a><a href="#proposal">The proposal and price</a><a href="#how-we-work">How we meet</a><a href="#after90">After day 90</a><a href="#close">Why it's priced this way</a><a href="#close-week">Week one</a><a href="#close-roles">Who owns what</a>
   </div>
-  <script>(function(){var g=document.getElementById('gx');if(!g||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;g.classList.add('pre');var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){g.classList.add('in');io.disconnect();}},{threshold:.2});io.observe(g);})();</script>
+  <script>(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;['gx','arch','dv'].forEach(function(id){var g=document.getElementById(id);if(!g)return;g.classList.add('pre');var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){g.classList.add('in');io.disconnect();}},{threshold:.15});io.observe(g);});})();</script>
 </section>
 
 <section class="card scene sec" id="s-one">
   <div class="hfm" id="hfm">
     <h3 class="hfm-title"><span class="sectnum">01</span> How we find the money <span class="pill made">Made by Infinite AI</span></h3>
     <div class="hfm-phases" aria-hidden="true">
-      <span data-p="0">Find 16 pillars</span>
+      <span data-p="0">Map 16 opportunities</span>
       <span data-p="1">Value each one</span>
       <span data-p="2">Build the plan</span>
       <span data-p="3">Run the loop</span>
@@ -328,19 +409,19 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
       <span class="hfm-ai">AI runs most of it</span>
     </div>
   </div>
-  <h3 class="hfm-ex">Example: one pillar in action → the homing beacon <span class="tag real">REAL SCRAPE</span> <span class="tag dm">DEMO SENDS</span></h3>
+  <h3 class="hfm-ex">Example: one opportunity in action → the homing beacon <span class="tag real">REAL SCRAPE</span> <span class="tag dm">DEMO SENDS</span></h3>
   <div class="flow1" id="flow1"></div>
-  <div class="mult"><span class="x">× 16</span><span>That's one agent on one pillar: the businesses and neighbors around one studio. Same concept for every pillar worth running: find them, learn them, warm them up from every angle, then give them a reason to walk in.</span></div>
+  <div class="mult"><span class="x">× 16</span><span>That's one demo agent on one opportunity: the businesses and neighbors around one studio. The same concept applies to any opportunity we select: find them, learn them, warm them up from every angle, then give them a reason to walk in.</span></div>
 </section>
 <link rel="stylesheet" href="assets/hfm.css">
 <script src="assets/hfm.js" defer></script>
 
 <section class="card scene sec" id="s-brain">
-  <h3><span class="sectnum">02</span>The ALIVE brain · every pillar on one map <span class="pill made">Made by Infinite AI</span> <span class="tag dm">CONCEPT</span></h3>
+  <h3><span class="sectnum">02</span>The ALIVE brain · every opportunity on one map <span class="pill made">Made by Infinite AI</span> <span class="tag dm">CONCEPT</span></h3>
   <div class="brainwrap">
     <div><svg id="brain" viewBox="-48 -36 1020 730"></svg>
-      <div class="legend2"><span><i style="background:var(--live)"></i>Already built, on the live dashboard</span><span><i style="background:var(--gold)"></i>Top 3 to start</span><span><i style="background:#5b8cff"></i>Option to test</span><span><i style="background:var(--pink)"></i>The brain</span></div></div>
-    <div class="card" style="background:var(--panel2)"><h3>Swarm agents · testing every option <span class="tag dm">LIVE PREVIEW</span></h3><div class="swarm" id="swarm"></div></div>
+      <div class="legend2"><span><i style="background:var(--live)"></i>Built in the demo dashboard</span><span><i style="background:var(--gold)"></i>Top 3 to start</span><span><i style="background:#5b8cff"></i>Option to test</span><span><i style="background:var(--pink)"></i>The brain</span></div></div>
+    <div class="card" style="background:var(--panel2)"><h3>Swarm agents · testing every option <span class="tag dm">DEMO · SIMULATED</span></h3><div class="swarm" id="swarm"></div></div>
   </div>
 </section>
 
@@ -356,13 +437,11 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
     <div class="jscript" id="jscript">
       <p data-i="0">“Hey, this is Jamie, the AI assistant over at ALIVE Hot Yoga, right down the street from you! Quick one: did your team get our postcard?”</p>
       <p data-i="1">“I'm designed for exactly one thing: getting your whole team a free class. No catch.”</p>
-      <p data-i="2">“And here's the fun part. If you book with code <span class="code">JAMIE</span>, I get a little bonus.”</p>
-      <p data-i="3">“I'm saving up for a vacation. So, want me to hold a spot for your team this week?”</p>
     </div>
     <div class="jgame">
       <div><span class="k">THE GAME</span><b>Code JAMIE</b><small>Every booking with Jamie's code is tracked on the board, so you see exactly which calls turn into members.</small></div>
-      <div><span class="k">JAMIE'S VACATION FUND</span><div class="fund"><i id="fund"></i></div><small id="fundtx">0 of 40 bookings toward Cabo</small></div>
-      <div><span class="k">WHY IT WORKS</span><small>It's not a cold call. They've seen the like, the email and the postcard. Jamie is the friendly nudge that gets them in the door.</small></div>
+      <div><span class="k">PERMISSIONS FIRST</span><small>A sample script, not a live call. Calls like this launch only after permissions and compliance review. Prior marketing contact is not consent for automated calls.</small></div>
+      <div><span class="k">WHY IT WORKS</span><small>By the time Jamie calls, they may have seen the email and the postcard, so the call is a friendly follow-up, not a first touch.</small></div>
     </div>
   </div>
 </section>
@@ -371,14 +450,14 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <h3><span class="sectnum">04</span>The 90 days <span class="pill made">Made by Infinite AI</span></h3>
   <div class="tl"><span class="today" id="today">DAY 0</span><div class="tlbar"><i id="tlfill"></i></div></div>
   <div class="tlm">
-    <div class="tm3" id="m1"><span class="w">DAYS 1–30 · MAP + SCAFFOLD</span><b>Find everything</b><ul><li>All 16 pillars researched and scored</li><li>You choose which ones to build</li><li>Video is optional. If you choose it: 20 custom videos, plus help on your social</li><li>Inboxes start warming</li></ul></div>
-    <div class="tm3" id="m2"><span class="w">DAYS 31–60 · BUILD + LAUNCH</span><b>Turn it on</b><ul><li>The pillars you chose go live, stacked</li><li>Voice agents answering and calling</li><li>Video keeps going only if you chose that pillar</li><li>Weekly scorecard on the board</li></ul></div>
-    <div class="tm3" id="m3"><span class="w">DAYS 61–90 · TUNE + RUN IT WITH YOU</span><b>Make it yours</b><ul><li>Cut what's weak, double what works</li><li>Add the next pillar</li><li>Built in your system, with you there the whole time</li><li>Day-90 review on the numbers</li></ul></div>
+    <div class="tm3" id="m1"><span class="w">DAYS 1–30 · PHASE 1 · UNDERSTAND + PRIORITIZE</span><b>Baseline, then quick wins</b><ul><li><b>Days 1–7:</b> establish baseline economics, current systems, customer journey, studio capacity and revenue leakage</li><li><b>Days 8–30:</b> implement agreed quick wins, prioritizing existing demand and conversion improvements where justified by the data</li><li>You choose which opportunities to pursue</li><li>Video is optional. If you choose it: 20 custom videos in month one</li></ul></div>
+    <div class="tm3" id="m2"><span class="w">DAYS 31–60 · PHASE 2 · BUILD + VALIDATE</span><b>Run the selected experiments</b><ul><li>Build and validate selected acquisition and retention experiments</li><li>Each experiment has a documented hypothesis and success criteria</li><li>Only selected, scoped and approved channels go live</li><li>Weekly scorecard on the board</li></ul></div>
+    <div class="tm3" id="m3"><span class="w">DAYS 61–90 · PHASE 3 · OPTIMIZE + TRANSFER</span><b>Make it yours</b><ul><li>Optimize validated initiatives</li><li>Document the system and train your designated operator</li><li>Transfer operating knowledge, built in your system the whole time</li><li>Establish the next roadmap at the day-90 review</li></ul></div>
   </div>
   <div class="preport" id="pillar-report">
     <div class="preport-k">Pillar report · visible, trackable, measurable</div>
     <div class="preport-path" aria-hidden="true"><span>Meeting</span><span>Decision</span><span>Steps</span><span>Timeline</span><span>Quick win</span><span>Gold KPIs</span></div>
-    <p>In the team meeting you pick a pillar. Your AI, built in your system, writes the report. It all points at one goal: 300 new members.</p>
+    <p>In the team meeting you pick an opportunity. Your AI, built in your system, writes the report. It all points at the shared objective: 300 new paying members, subject to baseline validation.</p>
     <article class="preport-ex">
       <header><span class="tag dm">EXAMPLE</span><b>Email</b></header>
       <div class="pr-row"><span>Decision</span><b>Team meeting: Brandon picks full email.</b></div>
@@ -396,7 +475,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
       <div class="pr-row"><span>Quick win</span><div><b>Fan the flame.</b> Find the one or two things already getting traction on social or other channels, and push those first.</div></div>
       <div class="pr-kpis"><span>Gold KPIs</span><small>Names only. Targets get set after we see the baseline.</small><div><i>Emails delivered</i><i>Replies</i><i>Intro classes booked</i><i>First visits</i><i>New members</i><i>Cost per new member</i><i>Progress to 300</i></div></div>
     </article>
-    <p class="preport-all">Every pillar gets the same report, and you see it all on one board each week.</p>
+    <p class="preport-all">Every selected initiative gets the same report, and you see it all on one board each week.</p>
   </div>
 </section>
 
@@ -416,6 +495,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 .dlv-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px}
 .sec-t{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:600;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.plg{grid-column:1/-1;margin:8px 0 0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}.plg:first-child{margin-top:0}.plx{grid-column:1/-1;border-color:rgba(91,140,255,.5)}
 .pl{display:grid;grid-template-columns:26px 1fr 86px;gap:9px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .pl .ic{font-size:16px;text-align:center}.pl b{font-size:13px;display:block}.pl small{color:var(--mut);font-size:11px}
 .wt{display:flex;gap:3px;justify-content:flex-end}.wt i{width:12px;height:6px;border-radius:2px;background:#1f242a}.wt i.on{background:var(--gold)}
@@ -437,41 +517,47 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 <section class="dlv scene" id="deliverable">
   <div class="dlv-h">
     <div>
-      <div class="dlv-k">The 90-day deliverable · everything identified, everything built</div>
-      <h2>Find every pillar. <span>Weigh it. Build it. Stack it.</span></h2>
-      <p class="lede">A studio grows from a short list of channels. We put every one of them on the table, score which ones are worth the most and why, build the system to run the winners, and stack them so each one makes the next one work harder. Then a brain watches all of it, every day.</p>
+      <div class="dlv-k">The opportunity inventory · how we choose what to build</div>
+      <h2>Map every opportunity. <span>Weigh it. Build what works.</span></h2>
+      <p class="lede">A studio grows from a short list of channels. We put the options on the table, score which ones are worth the most and why, and build only the selected, scoped and approved initiatives inside your system, stacked so each one helps the next. The intelligence layer measures all of it.</p>
     </div>
     <span class="pill made">Made by Infinite AI</span>
   </div>
 
   <div class="flow">
-    <div class="fs"><span class="n">01 · DISCOVER</span><b>Every pillar on the table</b><small>Ads, social, video, email, mail, doors, calls, events, sponsorships, partners, win-backs. Nothing left out.</small></div>
+    <div class="fs"><span class="n">01 · DISCOVER</span><b>Every opportunity on the table</b><small>Ads, social, video, email, mail, doors, calls, events, sponsorships, partners, win-backs. Nothing left unexamined.</small></div>
     <div class="fs"><span class="n">02 · QUANTIFY</span><b>Weigh each one</b><small>Swarm agents research every option: what it costs, what it brings in, how fast. The best become scored experiments.</small></div>
-    <div class="fs"><span class="n">03 · BUILD</span><b>A system around the winners</b><small>Agents, campaigns, creative, and scripts, built in your own accounts, with you there the whole time.</small></div>
-    <div class="fs brain"><span class="n">04 · RUN</span><b>The brain watches daily</b><small>What's working, what to cut, where the next dollar goes. Email or a caller? Meta, Google or TikTok?</small></div>
+    <div class="fs"><span class="n">03 · BUILD</span><b>Build the selected winners</b><small>Only what you approve: agents, campaigns, creative and scripts, built in your own accounts, with you there the whole time.</small></div>
+    <div class="fs brain"><span class="n">04 · RUN</span><b>The intelligence layer watches</b><small>What's working, what to cut, where the next dollar goes. Email or a caller? Meta, Google or TikTok?</small></div>
   </div>
 
   <div class="dlv-grid">
     <div>
-      <div class="sec-t">Every available pillar <span class="tag dm">EXAMPLE WEIGHTING · SCORED IN MONTH 1</span></div>
-      <p class="lede" style="font-size:12.5px;margin:-4px 0 10px">Options, not a to-do list. Swarm agents test each one: is it viable, is it worth trying, what would it bring in? Just because we can cold call doesn't mean we should. But nothing stays hidden, because the one we never looked at could be the one that triples sales.</p>
+      <div class="sec-t">The opportunity inventory · 16 examples in five pillars <span class="tag dm">NOT A COMMITMENT</span><span class="tag dm">EXAMPLE WEIGHTING · SCORED IN MONTH 1</span></div>
+      <p class="lede" style="font-size:12.5px;margin:-4px 0 10px">Options, not a to-do list. Swarm agents test each one: is it viable, is it worth trying, what would it bring in? Just because we can cold call doesn't mean we should. But nothing stays hidden, because the one we never looked at could be one of the most valuable. This is an opportunity inventory, not a commitment to implement every channel.</p>
       <div class="pillars">
+        <div class="plg">01 · Paid Acquisition</div>
         <div class="pl"><span class="ic">🎯</span><div><b>Paid ads</b><small>Meta, Google, TikTok, geo-targeted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
         <div class="pl" id="pillar-video"><span class="ic">🎬</span><div><b>Video creative</b><small>Optional, your choice. 20 custom videos in month one if you want this pillar.</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
         <div class="pl"><span class="ic">📱</span><div><b>Organic social</b><small>Weekly posts on 4–5 channels, boosted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl"><span class="ic">🧪</span><div><b>New ad channels</b><small>Snapchat, Nextdoor, AI chat ads, streaming</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <div class="plg">02 · Direct Outreach</div>
         <div class="pl"><span class="ic">✉️</span><div><b>Cold email</b><small>Local businesses, ring by ring</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="pl"><span class="ic">📬</span><div><b>Direct mail</b><small>Neighbor-perk postcards, EDDM</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
         <div class="pl"><span class="ic">🚪</span><div><b>Door knocking</b><small>1–2 people, part time</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">📞</span><div><b>Cold calling</b><small>AI caller plus temp human callers</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-        <div class="pl"><span class="ic">⚡</span><div><b>Speed to lead</b><small>AI calls and texts every inquiry fast</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
-        <div class="pl"><span class="ic">🔁</span><div><b>Win-backs</b><small>Cancelled and lapsed members</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="pl"><span class="ic">📞</span><div><b>Cold calling</b><small>Where appropriate, after permissions and compliance review</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="plg">03 · Local Partnerships</div>
         <div class="pl"><span class="ic">🤝</span><div><b>Corporate partners</b><small>Team classes, employee perks</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">🎟️</span><div><b>First-visit conversion</b><small>Turn every first class into a member</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
-        <div class="pl"><span class="ic">⭐</span><div><b>Reviews + referrals</b><small>Happy members bring the next ones</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">🛡️</span><div><b>Retention</b><small>Catch members before they cancel</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-        <div class="pl"><span class="ic">🧪</span><div><b>New ad channels</b><small>Snapchat, Nextdoor, AI chat ads, streaming</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
         <div class="pl"><span class="ic">🎪</span><div><b>Local events</b><small>Pop-ups, community classes</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
         <div class="pl"><span class="ic">🏅</span><div><b>Sponsorships</b><small>Schools, teams, races, causes</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <div class="plg">04 · Conversion &amp; Retention</div>
+        <div class="pl"><span class="ic">⚡</span><div><b>Speed to lead</b><small>AI calls and texts every inquiry fast</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="pl"><span class="ic">🎟️</span><div><b>First-visit conversion</b><small>Turn every first class into a member</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="pl"><span class="ic">🔁</span><div><b>Win-backs</b><small>Cancelled and lapsed members</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="pl"><span class="ic">⭐</span><div><b>Reviews + referrals</b><small>Happy members bring the next ones</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl"><span class="ic">🛡️</span><div><b>Retention</b><small>Catch members before they cancel</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="plg">05 · Intelligence &amp; Optimization</div>
+        <div class="pl plx"><span class="ic">🧠</span><div><b>The intelligence layer</b><small>Attribution, performance monitoring, experiment management, reporting and resource allocation across everything above</small></div><span class="wt"></span></div>
       </div>
     </div>
 
@@ -483,7 +569,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
         <div class="ly"><span class="t">WEEK 0</span><b>📬 Postcard lands first</b><small>The approved neighbor-perk mailer hits the same businesses before the first email.</small></div>
         <div class="ly"><span class="t">SAME RADIUS</span><b>🎯 Laser-targeted ads</b><small>Ads aimed at the same streets and offices, so the email feels familiar.</small></div>
         <div class="ly"><span class="t">1 DAY / WEEK</span><b>🚪 Part-time door knocker</b><small>One or two people, temporary, walking the businesses that opened the email.</small></div>
-        <div class="ly"><span class="t">ON REPLIES</span><b>📞 Temp cold callers</b><small>Human or AI callers follow up on every open, click and reply.</small></div>
+        <div class="ly"><span class="t">ON REPLIES</span><b>📞 Temp cold callers</b><small>Human or AI follow-up on replies, after permissions and compliance review.</small></div>
         <div class="ly"><span class="t">WEEKLY</span><b>📱 Boosted social posts</b><small>A few dollars behind the posts that perform, to keep ALIVE in front of the same people.</small></div>
       </div>
       <div class="result"><b>Why stack:</b> one channel alone is a cold touch. Five channels on the same street feel like ALIVE is everywhere. Each layer makes the next one cheaper and more likely to convert.</div>
@@ -536,7 +622,6 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
     <div class="badge-grid">
       <article class="bcard"><span class="bn">01</span><b>Voice that books the room</b><ul>
         <li>AI voice agents, with the scripts and the training</li>
-        <li>Caller IDs rotate so the dialing stays clean</li>
         <li>Set the appointment, send the reminder, catch the no-show</li>
       </ul></article>
       <article class="bcard"><span class="bn">02</span><b>Every lead, every channel</b><ul>
@@ -575,6 +660,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
         <span class="tag real">REAL · Chase's live system</span>
       </div>
       <p class="proofg-line">We used AI to call 50,000 people for about $700 and set 85 appointments, with no humans.</p>
+      <p class="proofg-note">From Chase's own past campaigns in other industries. Not a projection for ALIVE.</p>
       <div class="proofg" id="proofg">
         <button type="button" class="proofg-shot" data-full="assets/proof/live-1.webp">
           <img src="assets/proof/live-1.webp" width="1080" height="2340" alt="Live booked appointments, recordings one tap away. Private names blurred." loading="lazy" decoding="async">
@@ -590,17 +676,17 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
         </button>
       </div>
       <div class="proofg-alive">
-        <div class="proofg-alive-h"><span>For ALIVE</span><div class="proofg-300"><b>300</b><small>new members</small></div></div>
+        <div class="proofg-alive-h"><span>For ALIVE</span><div class="proofg-300"><b>300</b><small>shared objective</small></div></div>
         <ol class="proofg-steps">
           <li><span>🛠</span>Build</li>
           <li><span>🤖</span>AI runs</li>
           <li><span>✓</span>You approve</li>
           <li><span>📈</span>Measure &amp; next</li>
         </ol>
-        <p>We build the engine and a testing engine. AI runs it. You approve. We look at the results, then move to the next test. Everything points at one goal: 300 new members.</p>
+        <p>We build the selected systems and a testing engine. AI runs it. You approve. We look at the results, then move to the next test. It all points at the shared objective: 300 new paying members, subject to baseline validation.</p>
       </div>
     </figure>
-    <p class="badge-end">One brain runs all of it, and that's what we build for ALIVE.</p>
+    <p class="badge-end">One brain runs all of it. For ALIVE, we build the parts you select.</p>
   </div>
 
   <link rel="stylesheet" href="assets/wib.css">
@@ -611,7 +697,8 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
         <span class="pill made">Made by Infinite AI</span>
         <span class="tag proposal">PROPOSAL</span>
       </div>
-      <h2>What I'll build you in <span>90 days</span>.</h2>
+      <h2>What could be built in <span>90 days</span>.</h2>
+      <p class="wib-sub">Examples of systems we can build if they are selected, scoped and approved.</p>
     </header>
 
     <div class="wib-reals" aria-label="Real Las Colinas scrape">
@@ -703,6 +790,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
         <div class="wib-ch"><span>💬</span>Text</div>
       </div>
       <div class="wib-models left"><span>Grok</span><span>Claude</span><span>Our stack</span></div>
+      <p class="wib-meas"><b>Tracked where data is available:</b> qualified inquiries, lead response time, first classes booked, first classes attended, first-visit-to-membership conversion, new paying members, retained members, acquisition cost per paying member, incremental contribution from new memberships, and progress toward the shared growth objective.</p>
     </article>
 
     <article class="wib-card">
@@ -762,7 +850,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
       <p class="wib-cap"><span class="tag dm">DEMO</span> Real business names.</p>
     </article>
 
-    <p class="wib-end">You get the engines either way.</p>
+    <p class="wib-end">Only the selected, scoped and approved systems get built.</p>
   </section>
   <script src="assets/wib.js" defer></script>
 
@@ -770,29 +858,31 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <div class="pp offer glow">
     <div class="dlv-k">The proposal</div>
     <h4>A $25,000 partnership. <span>Co-captains.</span></h4>
-    <p>Chase is co-captain with you, Brandon, on building your AI sales ship. The price stays $25,000 over three months: $10,000 in month one, $10,000 in month two, and $5,000 in month three. Everything is built inside your own system. Since this is built in your system, we build it, run it and test it with you there the whole time, so you already have the playbook and all the information on the journey. The content and video pillar is optional, and the scope is yours to discuss. You already run about ten ads. If you choose that pillar, month one includes 20 custom videos, plus help boosting your social media by putting attention, numbers, and focus on it. We add blogs and social posts only where you actually need them. Our normal Revboo offer is $2,000 a month for 10 videos, so those 20 videos in month one are included in this price. You make every major decision.</p>
-    <div class="role"><span style="border-color:rgba(255,215,0,.5);color:var(--gold)">Co-captain</span><span>Builds it with you</span><span>Runs it with you</span><span>Tests it with you</span></div>
+    <p>A bounded 90-day assessment, implementation, experimentation and optimization project that builds an integrated acquisition and retention system for ALIVE. Chase is co-captain with you, Brandon, and everything is built inside ALIVE's existing system, with you there the whole time. The total engagement fee is $25,000: $10,000 in month one, $10,000 in month two, and $5,000 in month three, paid in advance of each phase, subject to the final agreement. Campaign budgets and approved third-party expenses are separate and funded directly by ALIVE. The video package is optional. You already run about ten ads. If you choose it, month one includes 20 custom videos within this price (our normal Revboo offer is $2,000 a month for 10 videos). Formats, delivery schedule and revision rounds are defined in the final agreement. You make every major decision.</p>
+    <div class="role"><span style="border-color:rgba(255,215,0,.5);color:var(--gold)">Co-captain</span><span>Assesses it with you</span><span>Builds it with you</span><span>Tests it with you</span></div>
     <div class="pay" id="pay">
-      <div class="mo"><span class="m">MONTH 1 · MAP + BUILD THE BASE</span><div class="a">$10,000</div><small>Every pillar found and scored, inside your system. Video is optional. If you choose it: 20 custom videos, plus help boosting your social.</small><i style="width:100%"></i></div>
-      <div class="mo"><span class="m">MONTH 2 · BUILD + LAUNCH</span><div class="a">$10,000</div><small>The pillars you chose go live and get stacked. We run them with you.</small><i style="width:100%"></i></div>
-      <div class="mo"><span class="m">MONTH 3 · TUNE + RUN IT WITH YOU</span><div class="a">$5,000</div><small>Cut what's weak, double what works, and keep testing it with you there.</small><i style="width:50%"></i></div>
+      <div class="mo"><span class="m">MONTH 1 · UNDERSTAND + PRIORITIZE</span><div class="a">$10,000</div><small>Baseline assessment, prioritized roadmap and agreed quick wins. Video is optional. If you choose it: 20 custom videos.</small><i style="width:100%"></i></div>
+      <div class="mo"><span class="m">MONTH 2 · BUILD + VALIDATE</span><div class="a">$10,000</div><small>Selected experiments built and validated, with documented hypotheses and success criteria.</small><i style="width:100%"></i></div>
+      <div class="mo"><span class="m">MONTH 3 · OPTIMIZE + TRANSFER</span><div class="a">$5,000</div><small>Optimize what's validated, document it, train your operator and set the next roadmap.</small><i style="width:50%"></i></div>
     </div>
-    <div class="tot"><span>Total for the 90-day build</span><b>$25,000</b></div>
+    <div class="tot"><span>Total engagement fee, USD</span><b>$25,000</b></div>
   </div>
   <div class="pp">
     <div class="sec-t">How we work</div>
     <div class="terms">
       <div class="tm" id="how-we-work"><span>🗓️</span><div><b>One to two meetings a week (30 to 60 minutes) as needed, more early on while we find our flow, plus a weekly scorecard.</b> Chase sends the agenda ahead. You approve the build list.</div></div>
       <div class="tm" id="scorecard"><span>📊</span><div><b>One weekly scorecard.</b> What's running, what it cost, and what it brought in.</div></div>
-      <div class="tm"><span>⏱️</span><div><b>Up to 12 focused hours a week</b> of hands-on work with your team.</div></div>
-      <div class="tm"><span>💳</span><div><b>Ad spend and tools</b> (postage, inboxes, phone minutes) run on ALIVE's own accounts, billed to you directly.</div></div>
-      <div class="tm" id="you-own"><span>🔑</span><div><b>You own what we build for ALIVE.</b> It is built in your system, so you already have it. Chase's existing tools are licensed to ALIVE's studios for as long as you use them.</div></div>
+      <div class="tm"><span>⏱️</span><div><b>Up to 12 hours a week</b> of InfiniteAI delivery time in total, covering meetings, research, building, testing and troubleshooting. Additional work requires separate scope and approval.</div></div>
+      <div class="tm"><span>💳</span><div><b>Campaign budgets and approved third-party expenses</b> (ad spend, postage, inboxes, phone minutes, software) are separate from the fee and funded directly by ALIVE, on ALIVE's own accounts.</div></div>
+      <div class="tm"><span>🧾</span><div><b>Payment in advance of each phase,</b> subject to the final agreement.</div></div>
+      <div class="tm" id="you-own"><span>🔑</span><div><b>Ownership.</b> ALIVE's data and accounts stay ALIVE's. ALIVE-specific deliverables are ALIVE's, subject to payment. InfiniteAI's existing software, reusable technology and IP stay InfiniteAI's, licensed for use during the engagement; any continued use and software costs after day 90 are agreed separately. Third-party services run on ALIVE's accounts and costs.</div></div>
+      <div class="tm"><span>✅</span><div><b>Compliance.</b> All outreach, contact data, ad audiences and automated communications are subject to permissions and compliance review before launch. Prior marketing contact is not consent for automated calls.</div></div>
     </div>
-    <div class="d90"><b>What you're left with:</b> the system, already in your accounts, because we built it, ran it, and tested it with you there the whole time. You already have the playbook and all the information from the journey.<br><br><b>Day 90:</b> we sit down with the scorecard. The numbers decide what's next.</div>
+    <div class="d90"><b>What you're left with:</b> the selected systems, already in your accounts, plus operating documentation, operator training and the results of every experiment. Operating knowledge transfers along the way, because we built and tested it with you there the whole time.<br><br><b>Day 90:</b> we sit down with the scorecard. The numbers decide what's next. Support after day 90 is by separate agreement.</div>
   </div>
 </div>
 
-  <div class="sec-t" style="margin-top:20px">The engine at day 90 · built into ALIVE's stack, all on one board</div>
+  <div class="sec-t" style="margin-top:20px">Examples of systems we can build · only what is selected, scoped and approved</div>
   <div class="ends eng" id="engine">
     <div class="end" id="engine-mail"><b>📬 Mailer system</b>Picks the photos and offer, builds the postcard, sends on your approval</div>
     <div class="end" id="engine-email"><b>✉️ Cold email</b>Inboxes always warming, separate angles for each area and audience</div>
@@ -812,7 +902,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
     <h2>After day 90</h2>
     <span class="tag proposal">PROPOSAL</span>
   </div>
-  <p class="next-intro">On day 90 we look at the real results together and decide what comes next. The work is already in your system, and you have been in it the whole time.</p>
+  <p class="next-intro">On day 90 we look at the real results together and decide what comes next. The work is already in your system, and you have been in it the whole time. Anything after day 90, including support and continued use of InfiniteAI software, is by separate agreement.</p>
   <div class="next-grid">
     <article class="ncard">
       <b>Continue the build</b>
@@ -842,7 +932,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <h2>Why it's priced this way</h2>
   <article class="beat" id="close-pay">
     <h3>What you're paying for</h3>
-    <p>You're paying for the pillars, and for every experiment and every combination we try. We track it and measure it. That work becomes the plan we keep running.</p>
+    <p>You're paying for a structured 90-day system: the assessment, the prioritized roadmap, the selected builds, the experiments and the measurement. We track it and measure it. That work becomes the roadmap we keep improving.</p>
   </article>
   <article class="beat" id="close-scale">
     <h3>We've done this at scale</h3>
@@ -859,7 +949,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   </article>
   <article class="beat" id="close-week">
     <h3>Week one</h3>
-    <p>Week one is layer one of force multiplying. We find the trash we can turn into cash, spot the systems that already work and can be tightened, and point all of it at 300 new members.</p>
+    <p>Week one is layer one of force multiplying. We establish the baseline: economics, current systems, customer journey, studio capacity and revenue leakage. We find the trash we can turn into cash, spot the systems that already work and can be tightened, and point all of it at the shared objective of 300 new paying members.</p>
   </article>
   <article class="beat" id="close-price">
     <h3>The price</h3>
@@ -880,8 +970,8 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
     <p>For him to put his full attention on ALIVE for 90 days, this is what it looks like. The price is the $25,000 partnership above: $10,000, $10,000, and $5,000.</p>
   </article>
   <article class="beat" id="close-own">
-    <h3>You own all of it</h3>
-    <p class="final-line">This will be the first time I've built something where, no matter what happens, you own all of it.</p>
+    <h3>What's yours</h3>
+    <p class="final-line">Everything built specifically for ALIVE is yours, inside your own system. The end product is not another marketing campaign. It is a better way for ALIVE to grow.</p>
   </article>
   <div class="thanks" id="thanks">
     <p>Brandon, thank you for the chance to look at your project. If you'd rather not move forward, take any of these ideas and run with them. I'm happy to hear a no.</p>
@@ -916,7 +1006,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 <button type="button" id="swipe-hint" class="hint-pill"><i class="chev" aria-hidden="true"></i><span>Swipe up</span></button>
 <button type="button" id="resume-tour" class="resume-pill" hidden><i class="chev" aria-hidden="true"></i><span>Resume tour</span></button>
 <div class="cc" id="cc"><span class="k" id="cck">WALKTHROUGH</span><span id="cct"></span><div class="bar"><i id="ccb"></i></div></div>
-<footer style="margin-top:20px;color:var(--mut);font-size:11px;line-height:1.6">REAL: the Las Colinas business scrape counts. DEMO and CONCEPT: the sends, swarm verdicts, Jamie's call and the brain map illustrate the plan. Nothing has been sent. Built by Infinite AI · myinfinite.ai</footer>
+<footer style="margin-top:20px;color:var(--mut);font-size:11px;line-height:1.6">REAL: the Las Colinas business scrape counts. DEMO and CONCEPT: the sends, swarm verdicts, Jamie's call and the brain map are demonstrations and simulations that illustrate the plan. Nothing has been sent. All outreach, contact data, ad audiences and automated communications are subject to permissions and compliance review before launch; prior marketing contact is not consent for automated calls. Built by Infinite AI · myinfinite.ai</footer>
 </div>
 <style>
 #stars{width:100%;height:100%}
@@ -1229,13 +1319,12 @@ if(!REDUCE)setInterval(()=>{day=(day+3)%96;setDay(Math.min(day,90));},400);
 const wave=$('#wave');for(let i=0;i<64;i++)wave.insertAdjacentHTML('beforeend','<i></i>');
 const bars=[...wave.children];
 function resetWave(){bars.forEach(x=>{x.style.height='6px';});}
-if(!REDUCE){let bookings=0;setInterval(()=>{bookings=(bookings+1)%41;$('#fund').style.width=(bookings/40*100)+'%';$('#fundtx').textContent=bookings+' of 40 bookings toward Cabo';},700);}
 
 const TOUR=[
 ['s-hero','THE IDEA',"Brandon, this is the plan. The live dashboard, the first page you saw, shows one AI agent already working the neighborhood around your Las Colinas studio, finding businesses, getting their contact info, and warming them up. This page shows the whole engine we build around it in ninety days."],
 ['s-one','THE DASHBOARD, STEP BY STEP',"Here's what that agent on the dashboard does. It locks onto every business around the studio, skip traces the owner, finds their email, their socials and a hashed match for ads. Then it warms them up. A like on social, a short email, a postcard you approve, maybe a knock on the door, and two weeks later, a friendly call."],
 ['s-brain','EVERY PILLAR',"That agent is one pillar. ALIVE can grow through about sixteen. Ads, video, social, cold email, mail, doors, calls, speed to lead, first visit follow up, partners, retention, reviews. Swarm agents research every one of them. Is it viable? Is it worth trying? Green is already built. Gold is where we would start. Blue is still being tested."],
-['s-jamie','THE DISRUPTOR',"And this is Jamie, the AI assistant who makes that two week call. She tells them she's an AI, she's local, and she has one job, getting their team a free class. Book with code Jamie, and she gets a bonus toward her vacation. Every booking is tracked."],
+['s-jamie','THE DISRUPTOR',"And this is Jamie, the AI assistant who makes that two week call. She tells them she's an AI, she's local, and she has one job, getting their team a free class. Every booking is tracked."],
 ['s-90','THE NINETY DAYS',"Month one, ten thousand dollars. We find and score everything and build the base inside your system. Video is your choice. If you want it, month one includes twenty custom videos, plus help growing your social with attention, numbers, and focus. Our normal Revboo rate is two thousand a month for ten videos, so that's included. Blogs and posts only where you actually need them. Month two, another ten thousand. The pillars you choose go live, stack on each other, and we run them with you. Month three, five thousand. We tune it, add the next pillar, and test it with you the whole time."],
 ['deliverable','WHAT YOU GET',"You end up with the whole engine in your own stack, on one board. Cold email, mailers, intent ads, social listening, inbound and outbound voice agents, a website widget, fresh video if you choose that pillar, and a brain checking the pulse every day."],
 ['proposal','THE PROPOSAL',"This is a twenty-five thousand dollar partnership, with Chase as co-captain alongside you, Brandon, building your AI sales ship. Ten thousand in month one, ten in month two, and five in month three. Since this is built in your system, we build it, run it and test it with you there the whole time, so you already have the playbook and all the information on the journey. We meet one or two times a week, thirty minutes to an hour, as needed, more early on while we get into a flow, plus a weekly scorecard. You make every major decision, and you own everything we build. At day ninety, the numbers decide what's next. That's the plan."]];

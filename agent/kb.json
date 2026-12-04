@@ -3,13 +3,14 @@
     "index.html",
     "package.html",
     "plan.html",
+    "proposal-print.html",
     "voice-agent/public/index.html"
   ],
   "sections": [
     {
       "id": "package",
       "heading": "The Package",
-      "summary": "The Package What we made is labeled in green. ALIVE’s own photos are outlined in grey. Open the full package to see both, clearly marked. Open the full package → Playbook The ALIVE playbook How the outbound engine would work. Gallery Full photo gallery ALIVE’s real photos, organized. Proposal The proposal The offer and the 45-day build. Las Colinas Nearby businesses The real list around the",
+      "summary": "The Package What we made is labeled in green. ALIVE’s own photos are outlined in grey. Open the full package to see both, clearly marked. Open the full package → Playbook The ALIVE playbook How the outbound engine would work. Gallery Full photo gallery ALIVE’s real photos, organized. Proposal The proposal The offer and the 90-day plan. Las Colinas Nearby businesses The real list around the",
       "page": "index.html"
     },
     {
@@ -111,7 +112,7 @@
     {
       "id": "docs",
       "heading": "The plan",
-      "summary": "The plan The playbook, the proposal, and the nearby-business list — written by Infinite AI. Playbook The ALIVE playbook How the local outbound engine would work around each studio. Open the Page → Proposal The proposal The offer, the 45-day build, and what ALIVE would own at the end. Open the Doc → Las Colinas Nearby businesses The real list of businesses around the Las Colinas studio. Open the",
+      "summary": "The plan The playbook, the proposal, and the nearby-business list — written by Infinite AI. Playbook The ALIVE playbook How the local outbound engine would work around each studio. Open the Page → Proposal The proposal The offer, the 90-day plan, and what ALIVE would own at the end. Open the Doc → Las Colinas Nearby businesses The real list of businesses around the Las Colinas studio. Open the",
       "page": "package.html"
     },
     {
@@ -134,32 +135,32 @@
     },
     {
       "id": "s-hero",
-      "heading": "Page one is the homing beacon. This page is the whole engine.",
-      "summary": "The Plan · 90 days Page one is the homing beacon. This page is the whole engine. On the dashboard, one agent locks onto the neighborhood around Las Colinas: it finds every business, skip traces the owner, finds their email, socials and SHA-256 match, then warms them up with likes, a cold email, a postcard, a knock, and a friendly call from Jamie. ALIVE can grow through about sixteen pillars. In",
+      "heading": "The dashboard is the homing beacon. This page is the whole engine.",
+      "summary": "The Plan · 90 days The dashboard is the homing beacon. This page is the whole engine. On the dashboard, a demonstration agent shows the idea around Las Colinas: it finds every business, skip traces the owner, finds their email, socials and SHA-256 match, then warms them up with likes, a cold email, a postcard, a knock, and a friendly call from Jamie. It is a demo, and nothing has been sent. ALIVE",
       "page": "plan.html"
     },
     {
       "id": "s-one",
       "heading": "How we find the money",
-      "summary": "How we find the money Find 16 pillars Value each one Build the plan Run the loop 🎯 Ads 🎬 Video 📱 Social ✉️ Email 📬 Mail 🚪 Doors 📞 Calls ⚡ Speed 🔁 Win-backs 🤝 Partners 🎟️ 1st visit ⭐ Reviews 🛡️ Keep them 🧪 New ads 🎪 Events 🏅 Sponsors Do it Clean it Measure it Improve daily AI runs most of it Example: one pillar in action → the homing beacon × 16 That's one agent on one pillar: the",
+      "summary": "How we find the money Map 16 opportunities Value each one Build the plan Run the loop 🎯 Ads 🎬 Video 📱 Social ✉️ Email 📬 Mail 🚪 Doors 📞 Calls ⚡ Speed 🔁 Win-backs 🤝 Partners 🎟️ 1st visit ⭐ Reviews 🛡️ Keep them 🧪 New ads 🎪 Events 🏅 Sponsors Do it Clean it Measure it Improve daily AI runs most of it Example: one opportunity in action → the homing beacon × 16 That's one demo agent on one",
       "page": "plan.html"
     },
     {
       "id": "s-brain",
-      "heading": "The ALIVE brain · every pillar on one map",
-      "summary": "The ALIVE brain · every pillar on one map Already built, shown on page one Top 3 to start Option to test The brain Swarm agents · testing every option",
+      "heading": "The ALIVE brain · every opportunity on one map",
+      "summary": "The ALIVE brain · every opportunity on one map Built in the demo dashboard Top 3 to start Option to test The brain Swarm agents · testing every option",
       "page": "plan.html"
     },
     {
       "id": "s-jamie",
       "heading": "The disruptor · two weeks later, Jamie calls",
-      "summary": "The disruptor · two weeks later, Jamie calls J Jamie ALIVE's AI assistant · code name on every call ▶ Hear Jamie “Hey, this is Jamie, the AI assistant over at ALIVE Hot Yoga, right down the street from you! Quick one: did your team get our postcard?” “I'm designed for exactly one thing: getting your whole team a free class. No catch.” “And here's the fun part. If you book with code JAMIE, I get a",
+      "summary": "The disruptor · two weeks later, Jamie calls J Jamie ALIVE's AI assistant · code name on every call ▶ Hear Jamie “Hey, this is Jamie, the AI assistant over at ALIVE Hot Yoga, right down the street from you! Quick one: did your team get our postcard?” “I'm designed for exactly one thing: getting your whole team a free class. No catch.” THE GAME Code JAMIE Every booking with Jamie's code is tracked",
       "page": "plan.html"
     },
     {
       "id": "s-90",
       "heading": "The 90 days",
-      "summary": "The 90 days DAY 0 DAYS 1–30 · MAP + SCAFFOLD Find everything All 16 pillars researched and scored Top 3 picked with you Agents, data and first creative built Inboxes start warming DAYS 31–60 · BUILD + LAUNCH Turn it on Top 3 pillars go live, stacked Voice agents answering and calling New ads every month, 3 studios Weekly scorecard on the board DAYS 61–90 · TUNE + RUN WITH HIM Make it yours Cut what's",
+      "summary": "The 90 days DAY 0 DAYS 1–30 · PHASE 1 · UNDERSTAND + PRIORITIZE Baseline, then quick wins Days 1–7: establish baseline economics, current systems, customer journey, studio capacity and revenue leakage Days 8–30: implement agreed quick wins, prioritizing existing demand and conversion improvements where justified by the data You choose which opportunities to pursue Video is optional. If you choose",
       "page": "plan.html"
     },
     {
@@ -171,19 +172,19 @@
     {
       "id": "proof-video",
       "heading": "Real screenshots from Chase's live system. Private names blurred.",
-      "summary": "Real screenshots from Chase's live system. Private names blurred. We used AI to call 50,000 people for about $700 and set 85 appointments, with no humans. Live booked appointments, recordings one tap away. Live call board and who is working. One brain running every channel and company. For ALIVE 300 new members 🛠 Build 🤖 AI runs ✓ You approve 📈 Measure & next We build the engine and a testing",
+      "summary": "Real screenshots from Chase's live system. Private names blurred. We used AI to call 50,000 people for about $700 and set 85 appointments, with no humans. From Chase's own past campaigns in other industries. Not a projection for ALIVE. Live booked appointments, recordings one tap away. Live call board and who is working. One brain running every channel and company. For ALIVE 300 shared objective",
       "page": "plan.html"
     },
     {
       "id": "s-badge",
       "heading": "The Force Multiplier Badass Badge",
-      "summary": "FM The Force Multiplier Badass Badge What Chase builds, so you know how to use him. 01 Voice that books the room AI voice agents, with the scripts and the training Caller IDs rotate so the dialing stays clean Set the appointment, send the reminder, catch the no-show 02 Every lead, every channel AI texting, email, and cold email, including GoHighLevel Every lead gets a pipeline and a stage Each",
+      "summary": "FM The Force Multiplier Badass Badge What Chase builds, so you know how to use him. 01 Voice that books the room AI voice agents, with the scripts and the training Set the appointment, send the reminder, catch the no-show 02 Every lead, every channel AI texting, email, and cold email, including GoHighLevel Every lead gets a pipeline and a stage Each stage runs the automation that belongs there 03",
       "page": "plan.html"
     },
     {
       "id": "wib",
-      "heading": "What I'll build you in 90 days.",
-      "summary": "From me · 90 days What I'll build you in 90 days. 217 Found 216 Addresses 55 Emails 01 Two engines. One center. 📥 Inbound Calls, chats, walk-ins. 1 Call in 2 Chat 3 Walk-in ↓ Command center Everything lands here. Grok Claude Our stack ↑ 📤 Outbound Mail, email, doors. Las Colinas map. Top two rows are real. 02 Tune what you already have. 🚦 Traffic you already bought. 💬 Leads you already own.",
+      "heading": "What could be built in 90 days.",
+      "summary": "From me · 90 days What could be built in 90 days. Examples of systems we can build if they are selected, scoped and approved. 217 Found 216 Addresses 55 Emails 01 Two engines. One center. 📥 Inbound Calls, chats, walk-ins. 1 Call in 2 Chat 3 Walk-in ↓ Command center Everything lands here. Grok Claude Our stack ↑ 📤 Outbound Mail, email, doors. Las Colinas map. Top two rows are real. 02 Tune what",
       "page": "plan.html"
     },
     {
@@ -194,8 +195,8 @@
     },
     {
       "id": "proposal",
-      "heading": "The 90-Day Growth Build Partnership. Fractional CAIO.",
-      "summary": "The proposal The 90-Day Growth Build Partnership. Fractional CAIO. You asked for someone who takes responsibility and figures it out. For 90 days, Chase is your force multiplier and strong number two: he finds every pillar, builds the engine, and helps launch the campaigns. He brings voice agents and systems he has already built and proven, so there's no learning curve. Your team owns running",
+      "heading": "A $25,000 partnership. Co-captains.",
+      "summary": "The proposal A $25,000 partnership. Co-captains. A bounded 90-day assessment, implementation, experimentation and optimization project that builds an integrated acquisition and retention system for ALIVE. Chase is co-captain with you, Brandon, and everything is built inside ALIVE's existing system, with you there the whole time. The total engagement fee is $25,000: $10,000 in month one, $10,000",
       "page": "plan.html"
     },
     {
@@ -206,20 +207,20 @@
     },
     {
       "id": "deliverable",
-      "heading": "Find every pillar. Weigh it. Build it. Stack it.",
-      "summary": "The 90-day deliverable · everything identified, everything built Find every pillar. Weigh it. Build it. Stack it. A studio grows from a short list of channels. We put every one of them on the table, score which ones are worth the most and why, build the system to run the winners, and stack them so each one makes the next one work harder. Then a brain watches all of it, every day. 01 · DISCOVER",
+      "heading": "Map every opportunity. Weigh it. Build what works.",
+      "summary": "The opportunity inventory · how we choose what to build Map every opportunity. Weigh it. Build what works. A studio grows from a short list of channels. We put the options on the table, score which ones are worth the most and why, and build only the selected, scoped and approved initiatives inside your system, stacked so each one helps the next. The intelligence layer measures all of it. 01 ·",
       "page": "plan.html"
     },
     {
       "id": "after90",
       "heading": "After day 90",
-      "summary": "After day 90 On day 90 we review the real results so far and decide together what comes next. It is built inside his system. We build it, run it, and test it with him the whole time, so he already has the playbook and all the information on the journey. Continue the build $3,000 to $10,000 a month, depending on scope. Content, social and video ads are what move the number. Revboo video engine Revboo is short for Revenue Boost. Chase's normal Revboo offer is $2,000 a month for 10 videos",
+      "summary": "After day 90 On day 90 we look at the real results together and decide what comes next. The work is already in your system, and you have been in it the whole time. Anything after day 90, including support and continued use of InfiniteAI software, is by separate agreement. Continue the build $3,000 to $10,000 a month, depending on scope. Content, social and video ads, if you still want them, are",
       "page": "plan.html"
     },
     {
       "id": "close-pay",
       "heading": "What you're paying for",
-      "summary": "What you're paying for You're paying for the pillars, and for every experiment and every combination we try. We track it and measure it. That work becomes the plan we keep running.",
+      "summary": "What you're paying for You're paying for a structured 90-day system: the assessment, the prioritized roadmap, the selected builds, the experiments and the measurement. We track it and measure it. That work becomes the roadmap we keep improving.",
       "page": "plan.html"
     },
     {
@@ -243,7 +244,7 @@
     {
       "id": "close-week",
       "heading": "Week one",
-      "summary": "Week one Week one is layer one of force multiplying. We find the trash we can turn into cash, spot the systems that already work and can be tightened, and point all of it at 300 new members.",
+      "summary": "Week one Week one is layer one of force multiplying. We establish the baseline: economics, current systems, customer journey, studio capacity and revenue leakage. We find the trash we can turn into cash, spot the systems that already work and can be tightened, and point all of it at the shared objective of 300 new paying members.",
       "page": "plan.html"
     },
     {
@@ -267,13 +268,13 @@
     {
       "id": "close-wrap",
       "heading": "What you get in me",
-      "summary": "What you get in me Think of it as a fractional Chief AI Officer, or an AI architect, with you as the CEO beside me. What I'm good at is seeing problems other people miss, finding answers fast, scaling quickly, and changing course fast. For me to put my full attention on ALIVE for 90 days, this is what it looks like. At the end of the day, it's a hefty AI consulting and build package.",
+      "summary": "What you get in me Think of Chase as co-captain with you on this ship. He sees problems other people miss, finds answers fast, and changes course fast. For him to put his full attention on ALIVE for 90 days, this is what it looks like. The price is the $25,000 partnership above: $10,000, $10,000, and $5,000.",
       "page": "plan.html"
     },
     {
       "id": "close-own",
-      "heading": "You own all of it",
-      "summary": "You own all of it This will be the first time I've built something where, no matter what happens, you own all of it.",
+      "heading": "What's yours",
+      "summary": "What's yours Everything built specifically for ALIVE is yours, inside your own system. The end product is not another marketing campaign. It is a better way for ALIVE to grow.",
       "page": "plan.html"
     },
     {
@@ -285,13 +286,13 @@
     {
       "id": "close",
       "heading": "Why it's priced this way",
-      "summary": "Why it's priced this way What you're paying for You're paying for the pillars, and for every experiment and every combination we try. We track it and measure it. That work becomes the plan we keep running. We've done this at scale We've run outbound at scale in solar, legal, solar-contract exits, merchant cash advance, SBA loans, accounting, and precious metals. That included full voice AI,",
+      "summary": "Why it's priced this way What you're paying for You're paying for a structured 90-day system: the assessment, the prioritized roadmap, the selected builds, the experiments and the measurement. We track it and measure it. That work becomes the roadmap we keep improving. We've done this at scale We've run outbound at scale in solar, legal, solar-contract exits, merchant cash advance, SBA loans,",
       "page": "plan.html"
     },
     {
       "id": "how-to-explore",
       "heading": "How to explore",
-      "summary": "How to explore 1 Tap Page one to go back to the demo. 2 Tap the Dashboard button to open the live mock-up. 3 Replay the tour anytime. Open page one Replay tour Close",
+      "summary": "How to explore 1 Tap the dashboard to go back to the demo. 2 Tap the Dashboard button to open the live mock-up. 3 Replay the tour anytime. Open the dashboard Replay tour Close",
       "page": "plan.html"
     },
     {
@@ -352,6 +353,72 @@
       "id": "f9",
       "heading": "Jamie calls",
       "summary": "Jamie calls. Two weeks later: did you get it?. day 14",
+      "page": "plan.html"
+    },
+    {
+      "id": "glance",
+      "heading": "What We're Building for ALIVE",
+      "summary": "The proposal at a glance What We're Building for ALIVE An Integrated Customer Acquisition & Retention System The objective of this 90-day engagement is to establish a systematic, measurable approach to acquiring, converting and retaining more paying members across ALIVE's three studios. Rather than treating every marketing channel as an independent initiative, we organize ALIVE's growth",
+      "page": "plan.html"
+    },
+    {
+      "id": "pillar-report",
+      "heading": "Email",
+      "summary": "Pillar report · visible, trackable, measurable Meeting Decision Steps Timeline Quick win Gold KPIs In the team meeting you pick an opportunity. Your AI, built in your system, writes the report. It all points at the shared objective: 300 new paying members, subject to baseline validation. Email Decision Team meeting: Brandon picks full email. Build first Email agent Build it. The start is",
+      "page": "plan.html"
+    },
+    {
+      "id": "engine-mail",
+      "heading": "📬 Mailer system Picks the photos and offer, builds the postcard, sends on your approval",
+      "summary": "📬 Mailer system Picks the photos and offer, builds the postcard, sends on your approval",
+      "page": "plan.html"
+    },
+    {
+      "id": "engine-email",
+      "heading": "✉️ Cold email Inboxes always warming, separate angles for each area and audience",
+      "summary": "✉️ Cold email Inboxes always warming, separate angles for each area and audience",
+      "page": "plan.html"
+    },
+    {
+      "id": "engine-intent",
+      "heading": "🎯 Intent targeting Hashed (SHA-256) audiences of people near each studio showing yoga",
+      "summary": "🎯 Intent targeting Hashed (SHA-256) audiences of people near each studio showing yoga and fitness intent",
+      "page": "plan.html"
+    },
+    {
+      "id": "engine-social",
+      "heading": "👂 Social listening Finds local groups and posts where people ask about yoga, fitness and",
+      "summary": "👂 Social listening Finds local groups and posts where people ask about yoga, fitness and stress",
+      "page": "plan.html"
+    },
+    {
+      "id": "engine-in",
+      "heading": "🤖 Inbound voice agent Answers every call, books first classes, 24/7",
+      "summary": "🤖 Inbound voice agent Answers every call, books first classes, 24/7",
+      "page": "plan.html"
+    },
+    {
+      "id": "engine-out",
+      "heading": "📲 Outbound voice agent Follows up on leads, no-shows and win-backs",
+      "summary": "📲 Outbound voice agent Follows up on leads, no-shows and win-backs",
+      "page": "plan.html"
+    },
+    {
+      "id": "engine-widget",
+      "heading": "💬 Website widget Chat and call-me-now on the site, booking on the spot",
+      "summary": "💬 Website widget Chat and call-me-now on the site, booking on the spot",
+      "page": "plan.html"
+    },
+    {
+      "id": "engine-video",
+      "heading": "🎬 Video ads Optional, your choice. Included only if you pick this pillar.",
+      "summary": "🎬 Video ads Optional, your choice. Included only if you pick this pillar.",
+      "page": "plan.html"
+    },
+    {
+      "id": "engine-brain",
+      "heading": "🧠 The brain Checks the pulse daily and keeps finding the next thing to improve",
+      "summary": "🧠 The brain Checks the pulse daily and keeps finding the next thing to improve",
       "page": "plan.html"
     }
   ],
@@ -812,7 +879,7 @@
       "quick wins",
       "gold KPIs tied to the one goal of 300 new members"
     ],
-    "goal": "300 new members. That is the goal the KPIs point at. It is not a promise.",
+    "goal": "300 new members is the initial shared objective (300 new paying members), subject to baseline validation. It is a shared performance objective, not a guaranteed result.",
     "honestStart": "The start is build-heavy.",
     "emailExample": "Build the email agent, warm up domains, write copy, and make new videos only if needed. Scraping and refining the data takes several days, up to a week. Mailers take about half a week. Looking at current social takes a few hours. This is an example of the build, not a promise for every pillar.",
     "quickWins": "Fan whatever flame he already has. Push the one or two things already getting traction.",

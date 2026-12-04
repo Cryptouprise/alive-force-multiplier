@@ -28,6 +28,10 @@ header{display:flex;align-items:center;gap:18px;justify-content:space-between;ma
 .cc{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.35s;z-index:60;max-width:860px;width:calc(100% - 40px);background:rgba(10,12,14,.92);border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.5;box-shadow:0 20px 60px -20px #000;backdrop-filter:blur(8px)}
 .cc.on{opacity:1;transform:translateX(-50%) translateY(0)}.cc.pin-top{bottom:auto}.cc.pin-top:not(.on){transform:translateX(-50%) translateY(-18px)}.cc.pin-top.on{transform:translateX(-50%) translateY(0)}.cc .k{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px}
 .cc .bar{height:3px;background:#1f242a;border-radius:3px;margin-top:10px;overflow:hidden}.cc .bar i{display:block;height:100%;background:var(--gold);width:0}
+.transport{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(7,8,10,.9);border:1px solid rgba(255,215,0,.5);box-shadow:0 12px 40px -18px #000}
+.transport[hidden]{display:none}
+.transport button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,215,0,.45);background:#14120a;color:var(--gold);font:700 18px/1 inherit;cursor:pointer;display:grid;place-items:center;padding:0}
+.transport button:active{background:rgba(255,215,0,.2)}
 .scene{scroll-margin-top:110px;transition:box-shadow .5s}.scene.lit{box-shadow:0 0 0 2px rgba(255,215,0,.55),0 30px 80px -30px rgba(255,215,0,.35)}
 /* hero */
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}
@@ -801,6 +805,11 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 <button type="button" id="swipe-hint" class="hint-pill"><i class="chev" aria-hidden="true"></i><span>Swipe up</span></button>
 <button type="button" id="resume-tour" class="resume-pill" hidden><i class="chev" aria-hidden="true"></i><span>Resume tour</span></button>
 <div class="cc" id="cc"><span class="k" id="cck">WALKTHROUGH</span><span id="cct"></span><div class="bar"><i id="ccb"></i></div></div>
+<div class="transport" id="transport" hidden>
+  <button type="button" id="tour-back" aria-label="Previous section">&#171;</button>
+  <button type="button" id="tour-pause" aria-label="Pause">&#10074;&#10074;</button>
+  <button type="button" id="tour-next" aria-label="Next section">&#187;</button>
+</div>
 <footer style="margin-top:20px;color:var(--mut);font-size:11px;line-height:1.6">REAL: the Las Colinas business scrape counts. DEMO and CONCEPT: the sends, swarm verdicts, Jamie's call and the brain map illustrate the plan. Nothing has been sent. Built by Infinite AI · myinfinite.ai</footer>
 </div>
 <style>
@@ -1198,7 +1207,8 @@ function placeCaption(){
     const r=el.getBoundingClientRect();
     return r.width>8&&r.bottom>bandTop&&r.top<innerHeight&&r.left<innerWidth&&r.right>0;
   });
-  const pin=!!detourLock||cover;
+  const bar=$('#transport');
+  const pin=!!detourLock||cover||!!(bar&&!bar.hidden);
   cc.classList.toggle('pin-top',pin);
   if(overlay){
     if(detourLock&&pin){
@@ -1405,7 +1415,7 @@ const SCROLL_CUES={
   'tour-6':[['one board','engine'],['cold email','engine-email'],['intent ads','engine-intent'],['social listening','engine-social'],['inbound','engine-in'],['outbound','engine-out'],['website widget','engine-widget'],['fresh video','engine-video'],['a brain','engine-brain']],
   'tour-7':[['ten thousand','pay'],['we meet','how-we-work'],['weekly scorecard','scorecard'],['you own','you-own'],['day ninety','after90'],["that's the plan",'close']]
 };
-let userHold=false,scrollAnim=0,scrollGen=0,activeCues=[],cueIdx=0,currentTarget=null,hintGone=false,detourLock=false,detourSaved=0,seekIndex=null,userNav=false,tourIndex=0,userInputAt=0,lastInput=null,progDepth=0,easeOpen=false,seekTimer=0;
+let userHold=false,scrollAnim=0,scrollGen=0,activeCues=[],cueIdx=0,currentTarget=null,hintGone=false,detourLock=false,detourSaved=0,seekIndex=null,userNav=false,tourIndex=0,userInputAt=0,lastInput=null,progDepth=0,easeOpen=false,seekTimer=0,transportHop=false;
 function wordKey(w){return String(w||'').toLowerCase().replace(/[^a-z0-9']/g,'');}
 function cueTime(words,phrase){
   const parts=phrase.toLowerCase().split(/\s+/).map(wordKey).filter(Boolean);
@@ -1573,10 +1583,14 @@ function animateCamera(to,dur){
   const home=homeCamera();
   const near=Math.abs(from.s-home.s)<0.012&&Math.abs(from.ty-home.ty)<8;
   const mid={s:from.s+(home.s-from.s)*0.72,tx:from.tx+(home.tx-from.tx)*0.5,ty:from.ty+(home.ty-from.ty)*0.5};
-  const token=++camToken,t0=performance.now(),ms=dur||1500;
+  const token=++camToken,ms=dur||1500;
+  let t0=performance.now();
   if(REDUCE){applyCamera(clampPose(to));return;}
+  let held=0;
   const step=now=>{
     if(token!==camToken||freezeFrame)return;
+    if(userHold){if(!held)held=now;requestAnimationFrame(step);return;}
+    if(held){t0+=now-held;held=0;}
     const k=Math.min(1,(now-t0)/ms);
     let p;
     if(near){
@@ -1664,7 +1678,7 @@ function moveCameraTo(sel,kind){
   if(el){el.classList.add('demo-hot');placeCursor(el,$('#demo-frame'));}
 }
 function followCamera(file,t){
-  if(!phoneBoard()||!detourLock)return;
+  if(!phoneBoard()||!detourLock||userHold)return;
   while(camIdx<camCues.length&&t+0.15>=camCues[camIdx].t){const c=camCues[camIdx++];moveCameraTo(c.sel,c.kind);}
 }
 let frameZoom={scale:1,ox:0,oy:0};
@@ -2134,7 +2148,49 @@ function resumeTour(){
   if(!detourLock&&currentTarget)scrollToId(currentTarget);
   const el=audios()[hot];
   if(el&&el.paused&&!el.ended)el.play().catch(()=>{});
+  syncTransport();
 }
+function syncTransport(){
+  const b=$('#tour-pause');
+  if(!b)return;
+  const paused=!!userHold;
+  b.innerHTML=paused?'&#9654;':'&#10074;&#10074;';
+  b.setAttribute('aria-label',paused?'Play':'Pause');
+  b.setAttribute('aria-pressed',paused?'false':'true');
+}
+function pauseTour(){
+  if(!touring||userHold)return;
+  userHold=true;
+  cancelAnimationFrame(scrollAnim);
+  closeEase();
+  audios().forEach(a=>{try{if(!a.paused)a.pause();}catch(e){}});
+  syncTransport();
+}
+function playTransport(){
+  if(!touring)return;
+  if(!userHold){pauseTour();return;}
+  userHold=false;
+  if(!detourLock&&currentTarget)scrollToId(currentTarget);
+  const el=audios()[hot];
+  if(el&&el.paused&&!el.ended)el.play().catch(()=>{});
+  syncTransport();
+}
+function hopClip(delta){
+  if(!touring)return;
+  let next=tourIndex+delta;
+  if(next>=CLIP_ORDER.length)return;
+  if(next<0)next=tourIndex;
+  if(userHold)userHold=false;
+  transportHop=true;
+  seekIndex=next;
+  syncTransport();
+  const row={t:+(performance.now()/1000).toFixed(2),ev:'seek',trigger:'transport',from:CLIP_ORDER[tourIndex].file,to:CLIP_ORDER[next].file};
+  (window.__clipLog=window.__clipLog||[]).push(row);
+  console.log('[clip]','seek','trigger=transport','to='+row.to);
+}
+$('#tour-back').onclick=e=>{e.stopPropagation();hopClip(-1);};
+$('#tour-pause').onclick=e=>{e.stopPropagation();playTransport();};
+$('#tour-next').onclick=e=>{e.stopPropagation();hopClip(1);};
 function focusScene(id,scroll,anchor){
   const s=document.getElementById(id);
   document.querySelectorAll('.scene').forEach(x=>x.classList.remove('lit'));
@@ -2214,6 +2270,7 @@ function stopAll(){
   $('#jplay').textContent='▶ Hear Jamie';
   $('#cc').classList.remove('on');
   const pill=$('#resume-tour');if(pill)pill.hidden=true;
+  const bar=$('#transport');if(bar)bar.hidden=true;
   document.querySelectorAll('.scene').forEach(x=>x.classList.remove('lit'));
 }
 async function tour(){
@@ -2222,6 +2279,9 @@ async function tour(){
   $('#play').textContent='■';$('#play').setAttribute('aria-pressed','true');
   $('#pstate').textContent='Playing… tap to stop';
   $('#cc').classList.add('on');
+  const bar=$('#transport');if(bar)bar.hidden=false;
+  syncTransport();
+  placeCaption();
   hideHint();
   const rp=$('#resume-tour');if(rp)rp.hidden=true;userHold=false;
   await preloadP;
@@ -2254,7 +2314,8 @@ async function tour(){
   function takeSeek(){
     if(seekIndex==null)return null;
     if(detourLock)endOverlay();
-    userNav=true;
+    if(transportHop){transportHop=false;userNav=false;}
+    else userNav=true;
     return seekIndex-1;
   }
   for(let i=0;i<CLIP_ORDER.length;i++){
@@ -2290,6 +2351,7 @@ async function tour(){
     if(my!==token)return;
     userNav=false;
     setProgress(i,1);
+    while(my===token&&userHold)await wait(120,my);
     await wait(REDUCE?40:160,my);
     {const j=takeSeek();if(j!=null){i=j;continue;}}
   }
@@ -2348,7 +2410,7 @@ function clipIndexForScene(sceneIdx){
 }
 function userScrollRecent(){return userInputAt>0&&performance.now()-userInputAt<800;}
 function markUserInput(e){
-  if(e&&e.target&&e.target.closest&&e.target.closest('#play,.player,#jplay,#resume-tour,#swipe-hint'))return;
+  if(e&&e.target&&e.target.closest&&e.target.closest('#play,.player,#jplay,#resume-tour,#swipe-hint,#transport'))return;
   if(e&&e.type==='wheel'&&progDepth>0)return;
   if(e&&e.type==='touchstart')return;
   const t=e&&e.target;
@@ -2397,7 +2459,7 @@ addEventListener('touchmove',e=>{
   if(!e.touches[0]||touchY==null)return;
   if(Math.abs(e.touches[0].clientY-touchY)<14)return;
   hideHint();
-  if(e.target.closest&&e.target.closest('#resume-tour,#swipe-hint,.player,#jplay,#proof-video,.proofg-lb,video'))return;
+  if(e.target.closest&&e.target.closest('#resume-tour,#swipe-hint,.player,#jplay,#proof-video,.proofg-lb,video,#transport'))return;
   if(touring)markUserInput(e);
 },{passive:true});
 addEventListener('wheel',e=>{

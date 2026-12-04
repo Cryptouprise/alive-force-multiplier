@@ -25,8 +25,8 @@ header{display:flex;align-items:center;gap:18px;justify-content:space-between;ma
 .play{width:40px;height:40px;border-radius:50%;border:0;background:var(--gold);color:#111;font-size:16px;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,215,0,.6);animation:pg 2.2s infinite}
 @keyframes pg{70%{box-shadow:0 0 0 12px rgba(255,215,0,0)}100%{box-shadow:0 0 0 0 rgba(255,215,0,0)}}
 .player b{font-size:13px;display:block}.player small{color:var(--mut);font-size:11px}
-.cc{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.35s;z-index:30;max-width:860px;width:calc(100% - 40px);background:rgba(10,12,14,.92);border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.5;box-shadow:0 20px 60px -20px #000;backdrop-filter:blur(8px)}
-.cc.on{opacity:1;transform:translateX(-50%) translateY(0)}.cc .k{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px}
+.cc{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.35s;z-index:60;max-width:860px;width:calc(100% - 40px);background:rgba(10,12,14,.92);border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.5;box-shadow:0 20px 60px -20px #000;backdrop-filter:blur(8px)}
+.cc.on{opacity:1;transform:translateX(-50%) translateY(0)}.cc.pin-top{bottom:auto}.cc.pin-top:not(.on){transform:translateX(-50%) translateY(-18px)}.cc.pin-top.on{transform:translateX(-50%) translateY(0)}.cc .k{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px}
 .cc .bar{height:3px;background:#1f242a;border-radius:3px;margin-top:10px;overflow:hidden}.cc .bar i{display:block;height:100%;background:var(--gold);width:0}
 .scene{scroll-margin-top:110px;transition:box-shadow .5s}.scene.lit{box-shadow:0 0 0 2px rgba(255,215,0,.55),0 30px 80px -30px rgba(255,215,0,.35)}
 /* hero */
@@ -76,6 +76,23 @@ header{display:flex;align-items:center;gap:18px;justify-content:space-between;ma
 .tlm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
 .tm3{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;transition:.4s}.tm3.on{border-color:rgba(255,215,0,.55)}
 .tm3 .w{font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--gold)}.tm3 b{display:block;font-size:15px;margin:4px 0 6px}
+.preport{margin-top:14px;border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:12px;background:linear-gradient(180deg,rgba(255,215,0,.09),transparent 46%)}
+.preport-k{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+.preport-path{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.preport-path span{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:var(--panel2);color:#d7dde3}
+.preport p{margin:0 0 8px;color:#cfd3d8;font-size:12.5px;line-height:1.45}
+.preport-ex{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.preport-ex header{display:flex;gap:8px;align-items:center;margin-bottom:4px}.preport-ex header b{font-size:16px}
+.pr-row{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:start;margin-top:8px;font-size:12.5px;line-height:1.4;color:#d5dbe1}
+.pr-row>span,.pr-kpis>span{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.pr-build ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.pr-build li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:4px}
+.pr-build b{font-size:12.5px}.pr-build small{color:var(--mut);text-align:right}
+.pr-kpis{margin-top:8px}.pr-kpis small{display:block;color:var(--mut);font-size:11.5px;margin:2px 0 6px}
+.pr-kpis div{display:flex;flex-wrap:wrap;gap:6px}
+.pr-kpis i{font-style:normal;font-size:11px;color:var(--gold);border:1px solid rgba(255,215,0,.45);background:rgba(255,215,0,.08);border-radius:999px;padding:3px 8px}
+.preport-all{margin:8px 0 0 !important;color:var(--mut)}
+@media(max-width:700px){.pr-row{grid-template-columns:1fr;gap:2px}.pr-build li{flex-direction:column;gap:1px}.pr-build small{text-align:left}}
 .tm3 ul{margin:0;padding-left:16px;color:#cfd3d8;font-size:12.5px;line-height:1.55}
 .today{position:absolute;top:-22px;font-family:'Geist Mono',monospace;font-size:10px;color:var(--gold);transform:translateX(-50%);transition:left 1.2s;left:0}
 .jam{display:grid;gap:12px}
@@ -136,7 +153,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 @media(max-width:1100px){.hero,.brainwrap{grid-template-columns:1fr}.flow1{grid-template-columns:repeat(4,1fr)}.tlm{grid-template-columns:1fr}.hero h1{font-size:32px}.f1:after{display:none}}
 </style></head><body><canvas id="stars"></canvas><div class="wrap">
 <header>
-  <nav class="mininav" aria-label="Pages"><a href="index.html">Page one</a><span>·</span><a href="plan.html" class="on">The plan</a></nav>
+  <nav class="mininav" aria-label="Pages"><a href="index.html">Dashboard</a><span>·</span><a href="plan.html" class="on">The plan</a></nav>
   <div class="brand"><span class="inf">INFINITE AI</span><span class="x">×</span><img src="alive-white.png" alt="ALIVE"><span class="pill theirs">ALIVE's own</span><span class="fm">Force Multiplier</span></div>
   <nav class="topnav"><a href="index.html" id="open-dashboard">Dashboard</a><a href="plan.html" class="on">The Plan</a><a href="package.html">The Package</a></nav>
   <div class="player"><button class="play" id="play" aria-label="Play walkthrough">▶</button><div><b>Play the 5-minute walkthrough</b><small id="pstate">Narrated tour of this page</small></div></div>
@@ -145,7 +162,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 <section class="hero scene" id="s-hero">
   <div class="card" style="padding:24px">
     <span class="k">The Plan · 90 days</span>
-    <h1>Page one is the homing beacon.<br><span>This page is the whole engine.</span></h1>
+    <h1>The dashboard is the homing beacon.<br><span>This page is the whole engine.</span></h1>
     <p>On the dashboard, one agent locks onto the neighborhood around Las Colinas: it finds every business, skip traces the owner, finds their email, socials and SHA-256 match, then warms them up with likes, a cold email, a postcard, a knock, and a friendly call from Jamie. ALIVE can grow through about sixteen pillars. In 90 days we find all of them, test which ones are worth it, build the winners into your stack, and put every one of them on one board. You make the calls. We multiply them.</p>
     <div class="stats">
       <div class="stat"><b class="g" data-count="16">0</b><small>pillars mapped</small></div>
@@ -153,7 +170,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
       <div class="stat"><b data-count="3">0</b><small>studios, one engine</small></div>
       <div class="stat"><b data-count="90">0</b><small>days to build it</small></div>
     </div>
-    <div class="from1"><a class="btn-pack" href="#s-brain">See the engine ↓</a><a class="btn-pack" style="background:transparent;border-color:var(--line);box-shadow:none" href="index.html">← Back to the agent on page one</a><span class="pill made">Made by Infinite AI</span></div>
+    <div class="from1"><a class="btn-pack" href="#s-brain">See the engine ↓</a><a class="btn-pack" style="background:transparent;border-color:var(--line);box-shadow:none" href="index.html">← Back to the live dashboard</a><span class="pill made">Made by Infinite AI</span></div>
   </div>
   <div class="studios">
     <figure><img src="thumbs/02-ext-lascolinas.jpg" alt="Las Colinas"><figcaption><i></i>Las Colinas</figcaption></figure>
@@ -208,7 +225,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <h3><span class="sectnum">02</span>The ALIVE brain · every pillar on one map <span class="pill made">Made by Infinite AI</span> <span class="tag dm">CONCEPT</span></h3>
   <div class="brainwrap">
     <div><svg id="brain" viewBox="-48 -36 1020 730"></svg>
-      <div class="legend2"><span><i style="background:var(--live)"></i>Already built, shown on page one</span><span><i style="background:var(--gold)"></i>Top 3 to start</span><span><i style="background:#5b8cff"></i>Option to test</span><span><i style="background:var(--pink)"></i>The brain</span></div></div>
+      <div class="legend2"><span><i style="background:var(--live)"></i>Already built, on the live dashboard</span><span><i style="background:var(--gold)"></i>Top 3 to start</span><span><i style="background:#5b8cff"></i>Option to test</span><span><i style="background:var(--pink)"></i>The brain</span></div></div>
     <div class="card" style="background:var(--panel2)"><h3>Swarm agents · testing every option <span class="tag dm">LIVE PREVIEW</span></h3><div class="swarm" id="swarm"></div></div>
   </div>
 </section>
@@ -240,9 +257,32 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <h3><span class="sectnum">04</span>The 90 days <span class="pill made">Made by Infinite AI</span></h3>
   <div class="tl"><span class="today" id="today">DAY 0</span><div class="tlbar"><i id="tlfill"></i></div></div>
   <div class="tlm">
-    <div class="tm3" id="m1"><span class="w">DAYS 1–30 · MAP + SCAFFOLD</span><b>Find everything</b><ul><li>All 16 pillars researched and scored</li><li>Top 3 picked with you</li><li>Agents, data and first creative built</li><li>Inboxes start warming</li></ul></div>
-    <div class="tm3" id="m2"><span class="w">DAYS 31–60 · BUILD + LAUNCH</span><b>Turn it on</b><ul><li>Top 3 pillars go live, stacked</li><li>Voice agents answering and calling</li><li>New ads every month, 3 studios</li><li>Weekly scorecard on the board</li></ul></div>
-    <div class="tm3" id="m3"><span class="w">DAYS 61–90 · TUNE + HAND OFF</span><b>Make it yours</b><ul><li>Cut what's weak, double what works</li><li>Add the next pillar</li><li>Playbooks for your team</li><li>Day-90 review on the numbers</li></ul></div>
+    <div class="tm3" id="m1"><span class="w">DAYS 1–30 · MAP + SCAFFOLD</span><b>Find everything</b><ul><li>All 16 pillars researched and scored</li><li>You choose which ones to build</li><li>Video is optional. If you choose it: 20 custom videos, plus help on your social</li><li>Inboxes start warming</li></ul></div>
+    <div class="tm3" id="m2"><span class="w">DAYS 31–60 · BUILD + LAUNCH</span><b>Turn it on</b><ul><li>The pillars you chose go live, stacked</li><li>Voice agents answering and calling</li><li>Video keeps going only if you chose that pillar</li><li>Weekly scorecard on the board</li></ul></div>
+    <div class="tm3" id="m3"><span class="w">DAYS 61–90 · TUNE + RUN IT WITH YOU</span><b>Make it yours</b><ul><li>Cut what's weak, double what works</li><li>Add the next pillar</li><li>Built in your system, with you there the whole time</li><li>Day-90 review on the numbers</li></ul></div>
+  </div>
+  <div class="preport" id="pillar-report">
+    <div class="preport-k">Pillar report · visible, trackable, measurable</div>
+    <div class="preport-path" aria-hidden="true"><span>Meeting</span><span>Decision</span><span>Steps</span><span>Timeline</span><span>Quick win</span><span>Gold KPIs</span></div>
+    <p>In the team meeting you pick a pillar. Your AI, built in your system, writes the report. It all points at one goal: 300 new members.</p>
+    <article class="preport-ex">
+      <header><span class="tag dm">EXAMPLE</span><b>Email</b></header>
+      <div class="pr-row"><span>Decision</span><b>Team meeting: Brandon picks full email.</b></div>
+      <div class="pr-row pr-build"><span>Build first</span>
+        <ul>
+          <li><b>Email agent</b><small>Build it. The start is build-heavy.</small></li>
+          <li><b>Sending domains</b><small>Warm-up runs in the background</small></li>
+          <li><b>Copy</b><small>Write it and test it</small></li>
+          <li><b>Videos</b><small>New ones only if needed</small></li>
+          <li><b>The data</b><small>Scrape and refine. Several days, up to a week to do it right</small></li>
+          <li><b>Mailers</b><small>Pulled together in about half a week</small></li>
+          <li><b>Current social</b><small>A few hours: what's working, what isn't</small></li>
+        </ul>
+      </div>
+      <div class="pr-row"><span>Quick win</span><div><b>Fan the flame.</b> Find the one or two things already getting traction on social or other channels, and push those first.</div></div>
+      <div class="pr-kpis"><span>Gold KPIs</span><small>Names only. Targets get set after we see the baseline.</small><div><i>Emails delivered</i><i>Replies</i><i>Intro classes booked</i><i>First visits</i><i>New members</i><i>Cost per new member</i><i>Progress to 300</i></div></div>
+    </article>
+    <p class="preport-all">Every pillar gets the same report, and you see it all on one board each week.</p>
   </div>
 </section>
 
@@ -293,7 +333,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <div class="flow">
     <div class="fs"><span class="n">01 · DISCOVER</span><b>Every pillar on the table</b><small>Ads, social, video, email, mail, doors, calls, events, sponsorships, partners, win-backs. Nothing left out.</small></div>
     <div class="fs"><span class="n">02 · QUANTIFY</span><b>Weigh each one</b><small>Swarm agents research every option: what it costs, what it brings in, how fast. The best become scored experiments.</small></div>
-    <div class="fs"><span class="n">03 · BUILD</span><b>A system around the winners</b><small>Agents, campaigns, creative, scripts and playbooks, in ALIVE's own accounts.</small></div>
+    <div class="fs"><span class="n">03 · BUILD</span><b>A system around the winners</b><small>Agents, campaigns, creative, and scripts, built in your own accounts, with you there the whole time.</small></div>
     <div class="fs brain"><span class="n">04 · RUN</span><b>The brain watches daily</b><small>What's working, what to cut, where the next dollar goes. Email or a caller? Meta, Google or TikTok?</small></div>
   </div>
 
@@ -303,7 +343,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
       <p class="lede" style="font-size:12.5px;margin:-4px 0 10px">Options, not a to-do list. Swarm agents test each one: is it viable, is it worth trying, what would it bring in? Just because we can cold call doesn't mean we should. But nothing stays hidden, because the one we never looked at could be the one that triples sales.</p>
       <div class="pillars">
         <div class="pl"><span class="ic">🎯</span><div><b>Paid ads</b><small>Meta, Google, TikTok, geo-targeted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
-        <div class="pl" id="pillar-video"><span class="ic">🎬</span><div><b>Video creative</b><small>Fresh ads every month, 3 studios</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="pl" id="pillar-video"><span class="ic">🎬</span><div><b>Video creative</b><small>Optional, your choice. 20 custom videos in month one if you want this pillar.</small></div><span class="wt"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
         <div class="pl"><span class="ic">📱</span><div><b>Organic social</b><small>Weekly posts on 4–5 channels, boosted</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="pl"><span class="ic">✉️</span><div><b>Cold email</b><small>Local businesses, ring by ring</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
         <div class="pl"><span class="ic">📬</span><div><b>Direct mail</b><small>Neighbor-perk postcards, EDDM</small></div><span class="wt"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
@@ -363,9 +403,9 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 @media(max-width:1100px){.prop,.pay{grid-template-columns:1fr}}
 </style>
 <div class="top3">
-    <div class="t3h"><b>Start with the top 3</b><small>16 options mapped. We start where the money is closest, then add the next pillar.</small></div>
+    <div class="t3h"><b>Where we would start</b><small>16 options mapped. You choose. Video is not assumed. We start where the money is closest, then add the next pillar.</small></div>
     <div class="t3"><span class="r">#1 · FIX THE LEAKS</span><b>Speed to lead + first-visit conversion</b><small>Every inquiry answered fast, every first class followed up. More members from traffic you already pay for.</small></div>
-    <div class="t3"><span class="r">#2 · TURN UP AWARENESS</span><b>Video ads + paid social</b><small>Fresh creative for all three studios, aimed tight around each one, boosted where it works.</small></div>
+    <div class="t3"><span class="r">OPTIONAL · YOUR CHOICE</span><b>Video and social</b><small>You already run about 10 ads, so videos are optional and the scope is yours to discuss. If you choose this pillar, month one includes 20 custom videos and help boosting your social: attention, numbers, and focus. Blogs and posts only where you need them.</small></div>
     <div class="t3"><span class="r">#3 · OWN THE NEIGHBORHOOD</span><b>Local business outreach</b><small>Postcard, cold email and a part-time knocker, stacked on the same streets, ring by ring.</small></div>
   </div>
   <div class="proof"><b>Already started, so you can see it:</b> <a href="#map">217 real businesses mapped</a><a href="package.html#ad-a">5 ads cut from your footage</a><a href="package.html#why-alive">2 brand films</a><a href="package.html#demo">Agent demo</a><a href="#package">Neighbor-perk postcard</a></div>
@@ -596,7 +636,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
     </div>
 
     <article class="wib-card">
-      <div class="wib-cardh"><span class="wib-num">08</span><h3>Page one, in pictures.</h3><span class="pill made">Made by Infinite AI</span></div>
+      <div class="wib-cardh"><span class="wib-num">08</span><h3>The dashboard, in pictures.</h3><span class="pill made">Made by Infinite AI</span></div>
       <div class="wib-pan" style="--pan:1040px">
         <img src="assets/shots/videos.webp" width="1280" height="477" alt="Films and vertical ads already cut from ALIVE footage" loading="lazy" decoding="async">
       </div>
@@ -614,41 +654,41 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <div class="prop scene" id="proposal">
   <div class="pp offer glow">
     <div class="dlv-k">The proposal</div>
-    <h4>The 90-Day Growth Build Partnership. <span>Fractional CAIO.</span></h4>
-    <p>You asked for someone who takes responsibility and figures it out. For 90 days, Chase is your force multiplier and strong number two: he finds every pillar, builds the engine, and helps launch the campaigns. He brings voice agents and systems he has already built and proven, so there's no learning curve. Your team owns running each channel and decides what to do next. Results are measured by both of us, on the same board. Every major decision stays with you, the owner.</p>
-    <div class="role"><span style="border-color:rgba(255,215,0,.5);color:var(--gold)">Force multiplier</span><span>Growth partner</span><span>AI architect</span><span>Fractional CAIO</span><span>Creative engine</span></div>
+    <h4>A $25,000 partnership. <span>Co-captains.</span></h4>
+    <p>Chase is co-captain with you, Brandon, on building your AI sales ship. The price stays $25,000 over three months: $10,000 in month one, $10,000 in month two, and $5,000 in month three. Everything is built inside your own system. Since this is built in your system, we build it, run it and test it with you there the whole time, so you already have the playbook and all the information on the journey. The content and video pillar is optional, and the scope is yours to discuss. You already run about ten ads. If you choose that pillar, month one includes 20 custom videos, plus help boosting your social media by putting attention, numbers, and focus on it. We add blogs and social posts only where you actually need them. Our normal Revboo offer is $2,000 a month for 10 videos, so those 20 videos in month one are included in this price. You make every major decision.</p>
+    <div class="role"><span style="border-color:rgba(255,215,0,.5);color:var(--gold)">Co-captain</span><span>Builds it with you</span><span>Runs it with you</span><span>Tests it with you</span></div>
     <div class="pay" id="pay">
-      <div class="mo"><span class="m">MONTH 1 · MAP + SCAFFOLD</span><div class="a">$10,000</div><small>Every pillar found and scored. Agents, data, first creative and campaigns built.</small><i style="width:100%"></i></div>
-      <div class="mo"><span class="m">MONTH 2 · BUILD + LAUNCH</span><div class="a">$10,000</div><small>Pillars go live one by one and get stacked on each other.</small><i style="width:100%"></i></div>
-      <div class="mo"><span class="m">MONTH 3 · TUNE + HAND OFF</span><div class="a">$5,000</div><small>Cut what's weak, double what works, playbooks written.</small><i style="width:50%"></i></div>
+      <div class="mo"><span class="m">MONTH 1 · MAP + BUILD THE BASE</span><div class="a">$10,000</div><small>Every pillar found and scored, inside your system. Video is optional. If you choose it: 20 custom videos, plus help boosting your social.</small><i style="width:100%"></i></div>
+      <div class="mo"><span class="m">MONTH 2 · BUILD + LAUNCH</span><div class="a">$10,000</div><small>The pillars you chose go live and get stacked. We run them with you.</small><i style="width:100%"></i></div>
+      <div class="mo"><span class="m">MONTH 3 · TUNE + RUN IT WITH YOU</span><div class="a">$5,000</div><small>Cut what's weak, double what works, and keep testing it with you there.</small><i style="width:50%"></i></div>
     </div>
     <div class="tot"><span>Total for the 90-day build</span><b>$25,000</b></div>
   </div>
   <div class="pp">
     <div class="sec-t">How we work</div>
     <div class="terms">
-      <div class="tm" id="how-we-work"><span>🗓️</span><div><b>At least one weekly meeting.</b> Chase sends the agenda ahead. You approve the build list. Early on, two or three in a week when we need them.</div></div>
-      <div class="tm"><span>📊</span><div><b>One weekly scorecard.</b> What's running, what it cost, and what it brought in.</div></div>
+      <div class="tm" id="how-we-work"><span>🗓️</span><div><b>One to two meetings a week (30 to 60 minutes) as needed, more early on while we find our flow, plus a weekly scorecard.</b> Chase sends the agenda ahead. You approve the build list.</div></div>
+      <div class="tm" id="scorecard"><span>📊</span><div><b>One weekly scorecard.</b> What's running, what it cost, and what it brought in.</div></div>
       <div class="tm"><span>⏱️</span><div><b>Up to 12 focused hours a week</b> of hands-on work with your team.</div></div>
       <div class="tm"><span>💳</span><div><b>Ad spend and tools</b> (postage, inboxes, phone minutes) run on ALIVE's own accounts, billed to you directly.</div></div>
-      <div class="tm"><span>🔑</span><div><b>You own what we build for ALIVE.</b> Chase's existing tools are licensed to ALIVE's studios for as long as you use them.</div></div>
+      <div class="tm" id="you-own"><span>🔑</span><div><b>You own what we build for ALIVE.</b> It is built in your system, so you already have it. Chase's existing tools are licensed to ALIVE's studios for as long as you use them.</div></div>
     </div>
-    <div class="d90"><b>What you're left with:</b> a monster growth machine you own outright, plus high-level AI and growth consulting to keep ALIVE on its best foot going forward.<br><br><b>Day 90:</b> we sit down with the scorecard. If the system is bringing in members, Chase stays on at a lower monthly to keep it tuned. If you'd rather run it yourselves, everything we built is yours and keeps running.</div>
+    <div class="d90"><b>What you're left with:</b> the system, already in your accounts, because we built it, ran it, and tested it with you there the whole time. You already have the playbook and all the information from the journey.<br><br><b>Day 90:</b> we sit down with the scorecard. The numbers decide what's next.</div>
   </div>
 </div>
 
   <div class="sec-t" style="margin-top:20px">The engine at day 90 · built into ALIVE's stack, all on one board</div>
   <div class="ends eng" id="engine">
-    <div class="end"><b>📬 Mailer system</b>Picks the photos and offer, builds the postcard, sends on your approval</div>
-    <div class="end"><b>✉️ Cold email</b>Inboxes always warming, separate angles for each area and audience</div>
-    <div class="end"><b>🎯 Intent targeting</b>Hashed (SHA-256) audiences of people near each studio showing yoga and fitness intent</div>
-    <div class="end"><b>👂 Social listening</b>Finds local groups and posts where people ask about yoga, fitness and stress</div>
+    <div class="end" id="engine-mail"><b>📬 Mailer system</b>Picks the photos and offer, builds the postcard, sends on your approval</div>
+    <div class="end" id="engine-email"><b>✉️ Cold email</b>Inboxes always warming, separate angles for each area and audience</div>
+    <div class="end" id="engine-intent"><b>🎯 Intent targeting</b>Hashed (SHA-256) audiences of people near each studio showing yoga and fitness intent</div>
+    <div class="end" id="engine-social"><b>👂 Social listening</b>Finds local groups and posts where people ask about yoga, fitness and stress</div>
     <div class="end"><b>📞 Light cold calling</b>A part-time caller working the highest-probability local lists</div>
-    <div class="end"><b>🤖 Inbound voice agent</b>Answers every call, books first classes, 24/7</div>
-    <div class="end"><b>📲 Outbound voice agent</b>Follows up on leads, no-shows and win-backs</div>
-    <div class="end"><b>💬 Website widget</b>Chat and call-me-now on the site, booking on the spot</div>
-    <div class="end"><b>🎬 Video ads</b>Fresh creative every month for all three studios</div>
-    <div class="end"><b>🧠 The brain</b>Checks the pulse daily and keeps finding the next thing to improve</div>
+    <div class="end" id="engine-in"><b>🤖 Inbound voice agent</b>Answers every call, books first classes, 24/7</div>
+    <div class="end" id="engine-out"><b>📲 Outbound voice agent</b>Follows up on leads, no-shows and win-backs</div>
+    <div class="end" id="engine-widget"><b>💬 Website widget</b>Chat and call-me-now on the site, booking on the spot</div>
+    <div class="end" id="engine-video"><b>🎬 Video ads</b>Optional, your choice. Included only if you pick this pillar.</div>
+    <div class="end" id="engine-brain"><b>🧠 The brain</b>Checks the pulse daily and keeps finding the next thing to improve</div>
   </div>
   </section>
 
@@ -657,16 +697,16 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
     <h2>After day 90</h2>
     <span class="tag proposal">PROPOSAL</span>
   </div>
-  <p class="next-intro">On day 60 we review the first 30 days of real results and decide together what comes next, whether that's continuing or handing the system to your team with everything they need to run it.</p>
+  <p class="next-intro">On day 60 we look at the real results together and decide what comes next. The work is already in your system, and you have been in it the whole time.</p>
   <div class="next-grid">
     <article class="ncard">
       <b>Continue the build</b>
-      <p>$3,000 to $10,000 a month, depending on scope. Content, social and video ads are what move the number.</p>
+      <p>$3,000 to $10,000 a month, depending on scope. Content, social and video ads, if you still want them, are what move the number.</p>
     </article>
     <article class="ncard">
       <b>Revboo video engine</b>
       <small>Revboo is short for Revenue Boost.</small>
-      <p>From $2,000 a month for 20 fresh video ads, delivered every week.</p>
+      <p>Our normal offer is $2,000 a month for 10 videos. In this partnership, 20 custom videos in month one are included if you choose that pillar. The $25,000 price does not change.</p>
     </article>
     <article class="ncard">
       <b>Add social</b>
@@ -700,7 +740,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   </article>
   <article class="beat" id="close-meet">
     <h3>How we meet</h3>
-    <p>At least one meeting a week. Two or three when we need them, especially early, while we're building this together.</p>
+    <p>One to two meetings a week (30 to 60 minutes) as needed, more early on while we find our flow, plus a weekly scorecard.</p>
   </article>
   <article class="beat" id="close-week">
     <h3>Week one</h3>
@@ -721,8 +761,8 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   </article>
   <article class="beat" id="close-wrap">
     <h3>What you get in me</h3>
-    <p>Think of it as a fractional Chief AI Officer, or an AI architect, with you as the CEO beside me. What I'm good at is seeing problems other people miss, finding answers fast, scaling quickly, and changing course fast.</p>
-    <p>For me to put my full attention on ALIVE for 90 days, this is what it looks like. At the end of the day, it's a hefty AI consulting and build package.</p>
+    <p>Think of Chase as co-captain with you on this ship. He sees problems other people miss, finds answers fast, and changes course fast.</p>
+    <p>For him to put his full attention on ALIVE for 90 days, this is what it looks like. The price is the $25,000 partnership above: $10,000, $10,000, and $5,000.</p>
   </article>
   <article class="beat" id="close-own">
     <h3>You own all of it</h3>
@@ -737,12 +777,12 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <div class="explore-card" id="how-to-explore" role="dialog" aria-labelledby="explore-title">
     <h2 id="explore-title">How to explore</h2>
     <ol>
-      <li><b>1</b><span>Tap Page one to go back to the demo.</span></li>
+      <li><b>1</b><span>Tap the dashboard to go back to the demo.</span></li>
       <li><b>2</b><span>Tap the Dashboard button to open the live mock-up.</span></li>
       <li><b>3</b><span>Replay the tour anytime.</span></li>
     </ol>
     <div class="explore-actions">
-      <a id="explore-open" href="index.html?show=dashboard">Open page one</a>
+      <a id="explore-open" href="index.html?show=dashboard">Open the dashboard</a>
       <button type="button" id="explore-replay">Replay tour</button>
       <button type="button" id="explore-close">Close</button>
     </div>
@@ -751,11 +791,13 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 <div id="demo-overlay" hidden>
   <span class="tag dm demo-tag">DEMO · mock-up</span>
   <div class="demo-stage">
-    <iframe id="demo-frame" title="Page one"></iframe>
+    <div id="demo-camera">
+      <iframe id="demo-frame" title="The live dashboard"></iframe>
+      <div class="demo-cursor" id="demo-cursor" hidden></div>
+      <div class="demo-ring" id="demo-ring" hidden></div>
+    </div>
   </div>
 </div>
-<div class="demo-cursor" id="demo-cursor" hidden></div>
-<div class="demo-ring" id="demo-ring" hidden></div>
 <button type="button" id="swipe-hint" class="hint-pill"><i class="chev" aria-hidden="true"></i><span>Swipe up</span></button>
 <button type="button" id="resume-tour" class="resume-pill" hidden><i class="chev" aria-hidden="true"></i><span>Resume tour</span></button>
 <div class="cc" id="cc"><span class="k" id="cck">WALKTHROUGH</span><span id="cct"></span><div class="bar"><i id="ccb"></i></div></div>
@@ -894,13 +936,16 @@ header{padding-top:env(safe-area-inset-top)}
 .explore-actions button,.explore-actions a{font-family:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:10px 12px;text-decoration:none}
 .explore-actions a{background:linear-gradient(180deg,#2a7a4c,#1E5F3B);color:#fff;border:1px solid rgba(61,220,132,.4)}
 .explore-actions button{background:transparent;color:#FFD700;border:1px solid rgba(255,215,0,.45);cursor:pointer}
-#demo-overlay{position:fixed;inset:0;z-index:45;background:transparent;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.02);transform-origin:center center}
+#demo-overlay{position:fixed;inset:0;z-index:45;background:#07080a;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.02);transform-origin:center center}
+#demo-overlay.cap-top{padding-top:var(--cap-h,96px)}
 #demo-overlay[hidden]{display:flex !important;visibility:hidden;pointer-events:none}
+#demo-overlay.phone-board .demo-stage{background:#07080a}
 .demo-tag{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:3}
 .demo-stage{flex:1;position:relative;overflow:hidden;min-height:0;background:transparent}
-#demo-frame{width:100%;height:100%;border:0;background:transparent;transform:none;transform-origin:50% 50%}
-.demo-cursor{position:fixed;z-index:48;width:18px;height:18px;margin-left:-2px;pointer-events:none;background:linear-gradient(135deg,#fff,#FFD700);clip-path:polygon(0 0,100% 55%,55% 62%,68% 100%,40% 68%,0 78%)}
-.demo-ring{position:fixed;z-index:47;width:54px;height:54px;border-radius:50%;border:2px solid #FFD700;pointer-events:none;box-shadow:0 0 0 0 rgba(255,215,0,.6);animation:pillglow 1.1s ease-in-out infinite}
+#demo-camera{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
+#demo-frame{width:100%;height:100%;border:0;background:#07080a;transform:none;transform-origin:50% 50%}
+.demo-cursor{position:absolute;z-index:4;width:18px;height:18px;margin-left:-2px;pointer-events:none;background:linear-gradient(135deg,#fff,#FFD700);clip-path:polygon(0 0,100% 55%,55% 62%,68% 100%,40% 68%,0 78%)}
+.demo-ring{position:absolute;z-index:3;width:54px;height:54px;border-radius:50%;border:2px solid #FFD700;pointer-events:none;box-shadow:0 0 0 0 rgba(255,215,0,.6);animation:pillglow 1.1s ease-in-out infinite}
 .demo-hot{outline:2px solid #FFD700 !important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,215,0,.22);}
 .hint-pill,.resume-pill{position:fixed;left:50%;z-index:35;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:1px solid rgba(255,215,0,.55);background:rgba(7,8,10,.88);color:var(--gold);font-family:inherit;font-weight:700;letter-spacing:.3px;border-radius:999px;padding:8px 14px;cursor:pointer;bottom:calc(16px + env(safe-area-inset-bottom));box-shadow:0 0 0 0 rgba(255,215,0,.45);backdrop-filter:blur(8px)}
 .resume-pill{animation:pillglow 1.6s ease-in-out infinite;font-size:14px}
@@ -947,7 +992,16 @@ const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const F=[["📡","Homing beacon","Locks onto the area around the studio","217 found"],["🔎","Skip trace","Owner name and mailing address","216 valid"],["✉️","Find email","Work email for the decision maker","55 emails"],["#️⃣","SHA-256 match","Hashed so ads can find them too","ad audience"],["📱","Find socials","Instagram, Facebook, LinkedIn","profiles"],["❤️","Like + follow","A friendly first touch","day 1"],["📧","Cold email","Short series, free team class","day 3"],["📬","Postcard","Neighbor-perk mailer, you approve","day 5"],["🚪","Door knock","Later, one or two people part time","optional"],["📞","Jamie calls","Two weeks later: did you get it?","day 14"]];
 const fl=$('#flow1');F.forEach((f,i)=>{const fid=i===0?'pillar-scrape':'f'+i;fl.insertAdjacentHTML('beforeend',`<div class="f1" id="${fid}"><span class="e">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small><span class="n"></span></div>`)});
 let fi=0;
-function flowStep(){const els=[...document.querySelectorAll('.f1')];if(fi===0)els.forEach(e=>{e.classList.remove('on','done');e.querySelector('.n').textContent=''});if(fi>0&&els[fi-1])els[fi-1].classList.replace('on','done');if(fi<els.length){els[fi].classList.add('on');els[fi].querySelector('.n').textContent=F[fi][3]}fi=(fi+1)%(els.length+2)}
+function showFlowStep(id){
+  const hit=document.getElementById(id);
+  if(!hit||!hit.classList.contains('f1'))return;
+  const els=[...document.querySelectorAll('.f1')];
+  const i=els.indexOf(hit);
+  els.forEach(e=>{e.classList.remove('on');if(e!==hit)e.classList.add('done');});
+  hit.classList.remove('done');hit.classList.add('on');
+  const n=hit.querySelector('.n');if(n&&F[i])n.textContent=F[i][3];
+}
+function flowStep(){if(touring)return;const els=[...document.querySelectorAll('.f1')];if(fi===0)els.forEach(e=>{e.classList.remove('on','done');e.querySelector('.n').textContent=''});if(fi>0&&els[fi-1])els[fi-1].classList.replace('on','done');if(fi<els.length){els[fi].classList.add('on');els[fi].querySelector('.n').textContent=F[fi][3]}fi=(fi+1)%(els.length+2)}
 if(REDUCE){document.querySelectorAll('.f1').forEach((e,i)=>{e.classList.add('done');e.querySelector('.n').textContent=F[i][3];});}
 else setInterval(flowStep,1100);
 
@@ -955,8 +1009,8 @@ else setInterval(flowStep,1100);
 const NS='http://www.w3.org/2000/svg',svg=$('#brain'),C={x:450,y:330};
 const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const hubs=[{n:'ATTRACT',a:-135,c:'#5b8cff'},{n:'REACH',a:-45,c:'#3ddc84'},{n:'CONVERT',a:45,c:'#FFD700'},{n:'KEEP',a:135,c:'#ff4fb8'}];
-const P=[['Paid ads','Meta · Google · TikTok',0,'t'],['Video creative','3 studios, monthly',0,'t'],['Organic social','4–5 channels',0,'o'],['New ad channels','Snap · Nextdoor · AI chat',0,'o'],
-['Local businesses','page one agent',1,'b'],['Cold email','warmed inboxes',1,'b'],['Direct mail','neighbor-perk postcard',1,'b'],['Door knocking','1–2 part time',1,'o'],['Jamie calls','AI disruptor',1,'b'],['Social listening','local groups',1,'o'],
+const P=[['Paid ads','Meta · Google · TikTok',0,'t'],['Video creative','optional, your choice',0,'o'],['Organic social','4–5 channels',0,'o'],['New ad channels','Snap · Nextdoor · AI chat',0,'o'],
+['Local businesses','dashboard agent',1,'b'],['Cold email','warmed inboxes',1,'b'],['Direct mail','neighbor-perk postcard',1,'b'],['Door knocking','1–2 part time',1,'o'],['Jamie calls','AI disruptor',1,'b'],['Social listening','local groups',1,'o'],
 ['Speed to lead','every inquiry, fast',2,'t'],['First-visit follow-up','class to member',2,'t'],['Corporate partners','team classes',2,'o'],['Events + sponsors','community',2,'o'],
 ['Retention','catch cancels early',3,'o'],['Reviews + referrals','members bring members',3,'o']];
 const col={b:'#3ddc84',t:'#FFD700',o:'#5b8cff'};
@@ -1062,17 +1116,17 @@ function resetWave(){bars.forEach(x=>{x.style.height='6px';});}
 if(!REDUCE){let bookings=0;setInterval(()=>{bookings=(bookings+1)%41;$('#fund').style.width=(bookings/40*100)+'%';$('#fundtx').textContent=bookings+' of 40 bookings toward Cabo';},700);}
 
 const TOUR=[
-['s-hero','THE IDEA',"Brandon, this is the plan. Page one showed you one agent working the neighborhood around Las Colinas. This page shows the whole engine we build in ninety days."],
-['s-one','PAGE ONE, STEP BY STEP',"Here's what that first agent does. It locks onto every business around the studio, skip traces the owner, finds their email, their socials and a hashed match for ads. Then it warms them up. A like on social, a short email, a postcard you approve, maybe a knock on the door, and two weeks later, a friendly call."],
-['s-brain','EVERY PILLAR',"That agent is one pillar. ALIVE can grow through about sixteen. Ads, video, social, cold email, mail, doors, calls, speed to lead, first visit follow up, partners, retention, reviews. Swarm agents research every one of them. Is it viable? Is it worth trying? Green is already built. Gold is the top three we'd start with. Blue is still being tested."],
+['s-hero','THE IDEA',"Brandon, this is the plan. The live dashboard, the first page you saw, shows one AI agent already working the neighborhood around your Las Colinas studio, finding businesses, getting their contact info, and warming them up. This page shows the whole engine we build around it in ninety days."],
+['s-one','THE DASHBOARD, STEP BY STEP',"Here's what that agent on the dashboard does. It locks onto every business around the studio, skip traces the owner, finds their email, their socials and a hashed match for ads. Then it warms them up. A like on social, a short email, a postcard you approve, maybe a knock on the door, and two weeks later, a friendly call."],
+['s-brain','EVERY PILLAR',"That agent is one pillar. ALIVE can grow through about sixteen. Ads, video, social, cold email, mail, doors, calls, speed to lead, first visit follow up, partners, retention, reviews. Swarm agents research every one of them. Is it viable? Is it worth trying? Green is already built. Gold is where we would start. Blue is still being tested."],
 ['s-jamie','THE DISRUPTOR',"And this is Jamie, the AI assistant who makes that two week call. She tells them she's an AI, she's local, and she has one job, getting their team a free class. Book with code Jamie, and she gets a bonus toward her vacation. Every booking is tracked."],
-['s-90','THE NINETY DAYS',"Month one, we find and score everything and build the scaffolding. Month two, the top three pillars go live and get stacked on each other. Month three, we tune, add the next pillar, and hand you the playbooks."],
-['deliverable','WHAT YOU GET',"You end up with the whole engine in your own stack, on one board. Cold email, mailers, intent ads, social listening, inbound and outbound voice agents, a website widget, fresh video, and a brain checking the pulse every day."],
-['proposal','THE PROPOSAL',"The proposal is a ninety day growth build partnership. Ten thousand, ten thousand, and five. At least one weekly meeting, one weekly scorecard. You make every major decision. You own what we build. At day ninety, the numbers decide what's next. That's the plan."]];
+['s-90','THE NINETY DAYS',"Month one, ten thousand dollars. We find and score everything and build the base inside your system. Video is your choice. If you want it, month one includes twenty custom videos, plus help growing your social with attention, numbers, and focus. Our normal Revboo rate is two thousand a month for ten videos, so that's included. Blogs and posts only where you actually need them. Month two, another ten thousand. The pillars you choose go live, stack on each other, and we run them with you. Month three, five thousand. We tune it, add the next pillar, and test it with you the whole time."],
+['deliverable','WHAT YOU GET',"You end up with the whole engine in your own stack, on one board. Cold email, mailers, intent ads, social listening, inbound and outbound voice agents, a website widget, fresh video if you choose that pillar, and a brain checking the pulse every day."],
+['proposal','THE PROPOSAL',"This is a twenty-five thousand dollar partnership, with Chase as co-captain alongside you, Brandon, building your AI sales ship. Ten thousand in month one, ten in month two, and five in month three. Since this is built in your system, we build it, run it and test it with you there the whole time, so you already have the playbook and all the information on the journey. We meet one or two times a week, thirty minutes to an hour, as needed, more early on while we get into a flow, plus a weekly scorecard. You make every major decision, and you own everything we build. At day ninety, the numbers decide what's next. That's the plan."]];
 const CLIP_ORDER=[
- {file:'tour-1',scene:0},{file:'tour-2',scene:1},{file:'tour-3',scene:2},{file:'tour-4',scene:3},
+ {file:'tour-1',scene:0},{file:'tour-2',scene:1,anchor:'pillar-scrape'},{file:'tour-3',scene:2},{file:'tour-4',scene:3},
  {file:'jamie',scene:3,jamie:true},
- {file:'tour-5',scene:4},{file:'tour-6',scene:5},{file:'tour-7',scene:6}
+ {file:'tour-5',scene:4},{file:'tour-6',scene:5,anchor:'engine'},{file:'tour-7',scene:6}
 ];
 const clips={};
 let token=0,touring=false,jBusy=false,lastScene=null,audioEl=null,audioB=null,hot=0,actx=null,analyser=null,waveRAF=0,waveOn=false;
@@ -1135,12 +1189,51 @@ function lineRanges(chars,lines){
   return ranges.map((r,i)=>r||filled[i]);
 }
 function activeLine(ranges,t){let idx=0;ranges.forEach((r,i)=>{if(r&&t+0.04>=r.start)idx=i;});return idx;}
+function placeCaption(){
+  const cc=$('#cc'),overlay=$('#demo-overlay');
+  if(!cc)return;
+  const h=Math.max(cc.offsetHeight||0,76);
+  const bandTop=innerHeight-28-h;
+  const cover=[...document.querySelectorAll('.f1')].some(el=>{
+    const r=el.getBoundingClientRect();
+    return r.width>8&&r.bottom>bandTop&&r.top<innerHeight&&r.left<innerWidth&&r.right>0;
+  });
+  const pin=!!detourLock||cover;
+  cc.classList.toggle('pin-top',pin);
+  if(overlay){
+    if(detourLock&&pin){
+      const band=Math.ceil(h+16);
+      const prev=overlay.style.getPropertyValue('--cap-h');
+      overlay.style.setProperty('--cap-h',band+'px');
+      overlay.classList.add('cap-top');
+      if(prev!==band+'px'&&phoneBoard()){
+        const stage=document.querySelector('.demo-stage');
+        if(stage&&stage.clientHeight>120){
+          const home=homeCamera();
+          const zoomed=fittedHome&&camPose.s>fittedHome+0.03;
+          if(!zoomed){applyCamera(home);fittedHome=home.s;}
+        }
+      }
+    }else if(!detourLock){
+      overlay.classList.remove('cap-top');
+      fittedHome=0;
+    }
+  }
+  if(!pin){cc.style.top='';return;}
+  let top=8;
+  if(!detourLock){
+    const header=document.querySelector('header');
+    if(header)top=Math.max(8,header.getBoundingClientRect().bottom+8);
+  }
+  cc.style.top=top+'px';
+}
 function renderCaption(words,time){
   const box=$('#cct');
-  if(!words||!words.length){box.textContent='';return;}
+  if(!words||!words.length){box.textContent='';placeCaption();return;}
   let idx=0;for(let i=0;i<words.length;i++)if(time+0.03>=words[i].start)idx=i;
   const size=9;let start=Math.max(0,idx-3);if(start+size>words.length)start=Math.max(0,words.length-size);
   box.innerHTML=words.slice(start,start+size).map((w,k)=>`<span class="w${start+k===idx?' on':''}">${esc(w.text)}</span>`).join(' ');
+  placeCaption();
 }
 function gone(res){return !res||res.status===204||res.headers.get('X-Audio-Missing')==='1'||!res.ok;}
 async function loadClip(name){
@@ -1174,8 +1267,8 @@ function preload(){
   return Promise.all(CLIP_FILES.map(async name=>{clips[name]=await loadClip(name);}));
 }
 const DETOURS=[
-  {id:'scrape',anchor:'pillar-scrape',clip:'tour-2',split:2.86,resume:5.10,beats:'audio/beats.json',audio:['tour-demo-1','tour-demo-2','tour-demo-3','tour-demo-4','tour-demo-5','tour-demo-6']},
-  {id:'video',anchor:'pillar-video',clip:'tour-3',split:6.14,resume:6.14,beats:'audio/beats-demo2.json',audio:['tour-demo2-1','tour-demo2-2','tour-demo2-3','tour-demo2-4','tour-demo2-5']}
+  {id:'scrape',anchor:'pillar-scrape',clip:'tour-2',split:3.36,resume:5.70,beats:'audio/beats.json',audio:['tour-demo-1','tour-demo-2','tour-demo-3','tour-demo-4','tour-demo-5','tour-demo-6']},
+  {id:'video',anchor:'pillar-video',clip:'tour-3',split:6.20,resume:6.20,beats:'audio/beats-demo2.json',audio:['tour-demo2-1','tour-demo2-2','tour-demo2-3','tour-demo2-4','tour-demo2-5']}
 ];
 function loadBeats(){
   return Promise.all(DETOURS.map(async d=>{
@@ -1253,13 +1346,24 @@ function playSegment(name,my,from,until,onFrame,nextName,nextAt){
   return new Promise(resolve=>{
     const clip=clips[name];
     if(!clip){resolve('missing');return;}
-    let settled=false;
-    const finish=why=>{if(settled)return;settled=true;resolve(why);};
+    let settled=false,el=null;
+    const finish=why=>{
+      if(settled)return;
+      settled=true;
+      const seek=why==='seek'?(window.__lastSeek||{trigger:'seek'}):null;
+      const row={t:+(performance.now()/1000).toFixed(2),ev:why==='seek'?'interrupt':'end',name,why,at:+((el&&el.currentTime)||0).toFixed(2)};
+      if(seek)row.trigger=seek.trigger;
+      (window.__clipLog=window.__clipLog||[]).push(row);
+      console.log('[clip]',row.ev,row.name,'why='+row.why,'at='+row.at,seek?('trigger='+seek.trigger):'');
+      resolve(why);
+    };
+    (window.__clipLog=window.__clipLog||[]).push({t:+(performance.now()/1000).toFixed(2),ev:'start',name,from:from||0});
+    console.log('[clip]','start',name,'from='+(from||0));
     (async()=>{
       try{
         ensureGraph();
         const pair=audios();
-        const el=pair[hot];
+        el=pair[hot];
         const nxt=pair[1-hot];
         syncRate();
         if(nextName&&clips[nextName])prime(nxt,nextName,nextAt||0);
@@ -1273,6 +1377,7 @@ function playSegment(name,my,from,until,onFrame,nextName,nextAt){
         const tick=()=>{
           if(settled)return;
           if(my!==token){try{el.pause();}catch(e){}finish('stopped');return;}
+          if(seekIndex!=null){try{el.pause();}catch(e){}finish('seek');return;}
           syncRate();
           if(userHold){if(!el.paused)el.pause();requestAnimationFrame(tick);return;}
           if(el.paused&&!el.ended){el.play().catch(()=>{});requestAnimationFrame(tick);return;}
@@ -1294,13 +1399,13 @@ function playSegment(name,my,from,until,onFrame,nextName,nextAt){
   });
 }
 const SCROLL_CUES={
-  'tour-2':[['locks onto','pillar-scrape'],['skip traces','f1'],['finds their email','f2'],['like on social','f5'],['postcard','f7'],['knock on','f8'],['friendly call','f9']],
-  'tour-3':[['video','pillar-video'],['swarm agents','swarm'],['green is','s-brain']],
-  'tour-5':[['month one','m1'],['month two','m2'],['month three','m3']],
-  'tour-6':[['one board','engine'],['fresh video','proof-video'],['a brain','engine']],
-  'tour-7':[['ten thousand','pay'],['weekly meeting','how-we-work'],['you own','how-we-work'],['day ninety','after90'],["that's the plan",'close']]
+  'tour-2':[['that agent','pillar-scrape'],['locks onto','pillar-scrape'],['skip traces','f1'],['finds their email','f2'],['their socials','f4'],['like on social','f5'],['short email','f6'],['postcard','f7'],['knock on','f8'],['friendly call','f9']],
+  'tour-3':[['swarm agents','swarm'],['green is','swarm']],
+  'tour-5':[['month one','m1'],['video is','m1'],['month two','m2'],['month three','m3']],
+  'tour-6':[['one board','engine'],['cold email','engine-email'],['intent ads','engine-intent'],['social listening','engine-social'],['inbound','engine-in'],['outbound','engine-out'],['website widget','engine-widget'],['fresh video','engine-video'],['a brain','engine-brain']],
+  'tour-7':[['ten thousand','pay'],['we meet','how-we-work'],['weekly scorecard','scorecard'],['you own','you-own'],['day ninety','after90'],["that's the plan",'close']]
 };
-let userHold=false,scrollAnim=0,scrollGen=0,activeCues=[],cueIdx=0,currentTarget=null,hintGone=false,detourLock=false,detourSaved=0;
+let userHold=false,scrollAnim=0,scrollGen=0,activeCues=[],cueIdx=0,currentTarget=null,hintGone=false,detourLock=false,detourSaved=0,seekIndex=null,userNav=false,tourIndex=0,userInputAt=0,lastInput=null,progDepth=0,easeOpen=false,seekTimer=0;
 function wordKey(w){return String(w||'').toLowerCase().replace(/[^a-z0-9']/g,'');}
 function cueTime(words,phrase){
   const parts=phrase.toLowerCase().split(/\s+/).map(wordKey).filter(Boolean);
@@ -1317,7 +1422,13 @@ function armCues(file,from){
   cueIdx=0;
 }
 function followCues(file,t){
-  while(cueIdx<activeCues.length&&t+0.08>=activeCues[cueIdx].t){scrollToId(activeCues[cueIdx].id);cueIdx++;}
+  if(userNav)return;
+  while(cueIdx<activeCues.length&&t+0.08>=activeCues[cueIdx].t){
+    const id=activeCues[cueIdx].id;
+    if(id!==currentTarget)scrollToId(id);
+    if(typeof showFlowStep==='function')showFlowStep(id);
+    cueIdx++;
+  }
 }
 function detourReady(d){return !!(d&&d._beats&&d._beats.length&&d.audio.every(n=>clips[n]));}
 function q(root,sel){try{return root?root.querySelector(sel):null;}catch(e){return null;}}
@@ -1330,10 +1441,34 @@ function prepFrame(){
   st.textContent='.demo-hot{outline:2px solid #FFD700 !important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,215,0,.25);}html{-webkit-text-size-adjust:100%}html.in-detour,html.in-detour body{overflow-anchor:none}html.in-detour .sub,html.in-detour .lede,html.in-detour p{font-size:15px}html.in-detour .muted,html.in-detour .steady,html.in-detour .kpi .l,html.in-detour .pack-vids small,html.in-detour .pack-vids b,html.in-detour .pack-links span,html.in-detour .stt,html.in-detour .cap,html.in-detour .addr,html.in-detour .std,html.in-detour .via,html.in-detour small{font-size:13px !important}html.in-detour a:hover,html.in-detour a:focus,html.in-detour a:focus-visible{outline:none !important;filter:none !important;box-shadow:none !important}html.in-detour .pack-vids{align-items:start}html.in-detour .pack-vids a{position:relative}html.in-detour .pack-vids img{width:100%;height:auto;display:block;object-fit:cover;background:#111;aspect-ratio:16/9}html.in-detour .pack-vids a.vert img{aspect-ratio:9/16}html.in-detour .playdot{position:absolute;z-index:2;left:50%;top:18%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#FFD700;pointer-events:none;opacity:1}html.in-detour .playdot:after{content:"";position:absolute;left:14px;top:11px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #14120a}';
   doc.head.appendChild(st);
 }
+const DESK_W=1440;
+const board={docW:1440,docH:900,dashH:900};
+function phoneBoard(){return (document.documentElement.clientWidth||window.innerWidth||1440)<900;}
+function stageSize(){
+  const stage=document.querySelector('.demo-stage');
+  return {w:Math.max(1,stage?stage.clientWidth:(document.documentElement.clientWidth||innerWidth)),h:Math.max(1,stage?stage.clientHeight:(document.documentElement.clientHeight||innerHeight))};
+}
+function mountDetour(){
+  const overlay=$('#demo-overlay'),frame=$('#demo-frame'),cam=$('#demo-camera');
+  if(!overlay||!frame)return;
+  overlay.hidden=false;
+  overlay.classList.toggle('phone-board',phoneBoard());
+  overlay.style.transition='none';
+  overlay.style.visibility='visible';
+  overlay.style.opacity='0';
+  overlay.style.pointerEvents='none';
+  overlay.style.transform='translate3d(-120vw,0,0)';
+  if(phoneBoard()){
+    frame.style.width=DESK_W+'px';
+    frame.style.height='900px';
+    if(cam){cam.style.width=DESK_W+'px';cam.style.height='900px';}
+  }
+  if(!frame.getAttribute('src'))frame.src='index.html?embed=1';
+}
 function lockViewport(frame){
   const doc=frame&&frame.contentDocument;
   if(!doc||!doc.head)return;
-  const w=Math.max(320,Math.round(frame.clientWidth||document.documentElement.clientWidth));
+  const w=phoneBoard()?DESK_W:Math.max(320,Math.round(frame.clientWidth||document.documentElement.clientWidth));
   let meta=doc.querySelector('meta[name="viewport"]');
   if(!meta){meta=doc.createElement('meta');meta.setAttribute('name','viewport');doc.head.prepend(meta);}
   const content='width='+w+', initial-scale=1, minimum-scale=1, viewport-fit=cover';
@@ -1344,6 +1479,7 @@ function frameReady(){
   if(framePromise)return framePromise;
   const frame=$('#demo-frame');
   if(!frame)return Promise.resolve();
+  mountDetour();
   framePromise=(async()=>{
     if(!frame.getAttribute('src'))frame.src='index.html?embed=1';
     await new Promise(res=>{
@@ -1356,7 +1492,7 @@ function frameReady(){
     prepFrame();
     const doc=frameDoc();
     if(doc){
-      if(frame.clientWidth<=430)doc.documentElement.classList.add('in-detour');
+      if(!phoneBoard()&&frame.clientWidth<=430)doc.documentElement.classList.add('in-detour');
       doc.querySelectorAll('.pack-vids a').forEach(a=>{
         if(a.querySelector('.playdot'))return;
         const d=doc.createElement('span');
@@ -1376,11 +1512,161 @@ function frameReady(){
       if(grid)void grid.offsetHeight;
     }
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    sizePhoneBoard();
+    window.__dashWarm=performance.now();
     frame.dataset.ready='1';
   })();
   return framePromise;
 }
 function easeInOutCubic(k){return k<0.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}
+let camPose={s:1,tx:0,ty:0},camToken=0,fittedHome=0;
+function clampPose(p){
+  const {w,h}=stageSize();
+  const docH=board.docH||900;
+  let tx=p.tx,ty=p.ty,s=p.s;
+  if(DESK_W*s<=w+0.5)tx=(w-DESK_W*s)/2;
+  else tx=Math.min(0,Math.max(w-DESK_W*s,tx));
+  if(docH*s<=h+0.5)ty=(h-docH*s)/2;
+  else ty=Math.min(0,Math.max(h-docH*s,ty));
+  return {s,tx,ty};
+}
+function homeCamera(){
+  const {w,h}=stageSize();
+  const dashH=Math.max(1,board.dashH||board.docH||900);
+  const fitW=w/DESK_W;
+  let s=fitW;
+  if(dashH*fitW>h-2)s=Math.min(fitW,h/dashH);
+  return clampPose({s,tx:(w-DESK_W*s)/2,ty:0});
+}
+function applyCamera(p){
+  const cam=$('#demo-camera');
+  if(!cam)return;
+  camPose=p;
+  cam.style.transform='translate3d('+p.tx.toFixed(2)+'px,'+p.ty.toFixed(2)+'px,0) scale('+p.s.toFixed(4)+')';
+}
+function sizePhoneBoard(){
+  const frame=$('#demo-frame'),cam=$('#demo-camera'),overlay=$('#demo-overlay');
+  if(!phoneBoard()){
+    if(frame){frame.style.width='';frame.style.height='';}
+    if(cam){cam.style.width='';cam.style.height='';cam.style.transform='none';}
+    if(overlay)overlay.classList.remove('phone-board');
+    camPose={s:1,tx:0,ty:0};
+    return;
+  }
+  if(overlay)overlay.classList.add('phone-board');
+  const doc=frameDoc();
+  if(!doc||!frame||!cam)return;
+  const sc=doc.scrollingElement||doc.documentElement;
+  sc.scrollTop=0;
+  const bottom=doc.querySelector('.bottom');
+  const dashH=bottom?(bottom.getBoundingClientRect().bottom+(sc.scrollTop||0)+36):(sc.scrollHeight||900);
+  const docH=Math.max(sc.scrollHeight||0,dashH,900);
+  frame.style.width=DESK_W+'px';
+  frame.style.height=docH+'px';
+  cam.style.width=DESK_W+'px';
+  cam.style.height=docH+'px';
+  board.docW=DESK_W;board.docH=docH;board.dashH=dashH;
+  applyCamera(homeCamera());
+}
+function animateCamera(to,dur){
+  const from={s:camPose.s,tx:camPose.tx,ty:camPose.ty};
+  const home=homeCamera();
+  const near=Math.abs(from.s-home.s)<0.012&&Math.abs(from.ty-home.ty)<8;
+  const mid={s:from.s+(home.s-from.s)*0.72,tx:from.tx+(home.tx-from.tx)*0.5,ty:from.ty+(home.ty-from.ty)*0.5};
+  const token=++camToken,t0=performance.now(),ms=dur||1500;
+  if(REDUCE){applyCamera(clampPose(to));return;}
+  const step=now=>{
+    if(token!==camToken||freezeFrame)return;
+    const k=Math.min(1,(now-t0)/ms);
+    let p;
+    if(near){
+      const e=easeInOutCubic(k);
+      p={s:from.s+(to.s-from.s)*e,tx:from.tx+(to.tx-from.tx)*e,ty:from.ty+(to.ty-from.ty)*e};
+    }else if(k<0.4){
+      const e=easeInOutCubic(k/0.4);
+      p={s:from.s+(mid.s-from.s)*e,tx:from.tx+(mid.tx-from.tx)*e,ty:from.ty+(mid.ty-from.ty)*e};
+    }else{
+      const e=easeInOutCubic((k-0.4)/0.6);
+      p={s:mid.s+(to.s-mid.s)*e,tx:mid.tx+(to.tx-mid.tx)*e,ty:mid.ty+(to.ty-mid.ty)*e};
+    }
+    applyCamera(clampPose(p));
+    if(k<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function rectDoc(el){
+  const r=el.getBoundingClientRect();
+  const sc=el.ownerDocument.scrollingElement||el.ownerDocument.documentElement;
+  return {x:r.left+(sc.scrollLeft||0),y:r.top+(sc.scrollTop||0),w:r.width,h:r.height};
+}
+function inkBox(el){
+  const doc=el.ownerDocument;
+  const sc=doc.scrollingElement||doc.documentElement;
+  try{
+    const range=doc.createRange();
+    range.selectNodeContents(el);
+    const r=range.getBoundingClientRect();
+    if(r.width>8&&r.height>4)return {x:r.left+(sc.scrollLeft||0),y:r.top+(sc.scrollTop||0),w:r.width,h:r.height};
+  }catch(e){}
+  return rectDoc(el);
+}
+function feedNameRect(doc){
+  const rows=[...doc.querySelectorAll('#feed .tx')].slice(0,5);
+  if(!rows.length){const f=doc.querySelector('#feed')||doc.querySelector('.feedcard');return f?rectDoc(f):null;}
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  rows.forEach(n=>{
+    const r=inkBox(n);
+    x0=Math.min(x0,r.x);y0=Math.min(y0,r.y);x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h);
+  });
+  const w=Math.max(80,x1-x0),h=Math.max(36,y1-y0);
+  return {x:x0-36,y:Math.max(0,y0-14),w:w+52,h:h+28};
+}
+function frameShot(rect,kind){
+  const {w,h}=stageSize();
+  const fit=homeCamera().s;
+  const pad=18;
+  const sFit=Math.min((w-pad*2)/Math.max(rect.w,8),(h-pad*2)/Math.max(rect.h,8));
+  const lo=kind==='tight'?2.5:1.3,hi=kind==='tight'?3:1.8,mul=kind==='tight'?2.7:1.55;
+  let s=Math.min(fit*hi,Math.max(fit*lo,fit*mul));
+  if(s>sFit)s=sFit;
+  if(s<fit*0.98)s=Math.min(fit,sFit);
+  const cx=rect.x+rect.w/2,cy=rect.y+rect.h/2;
+  return clampPose({s,tx:w/2-cx*s,ty:h/2-cy*s});
+}
+const CAMERA_CUES={
+  'tour-demo-2':[['scrape is live','.kpis','gentle'],['businesses found','#k_found','gentle'],['mailing addresses','#approval','gentle'],['fifty-five emails','#k_emails','gentle']],
+  'tour-demo-3':[['radius map','#map','gentle']],
+  'tour-demo-4':[['the pipeline','#pipe','gentle'],['live feed','#feed','tight']],
+  'tour-demo-5':[["today's caps",'#caps','gentle'],['cold email','#st6','gentle']],
+  'tour-demo2-1':[['the videos','#package','gentle']],
+  'tour-demo2-2':[['gray outline','.pack-links a:has(.pill.theirs)','gentle']],
+  'tour-demo2-3':[['this row','.pack-vids','gentle']],
+  'tour-demo2-4':[['the ads','.pack-vids a.vert','gentle']]
+};
+let camCues=[],camIdx=0;
+function armCamera(file){
+  window.__camFile=file;
+  if(!phoneBoard()){camCues=[];camIdx=0;return;}
+  const words=(clips[file]&&clips[file].words)||[];
+  camCues=(CAMERA_CUES[file]||[]).map(([phrase,sel,kind])=>({sel,kind,t:cueTime(words,phrase)})).filter(c=>c.t!=null).sort((a,b)=>a.t-b.t);
+  camIdx=0;
+}
+function moveCameraTo(sel,kind){
+  if(!phoneBoard())return;
+  const doc=frameDoc();
+  if(!doc)return;
+  let rect,el;
+  if(kind==='tight'){rect=feedNameRect(doc);el=doc.querySelector('#feed')||doc.querySelector('.feedcard');}
+  else{el=q(doc,sel);if(el)rect=rectDoc(el);}
+  if(!rect)return;
+  animateCamera(frameShot(rect,kind),kind==='tight'?1800:1500);
+  doc.querySelectorAll('.demo-hot').forEach(n=>n.classList.remove('demo-hot'));
+  if(el){el.classList.add('demo-hot');placeCursor(el,$('#demo-frame'));}
+}
+function followCamera(file,t){
+  if(!phoneBoard()||!detourLock)return;
+  while(camIdx<camCues.length&&t+0.15>=camCues[camIdx].t){const c=camCues[camIdx++];moveCameraTo(c.sel,c.kind);}
+}
 let frameZoom={scale:1,ox:0,oy:0};
 let freezeFrame=false;
 function applyFrameZoom(z){
@@ -1443,28 +1729,42 @@ function markDetour(on){
   if(on&&frame.clientWidth<=430)root.classList.add('in-detour');
   else root.classList.remove('in-detour');
 }
+function handoffOrigin(){
+  const btn=document.getElementById('open-dashboard');
+  const r=btn?btn.getBoundingClientRect():null;
+  let x=innerWidth*0.5,y=56;
+  if(r&&r.width>2&&r.bottom>8&&r.top<innerHeight-8&&r.left<innerWidth&&r.right>0){
+    x=r.left+r.width/2;y=r.top+r.height/2;
+  }
+  return {x:Math.max(16,Math.min(innerWidth-16,x)),y:Math.max(16,Math.min(innerHeight-16,y))};
+}
 function fadeOverlay(show){
   const overlay=$('#demo-overlay');
   if(!overlay)return Promise.resolve();
   window.__fadeLog=window.__fadeLog||[];
   window.__fadeLog.push({t:Date.now(),show:!!show});
+  const o=handoffOrigin();
   overlay.hidden=false;
+  overlay.style.transformOrigin=o.x+'px '+o.y+'px';
+  const ease='cubic-bezier(.2,.7,.2,1)';
   if(show){
     overlay.style.transition='none';
     overlay.style.visibility='visible';
-    overlay.style.opacity='0.01';
-    overlay.style.transform='scale(1.02)';
+    overlay.style.opacity='0';
+    overlay.style.transform='scale(.08)';
+    void overlay.offsetWidth;
     return new Promise(res=>{
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{
-        overlay.style.transition='opacity .4s ease, transform .4s ease';
+      requestAnimationFrame(()=>{
+        overlay.style.transition='opacity .6s '+ease+', transform .6s '+ease;
         overlay.style.opacity='1';
         overlay.style.transform='scale(1)';
-        setTimeout(res,420);
-      }));
+        setTimeout(res,640);
+      });
     });
   }
-  overlay.style.transition='opacity .4s ease';
+  overlay.style.transition='opacity .6s '+ease+', transform .6s '+ease;
   overlay.style.opacity='0';
+  overlay.style.transform='scale(.08)';
   return new Promise(res=>{
     let settled=false;
     const finish=()=>{
@@ -1475,12 +1775,13 @@ function fadeOverlay(show){
       setTimeout(()=>{
         overlay.style.visibility='hidden';
         overlay.hidden=true;
+        overlay.style.transform='translate3d(-120vw,0,0)';
         res();
-      },50);
+      },40);
     };
-    const onEnd=e=>{if(e.target===overlay&&e.propertyName==='opacity')finish();};
+    const onEnd=e=>{if(e.target===overlay&&(e.propertyName==='opacity'||e.propertyName==='transform'))finish();};
     overlay.addEventListener('transitionend',onEnd);
-    const backup=setTimeout(finish,500);
+    const backup=setTimeout(finish,720);
   });
 }
 function scrollInFrame(el,smooth){
@@ -1517,24 +1818,83 @@ function clearHot(){
   if(c)c.hidden=true;
   if(r)r.hidden=true;
 }
+function inkRects(doc){
+  const now=performance.now();
+  if(doc.__ink&&now-doc.__inkAt<400)return doc.__ink;
+  const sc=doc.scrollingElement||doc.documentElement;
+  const sx=sc.scrollLeft||0,sy=sc.scrollTop||0,out=[];
+  doc.querySelectorAll('h1,h2,h3,h4,h5,p,span,b,small,label,li,a,button,td,th,strong,em,figcaption').forEach(n=>{
+    if(!(n.innerText||n.textContent||'').trim())return;
+    const r=n.getBoundingClientRect();
+    if(r.width<3||r.height<3||r.height>96||r.width>760)return;
+    out.push({l:r.left+sx-3,t:r.top+sy-3,r:r.right+sx+3,b:r.bottom+sy+3});
+  });
+  doc.__ink=out;doc.__inkAt=now;
+  return out;
+}
+function circleHits(cx,cy,rad,rects){
+  for(let i=0;i<rects.length;i++){
+    const rc=rects[i];
+    const nx=Math.max(rc.l,Math.min(cx,rc.r)),ny=Math.max(rc.t,Math.min(cy,rc.b));
+    const dx=cx-nx,dy=cy-ny;
+    if(dx*dx+dy*dy<rad*rad)return true;
+  }
+  return false;
+}
+function gutterSpots(x,y,w,h){
+  const R=27,g=12,cx=x+w/2,cy=y+h/2;
+  const ring=[
+    [x+w+R+g,cy],[x-R-g,cy],[cx,y-R-g],[cx,y+h+R+g],
+    [x+w+R+g,y-R-g],[x-R-g,y-R-g],[x+w+R+g,y+h+R+g],[x-R-g,y+h+R+g],
+    [x+w+R+g+36,cy],[x-R-g-36,cy],[cx,y-R-g-36],[cx,y+h+R+g+36]
+  ];
+  return ring.map(p=>({x:p[0],y:p[1]}));
+}
+function hideCursor(){
+  const c=$('#demo-cursor'),ring=$('#demo-ring');
+  if(c)c.hidden=true;
+  if(ring)ring.hidden=true;
+}
 function placeCursor(el,frame){
   const c=$('#demo-cursor'),ring=$('#demo-ring');
   if(!el||!c||!ring)return;
   const er=el.getBoundingClientRect();
-  let x,y;
+  const R=27;
+  const doc=el.ownerDocument;
+  const texts=inkRects(doc);
+  if(phoneBoard()&&frame){
+    const sc=doc.scrollingElement||doc.documentElement;
+    const x0=er.left+(sc.scrollLeft||0),y0=er.top+(sc.scrollTop||0),w=er.width,h=er.height;
+    const docW=board.docW||DESK_W,docH=board.docH||900;
+    const spot=gutterSpots(x0,y0,w,h).find(p=>p.x-R>6&&p.x+R<docW-6&&p.y-R>6&&p.y+R<docH-6&&!circleHits(p.x,p.y,R,texts));
+    if(!spot){hideCursor();return;}
+    c.hidden=false;ring.hidden=false;
+    c.style.left=spot.x+'px';c.style.top=spot.y+'px';
+    ring.style.left=(spot.x-R)+'px';ring.style.top=(spot.y-R)+'px';
+    return;
+  }
+  let left,top,bw,bh,viewL,viewT,viewR,viewB,mapped;
   if(frame){
     const box=frame.getBoundingClientRect();
     const sx=frame.clientWidth?box.width/frame.clientWidth:1;
     const sy=frame.clientHeight?box.height/frame.clientHeight:1;
-    x=box.left+er.left*sx+Math.min(Math.max(er.width*sx*0.28,12),140);
-    y=box.top+er.top*sy+Math.min(Math.max(er.height*sy*0.35,10),90);
+    left=box.left+er.left*sx;top=box.top+er.top*sy;bw=er.width*sx;bh=er.height*sy;
+    viewL=box.left;viewT=box.top;viewR=box.right;viewB=box.bottom;
+    const sc=doc.scrollingElement||doc.documentElement;
+    const ox=(sc.scrollLeft||0),oy=(sc.scrollTop||0);
+    mapped=texts.map(rc=>({l:box.left+(rc.l-ox)*sx,t:box.top+(rc.t-oy)*sy,r:box.left+(rc.r-ox)*sx,b:box.top+(rc.b-oy)*sy}));
   }else{
-    x=er.left+Math.min(Math.max(er.width*0.28,12),140);
-    y=er.top+Math.min(Math.max(er.height*0.35,10),90);
+    left=er.left;top=er.top;bw=er.width;bh=er.height;
+    viewL=0;viewT=0;viewR=innerWidth;viewB=innerHeight;
+    const sc=doc.scrollingElement||doc.documentElement;
+    const ox=(sc.scrollLeft||0),oy=(sc.scrollTop||0);
+    mapped=texts.map(rc=>({l:rc.l-ox,t:rc.t-oy,r:rc.r-ox,b:rc.b-oy}));
   }
+  const spot=gutterSpots(left,top,bw,bh).find(p=>p.x-R>=viewL+4&&p.x+R<=viewR-4&&p.y-R>=viewT+4&&p.y+R<=viewB-4&&!circleHits(p.x,p.y,R,mapped));
+  if(!spot){hideCursor();return;}
   c.hidden=false;ring.hidden=false;
-  c.style.left=x+'px';c.style.top=y+'px';
-  ring.style.left=(x-27)+'px';ring.style.top=(y-27)+'px';
+  c.style.left=spot.x+'px';c.style.top=spot.y+'px';
+  ring.style.left=(spot.x-R)+'px';ring.style.top=(spot.y-R)+'px';
 }
 function beatOnPlan(primary){
   const doc=frameDoc();
@@ -1551,6 +1911,19 @@ async function showBeat(sels,smooth){
     const el=q(document,primary);
     if(el)placeCursor(el,null);
     return {where:'plan',opened:false,el,zoom:1};
+  }
+  if(phoneBoard()){
+    const doc=frameDoc();
+    if(doc){
+      const sc=doc.scrollingElement||doc.documentElement;
+      if(sc.scrollTop)sc.scrollTop=0;
+      doc.querySelectorAll('.demo-hot').forEach(n=>n.classList.remove('demo-hot'));
+      sels.forEach(sel=>{const n=q(doc,sel);if(n)n.classList.add('demo-hot');});
+    }
+    const el=q(doc,primary);
+    if(el)placeCursor(el,$('#demo-frame'));
+    if(smooth&&!(CAMERA_CUES[window.__camFile]||[]).length)moveCameraTo(primary,'gentle');
+    return {where:'page',opened:true,el,zoom:camPose.s};
   }
   markDetour(true);
   if(doc)doc.querySelectorAll('.demo-hot').forEach(n=>n.classList.remove('demo-hot'));
@@ -1592,6 +1965,7 @@ function endOverlay(){
   const overlay=$('#demo-overlay');
   if(overlay){overlay.style.opacity='0';overlay.style.visibility='hidden';overlay.hidden=true;}
   detourLock=false;
+  placeCaption();
 }
 function restorePlan(y){
   scrollGen++;
@@ -1603,13 +1977,16 @@ function restorePlan(y){
 async function runDetour(d,my){
   if(!detourReady(d)||my!==token)return false;
   detourLock=true;
+  placeCaption();
   if(d.anchor)jumpToId(d.anchor);
   const saved=window.scrollY;
   detourSaved=saved;
   window.__detourLog=window.__detourLog||[];
   window.__detour={id:d.id,phase:'open',savedY:saved};
   window.__detourLog.push({id:d.id,phase:'open',savedY:saved,y:saved});
+  const wait0=performance.now();
   await frameReady();
+  window.__detourWait=Math.round(performance.now()-wait0);
   if(my!==token){endOverlay();return false;}
   const beats=d._beats||[];
   let shown=false;
@@ -1618,24 +1995,29 @@ async function runDetour(d,my){
     const beat=beats.find(b=>b.file===name)||{};
     const sels=[beat.selector].concat(beat.also||[]).filter(Boolean);
     const onPlan=sels[0]&&beatOnPlan(sels[0]);
+    if(seekIndex!=null){endOverlay();return false;}
     if(onPlan&&shown){
       clearHot();
       restorePlan(saved);
-      await fadeOutDetour();
+      fadeOutDetour();
       shown=false;
       if(my!==token){endOverlay();return false;}
     }
     let opened=false,zoom=1;
     if(sels.length&&!onPlan&&!shown){
+      window.__camFile=name;
+      armCamera(name);
+      if(phoneBoard())applyCamera(homeCamera());
       const placed=await showBeat(sels,false);
       zoom=placed.zoom||1;
-      const c=$('#demo-cursor'),r=$('#demo-ring');
-      if(c)c.hidden=true;if(r)r.hidden=true;
-      await fadeOverlay(true);
+      fadeOverlay(true);
+      window.__fadeAt=performance.now();
       if(placed&&placed.el)placeCursor(placed.el,$('#demo-frame'));
       shown=true;opened=true;
-      if(my!==token){endOverlay();return false;}
+      if(my!==token||seekIndex!=null){endOverlay();return false;}
     }else if(sels.length){
+      window.__camFile=name;
+      armCamera(name);
       const vis=shown&&!onPlan;
       const placed=await showBeat(sels,vis);
       zoom=placed.zoom||1;
@@ -1645,16 +2027,17 @@ async function runDetour(d,my){
     window.__detourLog.push({id:d.id,phase:'beat',selector:beat.selector,selectors:sels,where:onPlan?'plan':'page',opened,savedY:saved,zoom});
     const next=d.audio[i+1]||d.clip;
     const nextAt=d.audio[i+1]?0:d.resume;
-    await playSegment(name,my,0,Infinity,(t)=>{
+    const why=await playSegment(name,my,0,Infinity,(t)=>{
+      followCamera(name,t);
       const clip=clips[name];
       if(clip&&clip.words.length)renderCaption(clip.words,t);
     },next,nextAt);
-    if(my!==token){endOverlay();return false;}
+    if(my!==token||why==='seek'||seekIndex!=null){endOverlay();return false;}
   }
   if(shown){
     clearHot();
     restorePlan(saved);
-    await fadeOutDetour();
+    fadeOutDetour();
   }
   restorePlan(saved);
   window.__detour={id:d.id,phase:'back',savedY:saved,returnY:window.scrollY};
@@ -1671,19 +2054,42 @@ function hideExplore(){
   if(card)card.hidden=true;
 }
 function isIOS(){const ua=navigator.userAgent||'';return /iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function beginProg(){progDepth++;}
+function endProg(){progDepth=Math.max(0,progDepth-1);}
+let easeBehavior=null;
+function closeEase(){
+  if(easeBehavior!=null){document.documentElement.style.scrollBehavior=easeBehavior;easeBehavior=null;}
+  if(!easeOpen)return;
+  easeOpen=false;
+  endProg();
+}
+function scrollInstant(y){
+  const root=document.documentElement;
+  const prev=root.style.scrollBehavior;
+  root.style.scrollBehavior='auto';
+  beginProg();
+  try{window.scrollTo({top:y,left:0,behavior:'auto'});}
+  finally{endProg();root.style.scrollBehavior=prev;}
+}
 function easeTo(y){
   cancelAnimationFrame(scrollAnim);
+  closeEase();
   const gen=scrollGen;
   const start=window.scrollY,dist=y-start;
-  if(Math.abs(dist)<3){window.scrollTo(0,y);return;}
-  if(REDUCE){window.scrollTo(0,y);return;}
+  if(Math.abs(dist)<3||REDUCE){scrollInstant(y);return;}
+  const root=document.documentElement;
+  easeBehavior=root.style.scrollBehavior;
+  root.style.scrollBehavior='auto';
+  beginProg();
+  easeOpen=true;
   const dur=Math.min(850,Math.max(280,Math.abs(dist)*0.4));
   const t0=performance.now();
   const step=now=>{
-    if(userHold||gen!==scrollGen)return;
+    if(userHold||gen!==scrollGen||!easeOpen){closeEase();return;}
     const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
-    window.scrollTo(0,start+dist*e);
+    window.scrollTo({top:start+dist*e,left:0,behavior:'auto'});
     if(k<1)scrollAnim=requestAnimationFrame(step);
+    else closeEase();
   };
   scrollAnim=requestAnimationFrame(step);
 }
@@ -1699,11 +2105,7 @@ function scrollToId(id){
     const header=document.querySelector('header');
     const off=(header?header.offsetHeight:64)+16;
     const y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-off);
-    if(isIOS()){easeTo(y);return;}
-    const before=window.scrollY;
-    if(REDUCE){window.scrollTo(0,y);return;}
-    window.scrollTo({top:y,behavior:'smooth'});
-    setTimeout(()=>{if(userHold||gen!==scrollGen)return;if(Math.abs(window.scrollY-before)<2&&Math.abs(y-before)>24)easeTo(y);},90);
+    easeTo(y);
   });
 }
 function placePills(){
@@ -1733,13 +2135,17 @@ function resumeTour(){
   const el=audios()[hot];
   if(el&&el.paused&&!el.ended)el.play().catch(()=>{});
 }
-function focusScene(id){
+function focusScene(id,scroll,anchor){
   const s=document.getElementById(id);
   document.querySelectorAll('.scene').forEach(x=>x.classList.remove('lit'));
   if(!s)return;
   s.classList.add('scene','lit');
   lastScene=id;
-  scrollToId(id);
+  window.__scene=id;
+  if(scroll!==false){
+    scrollToId(anchor||id);
+    if(anchor)showFlowStep(anchor);
+  }
 }
 function setProgress(i,frac){const n=CLIP_ORDER.length;$('#ccb').style.width=((i+Math.max(0,Math.min(1,frac||0)))/n*100)+'%';}
 function jamieLines(){return [...document.querySelectorAll('#jscript p')];}
@@ -1789,7 +2195,9 @@ function jumpToId(id){
   const sc=document.scrollingElement||document.documentElement;
   sc.style.scrollBehavior='auto';
   const y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-off);
+  beginProg();
   sc.scrollTop=y;
+  endProg();
   return window.scrollY;
 }
 function landThanks(){jumpToId('thanks');}
@@ -1797,6 +2205,7 @@ function stopAll(){
   token++;
   touring=false;jBusy=false;userHold=false;lastScene=null;currentTarget=null;
   cancelAnimationFrame(scrollAnim);
+  closeEase();
   if(detourLock)endOverlay();
   audios().forEach(a=>{try{a.pause();}catch(e){}});
   stopWave();clearLines();
@@ -1834,7 +2243,7 @@ async function tour(){
       while(my===token&&userHold)await wait(120,my);
       return;
     }
-    await playSegment(file,my,from||0,until,(t,d)=>{
+    return await playSegment(file,my,from||0,until,(t,d)=>{
       if(!userHold)followCues(file,t);
       const dur=d&&isFinite(d)&&d>0?d:(clip.words.length?clip.words[clip.words.length-1].end:1);
       if(clip.words.length)renderCaption(clip.words,t);
@@ -1842,32 +2251,47 @@ async function tour(){
       setProgress(i,Math.max(0,Math.min(1,(t-(from||0))/span)));
     },nextName,nextAt||0);
   }
+  function takeSeek(){
+    if(seekIndex==null)return null;
+    if(detourLock)endOverlay();
+    userNav=true;
+    return seekIndex-1;
+  }
   for(let i=0;i<CLIP_ORDER.length;i++){
+    if(seekIndex!=null){i=seekIndex;seekIndex=null;}
     if(my!==token)return;
+    tourIndex=i;
+    window.__playing=CLIP_ORDER[i].file;
     const step=CLIP_ORDER[i];
     const [id,k,txt]=TOUR[step.scene];
-    focusScene(id);
+    focusScene(id,!userNav,step.anchor);
     $('#cck').textContent=(step.scene+1)+' / '+TOUR.length+' · '+(step.jamie?'JAMIE':k);
+    let why='ended';
     if(step.jamie){
       await runJamie(my,true,i);
     }else if(!clips[step.file]){
       $('#cct').textContent=txt;
-      await playRange(step.file,i,0,Infinity,upcoming(i),0);
+      why=await playRange(step.file,i,0,Infinity,upcoming(i),0);
     }else{
       const det=DETOURS.find(d=>d.clip===step.file&&detourReady(d));
       if(det){
-        await playRange(step.file,i,0,det.split,det.audio[0],0);
+        why=await playRange(step.file,i,0,det.split,det.audio[0],0);
+        {const j=takeSeek();if(j!=null){i=j;continue;}}
         if(my!==token)return;
         await runDetour(det,my);
+        {const j=takeSeek();if(j!=null){i=j;continue;}}
         if(my!==token)return;
-        await playRange(step.file,i,det.resume,Infinity,upcoming(i),0);
+        why=await playRange(step.file,i,det.resume,Infinity,upcoming(i),0);
       }else{
-        await playRange(step.file,i,0,Infinity,upcoming(i),0);
+        why=await playRange(step.file,i,0,Infinity,upcoming(i),0);
       }
     }
+    {const j=takeSeek();if(j!=null){i=j;continue;}}
     if(my!==token)return;
+    userNav=false;
     setProgress(i,1);
     await wait(REDUCE?40:160,my);
+    {const j=takeSeek();if(j!=null){i=j;continue;}}
   }
   if(my!==token)return;
   if(!userHold)landThanks();
@@ -1883,6 +2307,7 @@ async function tour(){
   showExplore();
 }
 $('#play').onclick=()=>{
+  frameReady();
   if(touring){stopAll();return;}
   hideExplore();
   try{ensureGraph();}catch(e){}
@@ -1901,22 +2326,97 @@ $('#explore-replay').onclick=()=>{hideExplore();$('#play').click();};
 $('#explore').addEventListener('click',e=>{if(e.target.id==='explore')hideExplore();});
 $('#resume-tour').onclick=e=>{e.stopPropagation();resumeTour();};
 $('#swipe-hint').onclick=()=>{hideHint();window.scrollTo({top:Math.min(document.body.scrollHeight,window.scrollY+innerHeight*0.85),behavior:REDUCE?'auto':'smooth'});};
+const SCENE_IDS=['s-hero','s-one','s-brain','s-jamie','s-90','deliverable','proposal'];
+function visibleSceneIndex(){
+  const header=document.querySelector('header');
+  const edge=(header?header.offsetHeight:64)+12;
+  let best=0,score=-1;
+  SCENE_IDS.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    const r=el.getBoundingClientRect();
+    const vis=Math.min(r.bottom,innerHeight)-Math.max(r.top,edge);
+    if(vis>score){score=vis;best=i;}
+  });
+  return best;
+}
+function clipIndexForScene(sceneIdx){
+  for(let i=0;i<CLIP_ORDER.length;i++){
+    if(CLIP_ORDER[i].scene===sceneIdx&&!CLIP_ORDER[i].jamie)return i;
+  }
+  return -1;
+}
+function userScrollRecent(){return userInputAt>0&&performance.now()-userInputAt<800;}
+function markUserInput(e){
+  if(e&&e.target&&e.target.closest&&e.target.closest('#play,.player,#jplay,#resume-tour,#swipe-hint'))return;
+  if(e&&e.type==='wheel'&&progDepth>0)return;
+  if(e&&e.type==='touchstart')return;
+  const t=e&&e.target;
+  lastInput={type:e?e.type:'input',tgt:String(t?(t.id||t.className||t.nodeName):'').slice(0,40)};
+  userInputAt=performance.now();
+  scrollGen++;
+  cancelAnimationFrame(scrollAnim);
+  closeEase();
+}
+function queueUserSeek(){
+  if(!touring||detourLock||!userScrollRecent()||progDepth>0)return;
+  const sceneIdx=visibleSceneIndex();
+  const playing=CLIP_ORDER[tourIndex];
+  const id=SCENE_IDS[sceneIdx];
+  const trigger=(lastInput&&lastInput.type)||'input';
+  if(!playing||playing.scene===sceneIdx){
+    if(id)focusScene(id,false);
+    window.__sync={scene:id,file:playing&&playing.file,same:true,trigger};
+    return;
+  }
+  const clipAt=clipIndexForScene(sceneIdx);
+  if(clipAt<0||clipAt===tourIndex)return;
+  userNav=true;
+  window.__lastSeek={trigger,tgt:lastInput&&lastInput.tgt,age:+((performance.now()-userInputAt)/1000).toFixed(2)};
+  window.__sync={scene:id,file:CLIP_ORDER[clipAt].file,same:false,fade:true,trigger};
+  const row={t:+(performance.now()/1000).toFixed(2),ev:'seek',trigger,tgt:window.__lastSeek.tgt,from:playing.file,to:CLIP_ORDER[clipAt].file,scene:id};
+  (window.__clipLog=window.__clipLog||[]).push(row);
+  console.log('[clip]','seek','trigger='+trigger,'to='+row.to,'scene='+id);
+  const el=audios()[hot];
+  if(!el){seekIndex=clipAt;return;}
+  const startVol=el.volume==null?1:el.volume;
+  const t0=performance.now();
+  const fade=()=>{
+    const k=Math.min(1,(performance.now()-t0)/200);
+    el.volume=startVol*(1-k);
+    if(k<1){requestAnimationFrame(fade);return;}
+    try{el.pause();}catch(e){}
+    el.volume=startVol;
+    seekIndex=clipAt;
+  };
+  requestAnimationFrame(fade);
+}
 let touchY=null;
 addEventListener('touchstart',e=>{if(e.touches[0])touchY=e.touches[0].clientY;},{passive:true});
 addEventListener('touchmove',e=>{
   if(!e.touches[0]||touchY==null)return;
-  const dy=Math.abs(e.touches[0].clientY-touchY);
-  if(dy<14)return;
+  if(Math.abs(e.touches[0].clientY-touchY)<14)return;
   hideHint();
   if(e.target.closest&&e.target.closest('#resume-tour,#swipe-hint,.player,#jplay,#proof-video,.proofg-lb,video'))return;
-  if(touring)holdTour();
+  if(touring)markUserInput(e);
 },{passive:true});
 addEventListener('wheel',e=>{
   if(Math.abs(e.deltaY)<4)return;
   hideHint();
-  if(touring)holdTour();
+  if(touring)markUserInput(e);
 },{passive:true});
-addEventListener('scroll',()=>{placePills();if(!touring&&window.scrollY>48)hideHint();},{passive:true});
+addEventListener('keydown',e=>{
+  if(!touring)return;
+  if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key)<0)return;
+  markUserInput(e);
+},{passive:true});
+addEventListener('scroll',()=>{
+  placePills();
+  if(!touring&&window.scrollY>48)hideHint();
+  if(!touring||progDepth>0||!userScrollRecent())return;
+  clearTimeout(seekTimer);
+  seekTimer=setTimeout(queueUserSeek,160);
+},{passive:true});
 $('#jplay').onclick=()=>{
   if(jBusy||touring){stopAll();return;}
   try{ensureGraph();}catch(e){}

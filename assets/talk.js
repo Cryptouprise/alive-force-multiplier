@@ -303,7 +303,17 @@ function mount() {
   TalkShared.startTour = startTourFromAgent;
   startOrb();
   window.addEventListener("resize", () => { fitCard(); placeDock(); });
-  window.addEventListener("scroll", () => placeDock(), { passive: true });
+  let scrollFade = 0;
+  window.addEventListener("scroll", () => {
+    const dock = document.getElementById("talk-dock");
+    if (dock && !dock.hidden && !dock.classList.contains("is-parked")) dock.classList.add("is-scrolling");
+    clearTimeout(scrollFade);
+    scrollFade = setTimeout(() => {
+      const el = document.getElementById("talk-dock");
+      if (el) el.classList.remove("is-scrolling");
+    }, 180);
+    placeDock();
+  }, { passive: true });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     const fs = document.getElementById("talk-fullscreen");
@@ -1001,10 +1011,11 @@ function overlaps(a, b) {
 }
 
 function floatRect() {
-  const size = 120;
-  const right = window.innerWidth - 10;
-  const bottom = window.innerHeight - 10;
-  return { left: right - size, right: right, top: bottom - size - 18, bottom: bottom, width: size, height: size + 18 };
+  const size = 84;
+  const hang = 28;
+  const right = window.innerWidth + hang;
+  const bottom = window.innerHeight - 2;
+  return { left: right - size, right: right, top: bottom - size - 16, bottom: bottom, width: size, height: size + 16 };
 }
 
 function placeDock() {

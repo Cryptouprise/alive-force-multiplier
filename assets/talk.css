@@ -7,8 +7,11 @@
 .talk-dock {
   position: fixed;
   z-index: 80;
-  right: max(10px, env(safe-area-inset-right));
-  bottom: calc(10px + env(safe-area-inset-bottom));
+  right: calc(-28px + env(safe-area-inset-right));
+  bottom: calc(2px + env(safe-area-inset-bottom));
+  align-items: flex-end;
+  opacity: 1;
+  transition: opacity 0.28s ease;
   width: auto;
   height: auto;
   margin: 0;
@@ -20,7 +23,6 @@
   touch-action: manipulation;
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 2px;
 }
 .talk-dock-orb,
@@ -28,7 +30,8 @@
   position: relative;
   animation: talk-dock-pulse 3.2s ease-in-out infinite;
 }
-.talk-dock-orb { width: 120px; height: 120px; }
+.talk-dock-orb { width: 84px; height: 84px; }
+.talk-dock.is-scrolling { opacity: 0.35; }
 .talk-hero-orb { width: min(300px, 86vw); height: min(300px, 86vw); }
 .talk-dock.is-shrunk .talk-dock-orb { width: 72px; height: 72px; }
 .talk-dock.is-away,
@@ -59,6 +62,7 @@
   text-shadow: 0 2px 10px #000;
   line-height: 1;
 }
+.talk-dock-label { font-size: 11px; max-width: 84px; text-align: right; }
 .talk-dock.is-shrunk .talk-dock-label { font-size: 11px; }
 .talk-hero {
   display: flex;

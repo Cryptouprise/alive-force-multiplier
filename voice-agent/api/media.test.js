@@ -71,7 +71,8 @@ test("fullscreen controls and the big launcher orb", () => {
   assert.match(talk, /talk-hero/);
   assert.match(talk, /is-parked/);
   assert.match(talk, /Exit full screen/);
-  assert.match(css, /width:\s*120px/);
+  assert.match(css, /width:\s*84px/);
+  assert.match(css, /opacity:\s*0\.35/);
   assert.match(css, /min\(300px, 86vw\)/);
   assert.match(css, /min-height:\s*44px/);
   assert.match(css, /safe-area-inset-bottom/);

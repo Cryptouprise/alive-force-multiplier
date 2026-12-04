@@ -11,7 +11,7 @@
   font-family: Geist, system-ui, sans-serif;
   overflow: hidden;
 }
-.talk-log {
+.talk-chat .talk-log {
   flex: 1 1 auto;
   min-height: 0;
   overflow-x: hidden;
@@ -22,14 +22,14 @@
   gap: 8px;
   padding: 12px 12px 8px;
 }
-.talk-empty {
+.talk-chat .talk-empty {
   margin: auto 8px;
   color: #8a929c;
   font-size: 14px;
   line-height: 1.45;
   text-align: center;
 }
-.talk-row {
+.talk-chat .talk-row {
   max-width: min(92%, 520px);
   border-radius: 14px;
   padding: 10px 12px;
@@ -39,17 +39,17 @@
   overflow-wrap: anywhere;
   word-break: break-word;
 }
-.talk-row.user {
+.talk-chat .talk-row.user {
   align-self: flex-end;
   background: #14171b;
   border: 1px solid rgba(255, 215, 0, .5);
 }
-.talk-row.assistant {
+.talk-chat .talk-row.assistant {
   align-self: flex-start;
   background: #0f1114;
   border: 1px solid rgba(61, 220, 132, .4);
 }
-.talk-row.error {
+.talk-chat .talk-row.error {
   align-self: stretch;
   max-width: none;
   color: #FFD700;
@@ -57,7 +57,7 @@
   border: 1px solid rgba(255, 215, 0, .35);
   text-align: center;
 }
-.talk-row img, .talk-shot img {
+.talk-chat .talk-row img, .talk-chat .talk-chat .talk-shot img {
   display: block;
   max-width: 100%;
   height: auto;
@@ -66,13 +66,13 @@
   margin-top: 8px;
   object-fit: cover;
 }
-.talk-tool {
+.talk-chat .talk-tool {
   align-self: center;
   color: #FFD700;
   font-size: 12px;
   letter-spacing: .2px;
 }
-.talk-compose {
+.talk-chat .talk-compose {
   position: sticky;
   bottom: 0;
   z-index: 2;
@@ -85,18 +85,18 @@
   border-top: 1px solid #22262c;
   max-width: 100%;
 }
-.talk-shots {
+.talk-chat .talk-shots {
   display: flex;
   gap: 8px;
   width: 100%;
   overflow: hidden;
 }
-.talk-shot {
+.talk-chat .talk-shot {
   position: relative;
   flex: 0 0 auto;
 }
 .talk-shot img { margin: 0; width: 64px; height: 64px; object-fit: cover; border: 1px solid rgba(255, 215, 0, .4); }
-.talk-shot button {
+.talk-chat .talk-shot button {
   position: absolute;
   top: -6px;
   right: -6px;
@@ -110,7 +110,7 @@
   line-height: 20px;
   padding: 0;
 }
-.talk-input {
+.talk-chat .talk-input {
   flex: 1 1 120px;
   min-width: 0;
   max-width: 100%;
@@ -124,8 +124,8 @@
   max-height: 120px;
   field-sizing: content;
 }
-.talk-input:focus { outline: 1px solid rgba(255, 215, 0, .7); }
-.talk-icon, .talk-send {
+.talk-chat .talk-input:focus { outline: 1px solid rgba(255, 215, 0, .7); }
+.talk-chat .talk-icon, .talk-chat .talk-send {
   flex: 0 0 auto;
   height: 42px;
   border-radius: 12px;
@@ -133,22 +133,22 @@
   font-weight: 700;
   cursor: pointer;
 }
-.talk-icon {
+.talk-chat .talk-icon {
   width: 42px;
   background: transparent;
   color: #FFD700;
   border: 1px solid rgba(255, 215, 0, .5);
   font-size: 18px;
 }
-.talk-send {
+.talk-chat .talk-send {
   background: #FFD700;
   color: #111;
   border: 0;
   padding: 0 14px;
   font-size: 14px;
 }
-.talk-send:disabled, .talk-icon:disabled { opacity: .45; cursor: default; }
-.talk-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.talk-chat .talk-send:disabled, .talk-chat .talk-icon:disabled { opacity: .45; cursor: default; }
+.talk-chat .talk-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 .talk-glow {
   scroll-margin-top: 96px;

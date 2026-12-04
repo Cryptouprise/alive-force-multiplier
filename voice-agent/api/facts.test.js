@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const facts = readFileSync(join(root, "agent/facts.md"), "utf8");
+const talk = readFileSync(join(root, "assets/talk.js"), "utf8");
+const chat = readFileSync(join(root, "assets/talk-chat.js"), "utf8");
 
 test("facts keep the firm price and the smaller job as a different offer", () => {
   assert.match(facts, /\$10,000, then \$10,000, then \$5,000/);
@@ -29,4 +31,17 @@ test("facts include the scale proof and forbid the private lines", () => {
   assert.match(facts, /Never say that Chase's goal is to lock in 3 months of income/);
   assert.match(facts, /\$1,000 a month just for ad management/);
   assert.equal(facts.includes("2 million"), false);
+});
+
+test("the page points at the tunnel and sends the persona with every chat call", () => {
+  assert.match(talk, /const API_BASE = "https:\/\/disks-poll-sir-celebration\.trycloudflare\.com"/);
+  assert.match(talk, /data\.value/);
+  assert.match(talk, /client_secret\.value/);
+  assert.match(talk, /data\.token/);
+  assert.match(talk, /TalkShared\.systemPrompt \|\| RULES_IF_FACTS_MISSING/);
+  assert.match(talk, /image\/jpeg/);
+  assert.match(chat, /shared\.systemPrompt/);
+  assert.match(chat, /type: "image_url"/);
+  assert.match(chat, /The agent is offline/);
+  assert.match(chat, /chase@myinfinite\.ai/);
 });

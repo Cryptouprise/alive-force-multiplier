@@ -2,7 +2,7 @@
    Standalone: if TalkShared is missing, a stub is created so tools and chat still run. */
 (function () {
   const TOOL_NAMES = ["show_section", "play_video", "open_page", "list_items"];
-  const OFFLINE = "Chat is coming online soon, text Chase instead";
+  const OFFLINE = "The agent is offline. Text Chase at chase@myinfinite.ai.";
   const scriptSrc = document.currentScript && document.currentScript.src;
 
   let kb = null;
@@ -571,7 +571,11 @@
   ensureShared();
   attach();
   loadKb();
+  function remount() {
+    if (window.TalkShared && typeof window.TalkShared.remountChat === "function") window.TalkShared.remountChat();
+  }
+  remount();
   setTimeout(attach, 0);
-  setTimeout(attach, 400);
-  document.addEventListener("DOMContentLoaded", attach);
+  setTimeout(function () { attach(); remount(); }, 400);
+  document.addEventListener("DOMContentLoaded", function () { attach(); remount(); });
 })();

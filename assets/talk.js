@@ -4,7 +4,7 @@
    Leave it empty until that project is live. Voice uses API_BASE + "/api/token".
    Chat mode is mounted by assets/talk-chat.js into #talk-chat-pane. */
 (function () {
-const API_BASE = "";
+const API_BASE = "https://disks-poll-sir-celebration.trycloudflare.com";
 const TOKEN_ENDPOINT = API_BASE ? API_BASE.replace(/\/$/, "") + "/api/token" : "";
 const CHAT_ENDPOINT = API_BASE ? API_BASE.replace(/\/$/, "") + "/api/chat" : "";
 
@@ -71,7 +71,7 @@ function buildSystemPrompt(facts, kb) {
   ].join("\n\n");
 }
 
-const FALLBACK_TEXT = "Voice agent coming online soon, text Chase instead";
+const FALLBACK_TEXT = "The agent is offline. Text Chase at chase@myinfinite.ai.";
 const MIC_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11a6 6 0 0 0 12 0"></path><path d="M12 17v4"></path><path d="M8 21h8"></path></svg>';
 
 const params = new URLSearchParams(location.search);
@@ -118,6 +118,7 @@ function endpointReady() {
 }
 
 function mount() {
+  if (!TalkShared.systemPrompt) TalkShared.systemPrompt = buildSystemPrompt("", null);
   let root = document.getElementById("talk");
   if (!root) {
     root = document.createElement("div");
@@ -251,11 +252,14 @@ function setFallback() {
   state.ended = false;
   state.mode = "fallback";
   const btn = $("#talk-dock");
-  if (!btn) return;
-  closeSheet();
-  btn.classList.add("is-fallback");
-  btn.hidden = false;
-  btn.setAttribute("aria-label", FALLBACK_TEXT);
+  if (btn) {
+    btn.classList.add("is-fallback");
+    btn.hidden = false;
+    btn.setAttribute("aria-label", FALLBACK_TEXT);
+  }
+  setStatus(FALLBACK_TEXT);
+  const end = $("#talk-end");
+  if (end) end.textContent = "Close";
 }
 
 function setStatus(text) {
@@ -469,7 +473,7 @@ async function sendFrame() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         messages: [
-          { role: "system", content: "Describe this camera frame in one or two plain sentences for a voice agent that cannot see. No preamble." },
+          { role: "system", content: (TalkShared.systemPrompt || RULES_IF_FACTS_MISSING) + "\n\nDescribe the attached camera frame in one or two plain sentences for the voice session. No preamble." },
           { role: "user", content: [
             { type: "text", text: "What is in this frame?" },
             { type: "image_url", image_url: { url: url, detail: "low" } },
@@ -691,8 +695,15 @@ async function fetchToken() {
     });
     if (!res.ok) throw new Error("token");
     const data = await res.json();
-    if (!data || typeof data.value !== "string" || !data.value) throw new Error("token");
-    return data;
+    const value = data && typeof data.value === "string" && data.value
+      ? data.value
+      : data && data.client_secret && typeof data.client_secret.value === "string" && data.client_secret.value
+        ? data.client_secret.value
+        : data && typeof data.token === "string" && data.token
+          ? data.token
+          : "";
+    if (!value) throw new Error("token");
+    return Object.assign({}, data, { value: value });
   } finally {
     clearTimeout(timer);
   }

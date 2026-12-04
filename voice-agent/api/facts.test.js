@@ -71,7 +71,7 @@ test("facts include the scale proof and forbid the private lines", () => {
 });
 
 test("the page points at the tunnel and sends the persona with every chat call", () => {
-  assert.match(talk, /const API_BASE = "https:\/\/disks-poll-sir-celebration\.trycloudflare\.com"/);
+  assert.match(talk, /const API_BASE = "https:\/\/alive-chase-ai\.netlify\.app"/);
   assert.match(talk, /data\.value/);
   assert.match(talk, /client_secret\.value/);
   assert.match(talk, /data\.token/);

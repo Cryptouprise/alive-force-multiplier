@@ -97,7 +97,7 @@ The closing on the page, from Chase to Brandon: thank you for the opportunity. I
 
 ## After day 90, as written on the plan page
 
-On day 60 they review the real results so far and decide together what comes next. Nothing is handed over. It was built in his system and run with him the whole time.
+On day 90 they review the real results so far and decide together what comes next. Nothing is handed over. It was built in his system and run with him the whole time.
 
 Three options are printed:
 

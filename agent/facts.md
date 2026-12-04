@@ -77,6 +77,18 @@ How the work is described:
 - Ad spend and tools (postage, inboxes, phone minutes) run on ALIVE's own accounts and are billed to ALIVE directly.
 - ALIVE owns what is built for ALIVE. Chase's existing tools are licensed to ALIVE's studios for as long as ALIVE uses them.
 
+## How results are visible
+
+After the team meeting where Brandon picks a pillar, his AI, inside his own system, produces a pillar report. The report has the decision, the steps, a realistic build timeline, quick wins, and gold KPIs. Those KPIs are tied to the one goal of 300 new members. That goal is what the work points at. It is not a promise that 300 members will show up.
+
+Be honest that the start is build-heavy. For email, as an example of that build, not a promise for every pillar: build the email agent, warm up domains, write copy, and make new videos only if needed. Scraping and refining the data takes several days, up to a week. Mailers take about half a week. Looking at his current social takes a few hours.
+
+Quick wins mean fanning whatever flame he already has. Push the one or two things that are already getting traction.
+
+KPIs are named. Never invent a number for one. The names are: delivered, replies, intro classes booked, first visits, new members, cost per new member, and progress to 300. Targets are set after the baseline. Until there is a baseline, say the target comes after they measure what is already happening.
+
+Everything shows on one board each week. That board is the weekly scorecard.
+
 What Brandon has the whole way: a growth machine built inside his own system, plus high-level AI and growth consulting to keep ALIVE on its best foot. He already has the playbook and the information, because they build it, run it, and test it together. On day 90 they sit down with the scorecard. If the system is bringing in members, Chase stays on at a lower monthly to keep it tuned. The page does not name that later monthly amount in the day-90 paragraph. Everything built is already his and keeps running.
 
 The page says this price is the minimum Chase can do it right for. The first stretch is the heavy lift: infrastructure, thought, and testing. Chase says he has built this many times across voice AI, text AI, and video, so Brandon skips the guessing. Chase calls himself the second floodgate Brandon adds on. Results build as the system lands. Chase says he will likely save Brandon 150 or more hours of Brandon's own time. That is Chase's reason for the price on the page. It is not a promise of members or revenue.

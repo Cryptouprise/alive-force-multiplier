@@ -397,6 +397,17 @@ for (const section of kb.sections) {
   }
 }
 const meetNote = "One to two meetings a week, 30 minutes to an hour each, as needed, with more early on while we get into a flow, plus a weekly scorecard. Chase sends the agenda ahead. Brandon approves the build list.";
+kb.results = {
+  afterPillarPick: "After the team meeting where Brandon picks a pillar, his AI, inside his own system, produces a pillar report.",
+  report: ["the decision", "the steps", "a realistic build timeline", "quick wins", "gold KPIs tied to the one goal of 300 new members"],
+  goal: "300 new members. That is the goal the KPIs point at. It is not a promise.",
+  honestStart: "The start is build-heavy.",
+  emailExample: "Build the email agent, warm up domains, write copy, and make new videos only if needed. Scraping and refining the data takes several days, up to a week. Mailers take about half a week. Looking at current social takes a few hours. This is an example of the build, not a promise for every pillar.",
+  quickWins: "Fan whatever flame he already has. Push the one or two things already getting traction.",
+  kpis: ["delivered", "replies", "intro classes booked", "first visits", "new members", "cost per new member", "progress to 300"],
+  targets: "KPIs are named. Never invent a number. Targets are set after the baseline.",
+  board: "Everything shows on one board each week. That board is the weekly scorecard.",
+};
 for (const section of kb.sections) {
   if (section.id === "how-we-work") {
     section.heading = "One to two meetings a week.";

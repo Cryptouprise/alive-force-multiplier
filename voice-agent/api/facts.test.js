@@ -38,6 +38,22 @@ test("facts keep the firm price and the smaller job as a different offer", () =>
   const factsSpoken = facts.replace(/Never say "one weekly meeting" or "one meeting a week\."/g, "");
   assert.doesNotMatch(factsSpoken, /one weekly meeting/i);
   assert.doesNotMatch(factsSpoken, /one meeting a week/i);
+  assert.match(facts, /pillar report/);
+  assert.match(facts, /realistic build timeline/);
+  assert.match(facts, /gold KPIs/);
+  assert.match(facts, /one goal of 300 new members/);
+  assert.match(facts, /start is build-heavy/);
+  assert.match(facts, /warm up domains/);
+  assert.match(facts, /several days, up to a week/);
+  assert.match(facts, /Mailers take about half a week/);
+  assert.match(facts, /current social takes a few hours/);
+  assert.match(facts, /one or two things that are already getting traction/);
+  assert.match(facts, /intro classes booked/);
+  assert.match(facts, /cost per new member/);
+  assert.match(facts, /progress to 300/);
+  assert.match(facts, /Targets are set after the baseline/);
+  assert.match(facts, /Never invent a number/);
+  assert.match(facts, /one board each week/);
 });
 
 test("facts include the scale proof and forbid the private lines", () => {
@@ -95,4 +111,12 @@ test("the real knowledge file price matches the firm 10/10/5 build", () => {
   assert.doesNotMatch(raw, /\$2,000 a month for 20 fresh video ads/);
   assert.doesNotMatch(raw, /HAND OFF|handover|hand over|30-day/i);
   assert.match(raw, /RUN WITH HIM/);
+  assert.equal(kb.results.goal.startsWith("300 new members"), true);
+  assert.deepEqual(kb.results.kpis, ["delivered", "replies", "intro classes booked", "first visits", "new members", "cost per new member", "progress to 300"]);
+  assert.match(kb.results.emailExample, /several days, up to a week/);
+  assert.match(kb.results.emailExample, /about half a week/);
+  assert.match(kb.results.quickWins, /one or two things already getting traction/);
+  assert.match(kb.results.targets, /after the baseline/);
+  assert.match(kb.results.board, /one board each week/);
+  assert.equal(kb.results.report.includes("a realistic build timeline"), true);
 });

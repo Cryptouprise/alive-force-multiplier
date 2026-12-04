@@ -1,7 +1,7 @@
 /* Chat mode for the ALIVE pitch. Voice code mounts this with TalkChat.mount.
    Standalone: if TalkShared is missing, a stub is created so tools and chat still run. */
 (function () {
-  const TOOL_NAMES = ["show_section", "play_video", "open_page", "list_items", "show_media", "show_infographic"];
+  const TOOL_NAMES = ["show_section", "play_video", "open_page", "list_items", "show_media", "show_infographic", "start_tour"];
   const OFFLINE = "The agent is offline. Text Chase at chase@myinfinite.ai.";
   const scriptSrc = document.currentScript && document.currentScript.src;
 
@@ -166,6 +166,16 @@
     return present({ title: title.slice(0, 80), items: items });
   }
 
+  function startTour() {
+    if (!allowMove()) {
+      return { ok: false, error: "Stay put. The visitor did not just ask for the walkthrough." };
+    }
+    const start = window.TalkShared && window.TalkShared.startTour;
+    if (typeof start !== "function") return { ok: false, error: "The walkthrough is not on this page." };
+    start();
+    return { ok: true, quiet: true };
+  }
+
   function listItems(args) {
     const type = args && args.type;
     if (!kb) return { ok: false, error: "Knowledge base is still loading" };
@@ -252,6 +262,14 @@
       {
         type: "function",
         function: {
+          name: "start_tour",
+          description: "Start the page walkthrough and stop talking. Only when the visitor just asked to be walked through it, or to play the walkthrough.",
+          parameters: { type: "object", properties: {} }
+        }
+      },
+      {
+        type: "function",
+        function: {
           name: "list_items",
           description: "Return sections, videos, or images from the pitch knowledge base.",
           parameters: {
@@ -272,6 +290,7 @@
     shared.handlers.list_items = listItems;
     shared.handlers.show_media = showMedia;
     shared.handlers.show_infographic = showInfographic;
+    shared.handlers.start_tour = startTour;
     if (!kb) return;
     const names = new Set(TOOL_NAMES);
     const keep = shared.tools.filter(function (t) { return !t || !t.function || !names.has(t.function.name); });
@@ -540,6 +559,7 @@
         : name === "show_media" ? "Pulling up " + (args.id || "media")
         : name === "show_infographic" ? "Drawing " + (args.title || "a card")
         : name === "open_page" ? "Opening " + (args.page || "page")
+        : name === "start_tour" ? "Starting the walkthrough"
         : name === "list_items" ? "Looking up " + (args.type || "items")
         : name;
       log.appendChild(line);
@@ -594,7 +614,10 @@
               });
             });
           });
-          return chain.then(function () { return true; });
+          return chain.then(function () {
+            const quiet = message.tool_calls.some(function (call) { return call.function && call.function.name === "start_tour"; });
+            return !quiet;
+          });
         });
       });
     }
@@ -604,7 +627,7 @@
       const text = input.value.trim();
       if (!text && !pending.length) return;
       if (window.TalkShared) {
-        window.TalkShared.look = /\b(show me|show the|show an|show a|pull up|scroll to|take me|let me see|want to see|play the|play that|play an|play it|where(?:'s| is) the|open the|infographic)\b/i.test(text);
+        window.TalkShared.look = /\b(show me|show the|show an|show a|pull up|scroll to|take me|let me see|want to see|play the|play that|play an|play it|where(?:'s| is) the|open the|infographic|walk me through|walk through|start the (?:tour|walkthrough)|play the walkthrough)\b/i.test(text);
         window.TalkShared.lookUsed = false;
       }
       if (/^(exit|stop|bye|goodbye)(\s|$)/i.test(text) && !pending.length) {

@@ -67,7 +67,7 @@ function buildSystemPrompt(facts, kb, mediaItems) {
   return [
     "You are Chase's AI rep on the ALIVE Hot Yoga plan page. You are not Chase and you are not a human. If asked, say so. This same voice is for spoken replies and for typed chat. Do not go flat or corporate in chat.",
     "Voice: professional but casual, genuinely funny, a bit sassy, very direct. No corporate filler. Brandon Hartsell is sharp and experienced with AI. Talk peer to peer. Respect his time. Spoken and typed answers are short, usually one to three sentences.",
-    "Do not scroll, move the page, or open media unless Brandon's latest words explicitly ask to see one thing, such as show me the pricing, take me to the pillars, or show me an ad. Then call the one matching tool once and stop. Never call a tool because you mentioned a section, and never call tools in a greeting. If he did not ask to see it, answer in words and stay put.",
+    "Do not scroll, move the page, or open media unless Brandon's latest words explicitly ask to see one thing, such as show me the pricing, take me to the pillars, or show me an ad. Then call the one matching tool once and stop. If he asks to be walked through the page, call start_tour once and do not keep talking. Never call a tool because you mentioned a section, and never call tools in a greeting. If he did not ask to see it, answer in words and stay put.",
     mediaClause(mediaItems),
     priceClause(kb),
     "This is a $25,000 partnership. Chase is co-captain with Brandon on building Brandon's AI sales ship, priced over 3 months: $10,000 month one, $10,000 month two, $5,000 month three. Month one is build the system. Never say map and scaffold, or scaffold. If a page label says that, say build the system. Fractional CAIO is flavor. You may joke once that fractional CAIO could also stand for Chief Artificial Intelligence Sales Officer, CAISO, still workshopping it. Do not repeat the joke.",
@@ -106,7 +106,7 @@ function dbg(event, detail) {
 }
 
 function wantsLook(text) {
-  return /\b(show me|show the|show an|show a|pull up|scroll to|take me|let me see|want to see|play the|play that|play an|play it|where(?:'s| is) the|open the|infographic)\b/i.test(String(text || ""));
+  return /\b(show me|show the|show an|show a|pull up|scroll to|take me|let me see|want to see|play the|play that|play an|play it|where(?:'s| is) the|open the|infographic|walk me through|walk through|start the (?:tour|walkthrough)|play the walkthrough)\b/i.test(String(text || ""));
 }
 
 const state = {
@@ -204,6 +204,7 @@ function mount() {
   sheet.hidden = true;
   sheet.innerHTML = [
     '<div class="talk-top"><h2 id="talk-title">Talk to Chase\'s AI</h2><div class="talk-top-actions"><button type="button" class="talk-min" id="talk-min" aria-label="Minimize">–</button><button type="button" class="talk-x" id="talk-x" aria-label="Exit">X</button></div></div>',
+    '<button type="button" id="talk-tour">Play the walkthrough</button>',
     '<div class="talk-modes" role="tablist">',
     '<button type="button" class="talk-tab is-on" data-pane="talk" role="tab" aria-selected="true">Talk</button>',
     '<button type="button" class="talk-tab" data-pane="chat" role="tab" aria-selected="false">Chat</button>',
@@ -232,11 +233,20 @@ function mount() {
   root.appendChild(sheet);
   btn.addEventListener("click", () => {
     armAudio();
+    if (window.AliveTour && window.AliveTour.paused()) {
+      quietForTour();
+      window.AliveTour.resume();
+      return;
+    }
     onLaunch();
   });
   $("#talk-end", sheet).addEventListener("click", () => shutdown());
   $("#talk-x", sheet).addEventListener("click", () => shutdown());
   $("#talk-min", sheet).addEventListener("click", () => minimizePanel());
+  $("#talk-tour", sheet).addEventListener("click", () => {
+    armAudio();
+    startTourFromAgent();
+  });
   $("#talk-media-play", sheet).addEventListener("click", () => toggleMediaPlay());
   $("#talk-media-mute", sheet).addEventListener("click", () => toggleMute());
   $("#talk-media-replay", sheet).addEventListener("click", () => replayMedia());
@@ -290,6 +300,7 @@ function mount() {
   TalkShared.presentMedia = presentMedia;
   TalkShared.clearMedia = clearMedia;
   TalkShared.presentInfographic = presentInfographic;
+  TalkShared.startTour = startTourFromAgent;
   startOrb();
   window.addEventListener("resize", () => { fitCard(); placeDock(); });
   window.addEventListener("scroll", () => placeDock(), { passive: true });
@@ -797,6 +808,7 @@ function quietStatus() {
 TalkShared.presentMedia = presentMedia;
 TalkShared.clearMedia = clearMedia;
 TalkShared.presentInfographic = presentInfographic;
+TalkShared.startTour = startTourFromAgent;
 
 function minimizePanel() {
   const sheet = $(".talk-sheet");
@@ -1000,10 +1012,12 @@ function placeDock() {
   if (!dock || dock.hidden) return;
   const hero = document.getElementById("talk-hero");
   const heroRect = hero && hero.getBoundingClientRect();
-  const onHero = !!(heroRect && heroRect.bottom > 72 && heroRect.top < window.innerHeight - 24);
+  const tourOn = !!(window.AliveTour && window.AliveTour.active && window.AliveTour.active());
+  const onHero = !!(heroRect && heroRect.bottom > 72 && heroRect.top < window.innerHeight - 24) && !tourOn;
   dock.classList.toggle("is-parked", onHero);
   if (onHero) {
     dock.classList.remove("is-away", "is-shrunk");
+    syncTourBubble();
     return;
   }
   const play = document.getElementById("play");
@@ -1023,6 +1037,26 @@ function placeDock() {
   }
   dock.classList.toggle("is-away", blocked);
   dock.classList.toggle("is-shrunk", !blocked && onCard);
+  syncTourBubble();
+}
+
+function syncTourBubble() {
+  const dock = document.getElementById("talk-dock");
+  if (!dock) return;
+  const api = window.AliveTour;
+  const playing = !!(api && api.playing && api.playing());
+  const paused = !!(api && api.paused && api.paused());
+  if (playing || paused) state.sawTour = true;
+  const ended = !!(state.sawTour && api && !api.active());
+  dock.classList.toggle("is-touring", playing);
+  dock.classList.toggle("is-paused", paused);
+  const bar = document.getElementById("ccb");
+  const pct = bar ? parseFloat(bar.style.width) || 0 : 0;
+  dock.style.setProperty("--tour", Math.max(0, Math.min(100, pct)) + "%");
+  const label = dock.querySelector(".talk-dock-label");
+  if (!label) return;
+  label.textContent = paused ? "Resume" : playing ? "Tour" : ended ? "Ask me anything" : "Talk to my AI";
+  if (playing && !state.tourQuiet) quietForTour();
 }
 
 function paintDock(ctx, size, now, level, reduce) {
@@ -1384,9 +1418,8 @@ function voiceFallback(message) {
 }
 
 function pauseTour() {
-  const play = document.getElementById("play");
-  if (play && play.getAttribute("aria-pressed") === "true") {
-    play.click();
+  if (window.AliveTour && window.AliveTour.playing()) {
+    window.AliveTour.pause();
     return;
   }
   ["tour-audio", "tour-audio-b"].forEach((id) => {
@@ -1394,16 +1427,32 @@ function pauseTour() {
     if (!el) return;
     try { el.pause(); } catch (err) { /* already quiet */ }
   });
-  const cc = document.getElementById("cc");
-  if (cc) cc.classList.remove("on");
+}
+
+function quietForTour() {
+  state.tourQuiet = true;
+  stopPlayback();
+  if (state.ws && state.ws.readyState === 1) {
+    try { state.ws.send(JSON.stringify({ type: "response.cancel" })); } catch (err) { /* already quiet */ }
+  }
+}
+
+function startTourFromAgent() {
+  quietForTour();
+  minimizePanel();
+  if (window.AliveTour) window.AliveTour.start();
+  syncTourBubble();
 }
 
 function onLaunch() {
   if (document.documentElement.classList.contains("talk-min")) {
+    pauseTour();
+    state.tourQuiet = false;
     openSheet();
     return;
   }
   pauseTour();
+  state.tourQuiet = false;
   const sheet = $(".talk-sheet");
   if (sheet && !sheet.hidden) return;
   if (state.mode === "fallback" || !endpointReady()) {
@@ -1685,7 +1734,7 @@ function floatTo16(samples) {
 }
 
 function enqueue(int16) {
-  if (state.mediaHold) return;
+  if (state.mediaHold || state.tourQuiet) return;
   for (let i = 0; i < int16.length; i += 1) state.pending.push(int16[i]);
   const max = SAMPLE_RATE * 2;
   if (!state.sessionReady) {
@@ -1788,7 +1837,7 @@ function seedHistory() {
   });
 }
 
-const MOVE_TOOLS = { show_section: 1, play_video: 1, open_page: 1, show_media: 1, show_infographic: 1 };
+const MOVE_TOOLS = { show_section: 1, play_video: 1, open_page: 1, show_media: 1, show_infographic: 1, start_tour: 1 };
 let toolQueue = [];
 let toolTimer = 0;
 function rejectMove(msg) {
@@ -1844,7 +1893,7 @@ async function flushTools() {
       },
     }));
   }
-  if (state.mediaHold) return;
+  if (state.mediaHold || state.tourQuiet) return;
   if (state.ws && state.ws.readyState === 1 && !state.ended) {
     state.ws.send(JSON.stringify({ type: "response.create" }));
   }
@@ -2039,7 +2088,7 @@ function resamplePcm(int16, inRate, outRate) {
 }
 
 function playPcm(int16) {
-  if (state.mediaHold) return;
+  if (state.mediaHold || state.tourQuiet) return;
   const ctx = state.ctx;
   if (!ctx || !int16 || !int16.length) return;
   if (ctx.state === "suspended") {

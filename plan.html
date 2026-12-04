@@ -25,10 +25,10 @@ header{display:flex;align-items:center;gap:18px;justify-content:space-between;ma
 .card h3{margin:0 0 10px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .mono{font-family:'Geist Mono',monospace}
 /* walkthrough player */
-.player{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid rgba(255,215,0,.35);padding:8px 10px 8px 8px;border-radius:14px}
-.play{width:40px;height:40px;border-radius:50%;border:0;background:var(--gold);color:#111;font-size:16px;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,215,0,.6);animation:pg 2.2s infinite}
-@keyframes pg{70%{box-shadow:0 0 0 12px rgba(255,215,0,0)}100%{box-shadow:0 0 0 0 rgba(255,215,0,0)}}
-.player b{font-size:13px;display:block}.player small{color:var(--mut);font-size:11px}
+.player{display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,rgba(255,215,0,.16),var(--panel) 55%);border:1px solid rgba(255,215,0,.75);padding:14px 16px;border-radius:18px;box-shadow:0 0 0 1px rgba(255,215,0,.18),0 18px 40px -28px rgba(255,215,0,.9)}
+.play{width:64px;height:64px;border-radius:50%;border:0;background:var(--gold);color:#111;font-size:24px;font-weight:800;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,215,0,.75);animation:pg 1.8s infinite}
+@keyframes pg{60%{box-shadow:0 0 0 14px rgba(255,215,0,0)}100%{box-shadow:0 0 0 0 rgba(255,215,0,0)}}
+.player b{font-size:17px;display:block;letter-spacing:.2px}.player small{color:var(--mut);font-size:13px}
 .cc{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.35s;z-index:60;max-width:860px;width:calc(100% - 40px);background:rgba(10,12,14,.92);border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.5;box-shadow:0 20px 60px -20px #000;backdrop-filter:blur(8px)}
 .cc.on{opacity:1;transform:translateX(-50%) translateY(0)}.cc.pin-top{bottom:auto}.cc.pin-top:not(.on){transform:translateX(-50%) translateY(-18px)}.cc.pin-top.on{transform:translateX(-50%) translateY(0)}.cc.on{min-height:104px}.cc .k{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px}
 .cc .bar{height:3px;background:#1f242a;border-radius:3px;margin-top:10px;overflow:hidden}.cc .bar i{display:block;height:100%;background:var(--gold);width:0}
@@ -192,7 +192,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
   <nav class="mininav" aria-label="Pages"><a href="index.html">Dashboard</a><span>·</span><a href="plan.html" class="on">The plan</a></nav>
   <div class="brand"><span class="inf">INFINITE AI</span><span class="x">×</span><img src="alive-white.png" alt="ALIVE"><span class="pill theirs">ALIVE's own</span><span class="fm">Force Multiplier</span></div>
   <nav class="topnav"><a href="index.html" id="open-dashboard">Dashboard</a><a href="plan.html" class="on">The Plan</a><a href="package.html">The Package</a></nav>
-  <div class="player"><button class="play" id="play" aria-label="Play walkthrough">▶</button><div><b>Play the 5-minute walkthrough</b><small id="pstate">Narrated tour of this page</small></div></div>
+  <div class="player"><button class="play" id="play" aria-label="Play walkthrough">▶</button><div><b>Play the 3-minute walkthrough</b><small id="pstate">Narrated tour of this page</small></div></div>
 </header>
 
 <section class="hero scene" id="s-hero">
@@ -1022,7 +1022,8 @@ header{padding-top:env(safe-area-inset-top)}
   .topnav{flex-wrap:wrap}
   .topnav a{padding:6px 9px;letter-spacing:.4px}
   .player{max-width:100%}
-  .player b{font-size:12px}
+  .player b{font-size:16px}
+  .play{width:60px;height:60px}
   .flow1{grid-template-columns:repeat(2,1fr)}
   .jcard{flex-wrap:wrap}
   #jplay{margin-left:0}
@@ -2422,6 +2423,14 @@ async function tour(){
   if(my===token)stopAll();
   showExplore();
 }
+window.AliveTour={
+  start(){if(touring&&userHold){resumeTour();return;}if(touring)return;$('#play').click();},
+  pause(){if(touring&&!userHold)holdTour();},
+  resume(){if(touring&&userHold)resumeTour();},
+  playing(){return !!(touring&&!userHold);},
+  paused(){return !!(touring&&userHold);},
+  active(){return !!touring;}
+};
 $('#play').onclick=()=>{
   frameReady();
   if(touring){stopAll();return;}

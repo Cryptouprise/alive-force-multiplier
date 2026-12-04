@@ -1,11 +1,12 @@
 /* Chat mode for the ALIVE pitch. Voice code mounts this with TalkChat.mount.
    Standalone: if TalkShared is missing, a stub is created so tools and chat still run. */
 (function () {
-  const TOOL_NAMES = ["show_section", "play_video", "open_page", "list_items"];
+  const TOOL_NAMES = ["show_section", "play_video", "open_page", "list_items", "show_media", "show_infographic"];
   const OFFLINE = "The agent is offline. Text Chase at chase@myinfinite.ai.";
   const scriptSrc = document.currentScript && document.currentScript.src;
 
   let kb = null;
+  let mediaItems = [];
   let mountApi = "";
   let ui = null;
   let busy = false;
@@ -77,6 +78,10 @@
       return { ok: false, error: "Stay put. The visitor did not just ask to see a video." };
     }
     const path = String((args && args.path) || "");
+    const item = mediaItems.find(function (entry) { return entry && (entry.src === path || entry.id === path); });
+    if (item && window.TalkShared && typeof window.TalkShared.presentMedia === "function") {
+      return window.TalkShared.presentMedia(item);
+    }
     closeLightbox();
     const lb = document.createElement("div");
     lb.id = "talk-lb";
@@ -110,6 +115,57 @@
     return { ok: false, error: "Stay on this page. Describe it in words. Do not scroll." };
   }
 
+  function numberTokens(text) {
+    const found = String(text || "").match(/\d[\d,]*(?:\.\d+)?/g) || [];
+    return found.map(function (n) { return n.replace(/,/g, ""); });
+  }
+
+  function allowedNumbers() {
+    const shared = window.TalkShared || {};
+    const corpus = String(shared.corpus || "") + "\n" + JSON.stringify(kb || {});
+    const set = {};
+    numberTokens(corpus).forEach(function (n) { set[n] = true; });
+    return set;
+  }
+
+  function showMedia(args) {
+    if (!allowMove()) {
+      return { ok: false, error: "Stay put. The visitor did not just ask to see one thing." };
+    }
+    const id = String((args && args.id) || "");
+    const item = mediaItems.find(function (entry) { return entry && entry.id === id; });
+    if (!item) return { ok: false, error: "Unknown media id. Use an id from the media list." };
+    const present = window.TalkShared && window.TalkShared.presentMedia;
+    if (typeof present !== "function") return { ok: false, error: "The media slot is not ready." };
+    return present(item);
+  }
+
+  function showInfographic(args) {
+    if (!allowMove()) {
+      return { ok: false, error: "Stay put. The visitor did not just ask to see one thing." };
+    }
+    const title = String((args && args.title) || "").replace(/<[^>]+>/g, "").trim();
+    const raw = Array.isArray(args && args.items) ? args.items : [];
+    const items = raw.map(function (item) {
+      return {
+        label: String(item && item.label || "").replace(/<[^>]+>/g, "").trim().slice(0, 80),
+        detail: String(item && item.detail || "").replace(/<[^>]+>/g, "").trim().slice(0, 160),
+      };
+    }).filter(function (item) { return item.label && item.detail; }).slice(0, 6);
+    if (!title || items.length < 3) {
+      return { ok: false, error: "Need a title and 3 to 6 items that already appear in the knowledge." };
+    }
+    const blob = [title ].concat(items.map(function (item) { return item.label + " " + item.detail; })).join(" ");
+    const allowed = allowedNumbers();
+    const bad = numberTokens(blob).filter(function (n) { return !allowed[n]; });
+    if (bad.length) {
+      return { ok: false, error: "Those numbers are not in the knowledge: " + bad.join(", ") + ". Leave them out. Do not invent a figure." };
+    }
+    const present = window.TalkShared && window.TalkShared.presentInfographic;
+    if (typeof present !== "function") return { ok: false, error: "The card slot is not ready." };
+    return present({ title: title.slice(0, 80), items: items });
+  }
+
   function listItems(args) {
     const type = args && args.type;
     if (!kb) return { ok: false, error: "Knowledge base is still loading" };
@@ -122,6 +178,7 @@
     const page = currentPage();
     const ids = kb && kb.sections ? Array.from(new Set(kb.sections.filter(function (s) { return s.page === page; }).map(function (s) { return s.id; }))) : [];
     const paths = kb && kb.videos ? Array.from(new Set(kb.videos.map(function (v) { return v.path; }))) : [];
+    const mediaIds = mediaItems.map(function (item) { return item.id; }).filter(Boolean);
     const idProp = { type: "string", description: "Section id from the pitch knowledge base" };
     const pathProp = { type: "string", description: "Video path from the pitch knowledge base" };
     if (ids.length) idProp.enum = ids;
@@ -158,6 +215,43 @@
       {
         type: "function",
         function: {
+          name: "show_media",
+          description: "Pull up one real asset in the panel, or scroll when the id is a section. Only when he just asked to see it. Ad request uses ad-a unless he names another ad. Dashboard uses shot-kpis. Pricing uses pricing. Pillars uses pillars. Ids: " + mediaIds.join(", "),
+          parameters: {
+            type: "object",
+            properties: { id: { type: "string", description: "Media id", enum: mediaIds.length ? mediaIds : undefined } },
+            required: ["id"]
+          }
+        }
+      },
+      {
+        type: "function",
+        function: {
+          name: "show_infographic",
+          description: "Draw a branded card in the panel from knowledge you already have. Title plus 3 to 6 items. Every number must already be in the knowledge. Never invent a count, price, or date. Month one of the partnership is build the system. Never write map and scaffold, or scaffold.",
+          parameters: {
+            type: "object",
+            properties: {
+              title: { type: "string" },
+              items: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    label: { type: "string" },
+                    detail: { type: "string" }
+                  },
+                  required: ["label", "detail"]
+                }
+              }
+            },
+            required: ["title", "items"]
+          }
+        }
+      },
+      {
+        type: "function",
+        function: {
           name: "list_items",
           description: "Return sections, videos, or images from the pitch knowledge base.",
           parameters: {
@@ -176,6 +270,8 @@
     shared.handlers.play_video = playVideo;
     shared.handlers.open_page = openPage;
     shared.handlers.list_items = listItems;
+    shared.handlers.show_media = showMedia;
+    shared.handlers.show_infographic = showInfographic;
     if (!kb) return;
     const names = new Set(TOOL_NAMES);
     const keep = shared.tools.filter(function (t) { return !t || !t.function || !names.has(t.function.name); });
@@ -183,14 +279,20 @@
   }
 
   function loadKb() {
-    const url = scriptSrc ? new URL("../agent/kb.json", scriptSrc).href : "agent/kb.json";
-    return fetch(url).then(function (res) {
+    const kbUrl = scriptSrc ? new URL("../agent/kb.json", scriptSrc).href : "agent/kb.json";
+    const mediaUrl = scriptSrc ? new URL("agent-media.json", scriptSrc).href : "assets/agent-media.json";
+    const kbP = fetch(kbUrl).then(function (res) {
       if (!res.ok) throw new Error("kb " + res.status);
       return res.json();
+    }).then(function (data) { kb = data; }).catch(function () {});
+    const mediaP = fetch(mediaUrl).then(function (res) {
+      if (!res.ok) throw new Error("media " + res.status);
+      return res.json();
     }).then(function (data) {
-      kb = data;
-      attach();
-    }).catch(function () { attach(); });
+      mediaItems = Array.isArray(data.items) ? data.items : [];
+      if (window.TalkShared) window.TalkShared.mediaItems = mediaItems;
+    }).catch(function () {});
+    return Promise.all([kbP, mediaP]).then(function () { attach(); });
   }
 
   function endpoint() {
@@ -435,6 +537,8 @@
       const name = call.function.name;
       line.textContent = name === "show_section" ? "Showing " + (args.id || "section")
         : name === "play_video" ? "Playing " + (args.path || "video")
+        : name === "show_media" ? "Pulling up " + (args.id || "media")
+        : name === "show_infographic" ? "Drawing " + (args.title || "a card")
         : name === "open_page" ? "Opening " + (args.page || "page")
         : name === "list_items" ? "Looking up " + (args.type || "items")
         : name;
@@ -500,7 +604,7 @@
       const text = input.value.trim();
       if (!text && !pending.length) return;
       if (window.TalkShared) {
-        window.TalkShared.look = /\b(show me|show the|pull up|scroll to|take me|let me see|play the|play that|where(?:'s| is) the|open the)\b/i.test(text);
+        window.TalkShared.look = /\b(show me|show the|show an|show a|pull up|scroll to|take me|let me see|want to see|play the|play that|play an|play it|where(?:'s| is) the|open the|infographic)\b/i.test(text);
         window.TalkShared.lookUsed = false;
       }
       if (/^(exit|stop|bye|goodbye)(\s|$)/i.test(text) && !pending.length) {

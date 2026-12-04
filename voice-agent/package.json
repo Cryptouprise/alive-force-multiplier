@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test api/token.test.js api/chat.test.js api/facts.test.js api/netlify.test.js"
+    "test": "node --test api/token.test.js api/chat.test.js api/facts.test.js api/netlify.test.js api/media.test.js"
   }
 }

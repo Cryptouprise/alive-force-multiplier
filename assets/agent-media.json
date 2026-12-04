@@ -1,0 +1,211 @@
+{
+  "items": [
+    {
+      "id": "ad-a",
+      "type": "video",
+      "src": "videos/ad-a-9x16.mp4",
+      "poster": "posters/ad-a-9x16.jpg",
+      "title": "Ad A · 3PM offices",
+      "sound": true,
+      "when": "He asks to see an ad, a social ad, or the offices offer. This is the default ad."
+    },
+    {
+      "id": "ad-b",
+      "type": "video",
+      "src": "videos/ad-b-9x16.mp4",
+      "poster": "posters/ad-b-9x16.jpg",
+      "title": "Ad B · Resident perk",
+      "sound": true,
+      "when": "He asks for the resident perk ad or the apartment offer."
+    },
+    {
+      "id": "ad-c",
+      "type": "video",
+      "src": "videos/ad-c-9x16.mp4",
+      "poster": "posters/ad-c-9x16.jpg",
+      "title": "Ad C · Neighbor perk",
+      "sound": true,
+      "when": "He asks for the neighbor perk ad."
+    },
+    {
+      "id": "ad-d",
+      "type": "video",
+      "src": "videos/ad-d-9x16.mp4",
+      "poster": "posters/ad-d-9x16.jpg",
+      "title": "Ad D · The room does the work",
+      "sound": true,
+      "when": "He asks for the brand ad or the room ad."
+    },
+    {
+      "id": "ad-e",
+      "type": "video",
+      "src": "videos/ad-e-9x16.mp4",
+      "poster": "posters/ad-e-9x16.jpg",
+      "title": "Ad E · First-timer",
+      "sound": true,
+      "when": "He asks for the first-timer ad."
+    },
+    {
+      "id": "agent-demo",
+      "type": "video",
+      "src": "videos/agent-demo.mp4",
+      "poster": "posters/agent-demo.jpg",
+      "title": "Agent demo",
+      "sound": true,
+      "when": "He asks to see the agent demo or the growth agent walkthrough."
+    },
+    {
+      "id": "why-alive",
+      "type": "video",
+      "src": "videos/why-alive.mp4",
+      "poster": "posters/why-alive.jpg",
+      "title": "Why ALIVE",
+      "sound": true,
+      "when": "He asks for the Why ALIVE film or the brand film."
+    },
+    {
+      "id": "ai-presenter",
+      "type": "video",
+      "src": "videos/ai-presenter.mp4",
+      "poster": "posters/ai-presenter.jpg",
+      "title": "Honest AI presenter",
+      "sound": true,
+      "when": "He asks for the presenter film."
+    },
+    {
+      "id": "ai-recreation",
+      "type": "video",
+      "src": "videos/ai-recreation.mp4",
+      "poster": "posters/ai-recreation.jpg",
+      "title": "AI studio recreation",
+      "sound": true,
+      "when": "He asks for the concept recreation. Say it is a concept, not a real ALIVE room."
+    },
+    {
+      "id": "shot-kpis",
+      "type": "image",
+      "src": "assets/shots/kpis.webp",
+      "poster": "",
+      "title": "Dashboard counters",
+      "sound": false,
+      "when": "He asks to see the dashboard, the board, or the counters. Real counts on this shot are 217, 216, and 55. Later columns are a demo."
+    },
+    {
+      "id": "shot-map",
+      "type": "image",
+      "src": "assets/shots/map.webp",
+      "poster": "",
+      "title": "Las Colinas radius map",
+      "sound": false,
+      "when": "He asks to see the map or the 217 businesses around Las Colinas."
+    },
+    {
+      "id": "shot-pipeline",
+      "type": "image",
+      "src": "assets/shots/pipeline.webp",
+      "poster": "",
+      "title": "Pipeline board",
+      "sound": false,
+      "when": "He asks to see the pipeline. The scrape and address rows are real. Later rows are a demo."
+    },
+    {
+      "id": "shot-agent",
+      "type": "image",
+      "src": "assets/shots/agent.webp",
+      "poster": "",
+      "title": "Growth agent status",
+      "sound": false,
+      "when": "He asks to see the agent status strip on the dashboard."
+    },
+    {
+      "id": "shot-videos",
+      "type": "image",
+      "src": "assets/shots/videos.webp",
+      "poster": "",
+      "title": "Films and ads on the board",
+      "sound": false,
+      "when": "He asks to see the videos already cut, as a still, not a playback."
+    },
+    {
+      "id": "shot-feed",
+      "type": "image",
+      "src": "assets/shots/feed.webp",
+      "poster": "",
+      "title": "Activity feed",
+      "sound": false,
+      "when": "He asks to see the activity feed. It uses real Las Colinas business names and is a demo of the feed."
+    },
+    {
+      "id": "postcard-front",
+      "type": "image",
+      "src": "photos/postcard-front.jpg",
+      "poster": "",
+      "title": "Postcard front",
+      "sound": false,
+      "when": "He asks to see the postcard. Say it is a draft."
+    },
+    {
+      "id": "postcard-back",
+      "type": "image",
+      "src": "photos/postcard-back.jpg",
+      "poster": "",
+      "title": "Postcard back",
+      "sound": false,
+      "when": "He asks to see the back of the postcard. Say it is a draft."
+    },
+    {
+      "id": "pricing",
+      "type": "section",
+      "src": "#proposal",
+      "poster": "",
+      "title": "Pricing",
+      "sound": false,
+      "when": "He asks to see the pricing, the price, or the proposal. Scrolls to it. Does not play a video."
+    },
+    {
+      "id": "pillars",
+      "type": "section",
+      "src": "#deliverable",
+      "poster": "",
+      "title": "The pillars",
+      "sound": false,
+      "when": "He asks to see the pillars or be taken to the pillars. Scrolls to the deliverable."
+    },
+    {
+      "id": "scrape",
+      "type": "section",
+      "src": "#pillar-scrape",
+      "poster": "",
+      "title": "The scrape",
+      "sound": false,
+      "when": "He asks to see the scrape or the business finder on the plan."
+    },
+    {
+      "id": "video-pillar",
+      "type": "section",
+      "src": "#pillar-video",
+      "poster": "",
+      "title": "Video pillar",
+      "sound": false,
+      "when": "He asks to see the video pillar on the plan, not a finished ad."
+    },
+    {
+      "id": "hero",
+      "type": "section",
+      "src": "#s-hero",
+      "poster": "",
+      "title": "Plan opening",
+      "sound": false,
+      "when": "He asks to go back to the top of the plan."
+    },
+    {
+      "id": "ninety",
+      "type": "section",
+      "src": "#s-90",
+      "poster": "",
+      "title": "90-day timeline",
+      "sound": false,
+      "when": "He asks to see the 90 days or the timeline."
+    }
+  ]
+}

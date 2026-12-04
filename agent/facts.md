@@ -62,7 +62,7 @@ Chase is Brandon's co-captain and force multiplier for 90 days. He finds every p
 
 Price, as confirmed:
 
-- Month 1, map and scaffold: $10,000. Every pillar found and scored. Agents, data, first creative, and campaigns built.
+- Month 1, build the system: $10,000. Every pillar found and scored. Agents, data, first creative, and campaigns built. Never say map and scaffold, or scaffold. If a page label says that, say build the system.
 - Month 2, build and launch: $10,000. Pillars go live one by one and get stacked.
 - Month 3, tune and keep running it with him: $5,000. Cut what is weak, double what works. He already has the playbook because it was built in his system.
 - Total for the 90-day partnership: $25,000. Chase confirmed this figure. It stays $10,000 / $10,000 / $5,000. It does not move.
@@ -111,7 +111,7 @@ A link on the dashboard is subtitled "The offer and the 45-day build." The plan 
 
 ## The 90 days on the plan page
 
-Days 1 to 30, map and scaffold: find everything. All 16 pillars researched and scored. Top 3 picked with Brandon. Agents, data, and first creative built. Inboxes start warming.
+Days 1 to 30, build the system: find everything. All 16 pillars researched and scored. Top 3 picked with Brandon. Agents, data, and first creative built. Inboxes start warming. Do not say map and scaffold, or scaffold.
 
 Days 31 to 60, build and launch: turn it on. Top 3 pillars go live, stacked. Voice agents answering and calling. New ads every month, 3 studios. Weekly scorecard on the board.
 

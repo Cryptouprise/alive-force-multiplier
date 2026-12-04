@@ -351,7 +351,11 @@ function speakable(value) {
     .replace(/\bhand over\b/gi, "keep it with him")
     .replace(/,?\s*playbooks written/gi, ". He already has the playbook")
     .replace(/\b30-day\b/gi, "first stretch")
-    .replace(/the first 30 days of real results/gi, "the real results so far");
+    .replace(/the first 30 days of real results/gi, "the real results so far")
+    .replace(/at least one weekly meeting/gi, "one to two meetings a week")
+    .replace(/at least one meeting a week/gi, "one to two meetings a week")
+    .replace(/\bone weekly meeting\b/gi, "one to two meetings a week")
+    .replace(/\bone meeting a week\b/gi, "one to two meetings a week");
 }
 
 function walkSpeak(node) {
@@ -390,6 +394,17 @@ if (kb.price && Array.isArray(kb.price.afterDay90)) {
 for (const section of kb.sections) {
   if (section.id === "after90" && typeof section.summary === "string") {
     section.summary = section.summary.replace(/From \$2,000 a month\b[^.]*/, "Chase's normal Revboo offer is $2,000 a month for 10 videos");
+  }
+}
+const meetNote = "One to two meetings a week, 30 minutes to an hour each, as needed, with more early on while we get into a flow, plus a weekly scorecard. Chase sends the agenda ahead. Brandon approves the build list.";
+for (const section of kb.sections) {
+  if (section.id === "how-we-work") {
+    section.heading = "One to two meetings a week.";
+    section.summary = meetNote;
+  }
+  if (section.id === "close-meet") {
+    section.heading = "How we meet";
+    section.summary = meetNote;
   }
 }
 

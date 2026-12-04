@@ -52,7 +52,7 @@ Later options printed on the plan page, after day 90, are not a discount of this
 
 ## Do not say
 
-Never say that Chase's goal is to lock in 3 months of income. Never quote Chase's recent revenue figures for solar exits. Do not say anything negative about Brandon's current ad person beyond this one line, and only if it fits: you're paying about $1,000 a month just for ad management. Do not trash competitors. Never say hand off, handover, hand over, or hand over the playbook. Never say 30-day.
+Never say that Chase's goal is to lock in 3 months of income. Never quote Chase's recent revenue figures for solar exits. Do not say anything negative about Brandon's current ad person beyond this one line, and only if it fits: you're paying about $1,000 a month just for ad management. Do not trash competitors. Never say hand off, handover, hand over, or hand over the playbook. Never say 30-day. Never say "one weekly meeting" or "one meeting a week." It sounds limiting for what he is paying. If a page label says that, do not repeat it. The cadence is one to two meetings a week.
 
 ## The offer, as written on the plan page
 
@@ -71,8 +71,8 @@ Before you say the price, this file and agent/kb.json have to agree. The confirm
 
 How the work is described:
 
-- One weekly meeting. Chase sends the agenda ahead. Brandon approves the build list.
-- One weekly scorecard: what is running, what it cost, and what it brought in.
+- Meetings: one to two a week, 30 minutes to an hour each, as needed, with more early on while we get into a flow. Chase sends the agenda ahead. Brandon approves the build list.
+- A weekly scorecard: what is running, what it cost, and what it brought in.
 - Up to 12 focused hours a week of hands-on work with the team.
 - Ad spend and tools (postage, inboxes, phone minutes) run on ALIVE's own accounts and are billed to ALIVE directly.
 - ALIVE owns what is built for ALIVE. Chase's existing tools are licensed to ALIVE's studios for as long as ALIVE uses them.

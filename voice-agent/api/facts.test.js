@@ -31,6 +31,13 @@ test("facts keep the firm price and the smaller job as a different offer", () =>
   assert.match(facts, /20 videos are \$4,000 of video/);
   assert.doesNotMatch(facts, /\$2,000 a month for 20/);
   assert.doesNotMatch(facts, /\$2,000 for 20 videos/);
+  assert.match(facts, /one to two a week, 30 minutes to an hour each/);
+  assert.match(facts, /more early on while we get into a flow/);
+  assert.match(facts, /A weekly scorecard/);
+  assert.match(facts, /Never say "one weekly meeting" or "one meeting a week\."/);
+  const factsSpoken = facts.replace(/Never say "one weekly meeting" or "one meeting a week\."/g, "");
+  assert.doesNotMatch(factsSpoken, /one weekly meeting/i);
+  assert.doesNotMatch(factsSpoken, /one meeting a week/i);
 });
 
 test("facts include the scale proof and forbid the private lines", () => {
@@ -77,7 +84,12 @@ test("the real knowledge file price matches the firm 10/10/5 build", () => {
   assert.match(talk, /content and video pillar is optional/);
   assert.match(talk, /\$2,000 a month for 10 videos/);
   assert.match(talk, /around \$5,000 a month/);
+  assert.match(talk, /one to two a week, 30 minutes to an hour each/);
+  assert.match(talk, /Never say \\"one weekly meeting\\"/);
   const raw = JSON.stringify(kb);
+  assert.match(raw, /one to two meetings a week, 30 minutes to an hour each/i);
+  assert.doesNotMatch(raw, /one weekly meeting/i);
+  assert.doesNotMatch(raw, /one meeting a week/i);
   assert.match(raw, /\$2,000 a month for 10 videos/);
   assert.match(raw, /pillar is optional/);
   assert.doesNotMatch(raw, /\$2,000 a month for 20 fresh video ads/);

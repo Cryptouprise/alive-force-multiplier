@@ -9,7 +9,7 @@
 <script src="assets/talk.js" defer></script>
 <style>
 :root{--bg:#07080a;--panel:#0f1114;--panel2:#14171b;--line:#22262c;--gold:#FFD700;--green:#1E5F3B;--live:#3ddc84;--txt:#eef0f2;--mut:#8a929c;--pink:#ff4fb8}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Geist,system-ui,sans-serif}html{scroll-behavior:smooth;overflow-x:clip}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Geist,system-ui,sans-serif}html{scroll-behavior:smooth;overflow-x:clip;overflow-anchor:none}
 body{background:radial-gradient(1200px 600px at 20% -10%,rgba(30,95,59,.35),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(255,215,0,.08),transparent 60%),var(--bg);min-height:100vh}
 .wrap{max-width:1440px;margin:0 auto;padding:22px 26px 40px}
 header{display:flex;align-items:center;gap:18px;justify-content:space-between;margin-bottom:18px;position:sticky;top:0;z-index:20;padding:10px 0;backdrop-filter:blur(10px);background:linear-gradient(var(--bg),rgba(7,8,10,.7));flex-wrap:wrap}
@@ -30,7 +30,7 @@ header{display:flex;align-items:center;gap:18px;justify-content:space-between;ma
 @keyframes pg{70%{box-shadow:0 0 0 12px rgba(255,215,0,0)}100%{box-shadow:0 0 0 0 rgba(255,215,0,0)}}
 .player b{font-size:13px;display:block}.player small{color:var(--mut);font-size:11px}
 .cc{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.35s;z-index:60;max-width:860px;width:calc(100% - 40px);background:rgba(10,12,14,.92);border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.5;box-shadow:0 20px 60px -20px #000;backdrop-filter:blur(8px)}
-.cc.on{opacity:1;transform:translateX(-50%) translateY(0)}.cc.pin-top{bottom:auto}.cc.pin-top:not(.on){transform:translateX(-50%) translateY(-18px)}.cc.pin-top.on{transform:translateX(-50%) translateY(0)}.cc .k{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px}
+.cc.on{opacity:1;transform:translateX(-50%) translateY(0)}.cc.pin-top{bottom:auto}.cc.pin-top:not(.on){transform:translateX(-50%) translateY(-18px)}.cc.pin-top.on{transform:translateX(-50%) translateY(0)}.cc.on{min-height:104px}.cc .k{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px}
 .cc .bar{height:3px;background:#1f242a;border-radius:3px;margin-top:10px;overflow:hidden}.cc .bar i{display:block;height:100%;background:var(--gold);width:0}
 .scene{scroll-margin-top:110px;transition:box-shadow .5s}.scene.lit{box-shadow:0 0 0 2px rgba(255,215,0,.55),0 30px 80px -30px rgba(255,215,0,.35)}
 /* hero */
@@ -1202,7 +1202,7 @@ function placeCaption(){
     const r=el.getBoundingClientRect();
     return r.width>8&&r.bottom>bandTop&&r.top<innerHeight&&r.left<innerWidth&&r.right>0;
   });
-  const pin=!!detourLock||cover;
+  const pin=cc.classList.contains('on')||!!detourLock||cover;
   cc.classList.toggle('pin-top',pin);
   if(overlay){
     if(detourLock&&pin){
@@ -1224,12 +1224,7 @@ function placeCaption(){
     }
   }
   if(!pin){cc.style.top='';return;}
-  let top=8;
-  if(!detourLock){
-    const header=document.querySelector('header');
-    if(header)top=Math.max(8,header.getBoundingClientRect().bottom+8);
-  }
-  cc.style.top=top+'px';
+  cc.style.top='8px';
 }
 function renderCaption(words,time){
   const box=$('#cct');
@@ -1403,12 +1398,46 @@ function playSegment(name,my,from,until,onFrame,nextName,nextAt){
   });
 }
 const SCROLL_CUES={
-  'tour-2':[['that agent','pillar-scrape'],['locks onto','pillar-scrape'],['skip traces','f1'],['finds their email','f2'],['their socials','f4'],['like on social','f5'],['short email','f6'],['postcard','f7'],['knock on','f8'],['friendly call','f9']],
-  'tour-3':[['swarm agents','swarm'],['green is','swarm']],
-  'tour-5':[['month one','m1'],['video is','m1'],['month two','m2'],['month three','m3']],
-  'tour-6':[['one board','engine'],['cold email','engine-email'],['intent ads','engine-intent'],['social listening','engine-social'],['inbound','engine-in'],['outbound','engine-out'],['website widget','engine-widget'],['fresh video','engine-video'],['a brain','engine-brain']],
-  'tour-7':[['ten thousand','pay'],['we meet','how-we-work'],['weekly scorecard','scorecard'],['you own','you-own'],['day ninety','after90'],["that's the plan",'close']]
+  'tour-2':[['that agent','pillar-scrape'],['like on social','f5']],
+  'tour-3':[['swarm agents','swarm']],
+  'tour-5':[['month one','m1'],['month two','m2'],['month three','m3']],
+  'tour-6':[['one board','engine']],
+  'tour-7':[['ten thousand','pay'],['we meet','how-we-work'],['you make','you-own'],['at day','after90'],["that's the plan",'close']]
 };
+const VIEW_SETTLE=0.9,VIEW_DWELL=1.5;
+function sentenceSpans(words){
+  const spans=[];let cur=[];
+  (words||[]).forEach(w=>{
+    cur.push(w);
+    if(/[.!?]["']?$/.test(String(w.text||''))){
+      spans.push({start:cur[0].start,end:cur[cur.length-1].end,text:cur.map(x=>x.text).join(' ')});
+      cur=[];
+    }
+  });
+  if(cur.length)spans.push({start:cur[0].start,end:cur[cur.length-1].end,text:cur.map(x=>x.text).join(' ')});
+  return spans;
+}
+function holdViews(words,items){
+  const sents=sentenceSpans(words);
+  const picked=[];
+  items.forEach(it=>{
+    if(it.t==null)return;
+    const sent=sents.find(s=>it.t>=s.start-0.08&&it.t<s.end-0.02)||sents.find(s=>it.t>=s.start-0.08&&it.t<=s.end+0.08);
+    if(!sent)return;
+    const prev=picked[picked.length-1];
+    if(prev&&Math.abs(prev.sentStart-sent.start)<0.02)return;
+    picked.push({it,sentStart:sent.start,sentEnd:sent.end,text:sent.text});
+  });
+  let free=0;const out=[];
+  picked.forEach(p=>{
+    const start=Math.max(p.it.t,free);
+    if(start>p.sentEnd+0.2){free=Math.max(free,p.sentEnd);return;}
+    const end=Math.max(p.sentEnd,start+VIEW_SETTLE+VIEW_DWELL);
+    out.push(Object.assign({},p.it,{t:start,until:end,sentEnd:p.sentEnd,text:p.text}));
+    free=end;
+  });
+  return out;
+}
 let userHold=false,scrollAnim=0,scrollGen=0,activeCues=[],cueIdx=0,currentTarget=null,hintGone=false,detourLock=false,detourSaved=0,seekIndex=null,userNav=false,tourIndex=0,userInputAt=0,lastInput=null,progDepth=0,easeOpen=false,seekTimer=0;
 function wordKey(w){return String(w||'').toLowerCase().replace(/[^a-z0-9']/g,'');}
 function cueTime(words,phrase){
@@ -1421,9 +1450,14 @@ function cueTime(words,phrase){
 }
 function armCues(file,from){
   const words=(clips[file]&&clips[file].words)||[];
+  const raw=(SCROLL_CUES[file]||[]).map(([phrase,id])=>({id,phrase,t:cueTime(words,phrase)})).filter(c=>c.t!=null);
+  let views=holdViews(words,raw);
   const min=from==null?-1:from-0.05;
-  activeCues=(SCROLL_CUES[file]||[]).map(([phrase,id])=>({id,t:cueTime(words,phrase)})).filter(c=>c.t!=null&&c.t>=min).sort((a,b)=>a.t-b.t);
+  if(min>0)views=views.filter(v=>v.t>=min-0.05||v.until>min);
+  activeCues=views.sort((a,b)=>a.t-b.t);
   cueIdx=0;
+  window.__views=window.__views||{};
+  window.__views[file]=activeCues.map(v=>({id:v.id,start:+v.t.toFixed(2),end:+v.until.toFixed(2),sentence:v.text}));
 }
 function followCues(file,t){
   if(userNav)return;
@@ -1638,7 +1672,7 @@ function frameShot(rect,kind){
   return clampPose({s,tx:w/2-cx*s,ty:h/2-cy*s});
 }
 const CAMERA_CUES={
-  'tour-demo-2':[['scrape is live','.kpis','gentle'],['businesses found','#k_found','gentle'],['mailing addresses','#approval','gentle'],['fifty-five emails','#k_emails','gentle']],
+  'tour-demo-2':[['scrape is live','.kpis','gentle']],
   'tour-demo-3':[['radius map','#map','gentle']],
   'tour-demo-4':[['the pipeline','#pipe','gentle'],['live feed','#feed','tight']],
   'tour-demo-5':[["today's caps",'#caps','gentle'],['cold email','#st6','gentle']],
@@ -1650,10 +1684,12 @@ const CAMERA_CUES={
 let camCues=[],camIdx=0;
 function armCamera(file){
   window.__camFile=file;
-  if(!phoneBoard()){camCues=[];camIdx=0;return;}
   const words=(clips[file]&&clips[file].words)||[];
-  camCues=(CAMERA_CUES[file]||[]).map(([phrase,sel,kind])=>({sel,kind,t:cueTime(words,phrase)})).filter(c=>c.t!=null).sort((a,b)=>a.t-b.t);
+  const raw=(CAMERA_CUES[file]||[]).map(([phrase,sel,kind])=>({sel,kind,phrase,t:cueTime(words,phrase)})).filter(c=>c.t!=null);
+  camCues=holdViews(words,raw).sort((a,b)=>a.t-b.t);
   camIdx=0;
+  window.__camViews=window.__camViews||{};
+  window.__camViews[file]=camCues.map(v=>({sel:v.sel,start:+v.t.toFixed(2),end:+v.until.toFixed(2),sentence:v.text}));
 }
 function moveCameraTo(sel,kind){
   if(!phoneBoard())return;
@@ -1668,8 +1704,15 @@ function moveCameraTo(sel,kind){
   if(el){el.classList.add('demo-hot');placeCursor(el,$('#demo-frame'));}
 }
 function followCamera(file,t){
-  if(!phoneBoard()||!detourLock)return;
-  while(camIdx<camCues.length&&t+0.15>=camCues[camIdx].t){const c=camCues[camIdx++];moveCameraTo(c.sel,c.kind);}
+  if(!detourLock)return;
+  while(camIdx<camCues.length&&t+0.08>=camCues[camIdx].t){
+    const c=camCues[camIdx++];
+    if(phoneBoard())moveCameraTo(c.sel,c.kind);
+    else{
+      const el=q(frameDoc(),c.sel);
+      if(el){scrollInFrame(el,true);placeCursor(el,$('#demo-frame'));}
+    }
+  }
 }
 let frameZoom={scale:1,ox:0,oy:0};
 let freezeFrame=false;
@@ -1982,8 +2025,8 @@ async function runDetour(d,my){
   if(!detourReady(d)||my!==token)return false;
   detourLock=true;
   placeCaption();
-  if(d.anchor)jumpToId(d.anchor);
   const saved=window.scrollY;
+  if(d.anchor)jumpToId(d.anchor);
   detourSaved=saved;
   window.__detourLog=window.__detourLog||[];
   window.__detour={id:d.id,phase:'open',savedY:saved};
@@ -2029,6 +2072,12 @@ async function runDetour(d,my){
     }
     window.__detour={id:d.id,phase:'beat',selector:beat.selector,savedY:saved,where:onPlan?'plan':'page'};
     window.__detourLog.push({id:d.id,phase:'beat',selector:beat.selector,selectors:sels,where:onPlan?'plan':'page',opened,savedY:saved,zoom});
+    if(shown&&!onPlan&&i===d.audio.length-1){
+      clearHot();
+      restorePlan(saved);
+      fadeOutDetour();
+      shown=false;
+    }
     const next=d.audio[i+1]||d.clip;
     const nextAt=d.audio[i+1]?0:d.resume;
     const why=await playSegment(name,my,0,Infinity,(t)=>{
@@ -2097,6 +2146,14 @@ function easeTo(y){
   };
   scrollAnim=requestAnimationFrame(step);
 }
+function cueOffset(){
+  const cc=document.getElementById('cc');
+  if(cc&&cc.classList.contains('on')&&!detourLock){
+    return 8+Math.max(cc.offsetHeight||0,104)+6;
+  }
+  const header=document.querySelector('header');
+  return (header?header.offsetHeight:64)+16;
+}
 function scrollToId(id){
   if(!id)return;
   currentTarget=id;
@@ -2106,9 +2163,7 @@ function scrollToId(id){
     if(gen!==scrollGen||userHold)return;
     const el=document.getElementById(id);
     if(!el)return;
-    const header=document.querySelector('header');
-    const off=(header?header.offsetHeight:64)+16;
-    const y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-off);
+    const y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-cueOffset());
     easeTo(y);
   });
 }
@@ -2226,6 +2281,7 @@ async function tour(){
   $('#play').textContent='■';$('#play').setAttribute('aria-pressed','true');
   $('#pstate').textContent='Playing… tap to stop';
   $('#cc').classList.add('on');
+  placeCaption();
   hideHint();
   const rp=$('#resume-tour');if(rp)rp.hidden=true;userHold=false;
   await preloadP;

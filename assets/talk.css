@@ -1,0 +1,345 @@
+/* Talk to Chase's AI. The orb docks in the bottom-right, clear of the
+   centered tour Resume pill. */
+#talk {
+  font-family: Geist, system-ui, sans-serif;
+  color: #eef0f2;
+}
+.talk-dock {
+  position: fixed;
+  z-index: 80;
+  right: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  width: 76px;
+  height: 76px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.talk-dock canvas {
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+}
+.talk-dock:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 4px;
+}
+.talk-dock.is-fallback {
+  opacity: 0.72;
+}
+@media (max-width: 700px) {
+  .talk-dock, .talk-dock canvas {
+    width: 60px;
+    height: 60px;
+  }
+  .talk-dock {
+    bottom: calc(156px + env(safe-area-inset-bottom));
+  }
+  .talk-sheet {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  #talk-orb-stage {
+    width: 70vw;
+    height: 70vw;
+  }
+}
+body:has(#cc.on) .talk-dock {
+  bottom: calc(156px + env(safe-area-inset-bottom));
+}
+.talk-lit {
+  outline: 2px solid #ffd700 !important;
+  outline-offset: 4px;
+  border-radius: 18px;
+  box-shadow: 0 0 0 6px rgba(255, 215, 0, 0.22) !important;
+}
+.talk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.45);
+}
+.talk-sheet[hidden],
+.talk-backdrop[hidden] { display: none !important; }
+html.talk-open,
+html.talk-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  height: 100%;
+}
+#talk-orb-stage {
+  position: relative;
+  width: min(70vw, 520px);
+  height: min(70vw, 520px);
+  margin: 4px auto 0;
+}
+#talk-orb-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transform-origin: center;
+}
+#talk-orb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+#talk-debug {
+  max-height: 88px;
+  overflow: auto;
+  margin: 0;
+  color: #8a929c;
+  font: 10px/1.35 ui-monospace, monospace;
+  white-space: pre-wrap;
+}
+.talk-sheet {
+  position: fixed;
+  z-index: 61;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: min(92dvh, 820px);
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 22px;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  background:
+    radial-gradient(420px 180px at 50% 0%, rgba(30, 95, 59, 0.45), transparent 70%),
+    #07080a;
+  box-shadow: 0 24px 80px -28px #000;
+}
+.talk-sheet h2 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+}
+.talk-status {
+  margin: 2px 0 0;
+  color: #eef0f2;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.talk-orb {
+  width: 132px;
+  height: 132px;
+  margin: 4px auto 0;
+  border-radius: 50%;
+  position: relative;
+  background:
+    radial-gradient(circle at 32% 30%, #fff3a0, #ffd700 26%, transparent 42%),
+    radial-gradient(circle at 50% 62%, #3ddc84, #1e5f3b 58%, #07080a 76%);
+  box-shadow: 0 0 0 10px rgba(61, 220, 132, 0.12), 0 0 36px rgba(255, 215, 0, 0.35);
+  transform: scale(1);
+}
+.talk-orb:before,
+.talk-orb:after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  animation: talk-ring 2.4s ease-out infinite;
+}
+.talk-orb:after {
+  inset: -28px;
+  animation-delay: 0.8s;
+}
+.talk-orb.is-quiet:before,
+.talk-orb.is-quiet:after {
+  animation: none;
+  opacity: 0.35;
+}
+@keyframes talk-ring {
+  0% { transform: scale(0.86); opacity: 0.7; }
+  100% { transform: scale(1.08); opacity: 0; }
+}
+.talk-bars {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 36px;
+}
+.talk-bars i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(#7ee8ff, #2aa8ff);
+}
+.talk-log {
+  flex: 1 1 auto;
+  min-height: 132px;
+  max-height: 220px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 2px;
+}
+.talk-line {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #14171b;
+  border: 1px solid #22262c;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.talk-line b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #ffd700;
+}
+.talk-line.is-user b {
+  color: #3ddc84;
+}
+.talk-line.is-live {
+  border-color: rgba(255, 215, 0, 0.35);
+}
+.talk-end {
+  appearance: none;
+  width: 100%;
+  min-height: 64px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 90, 106, 0.7);
+  background: #3a1218;
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+}
+.talk-end:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 3px;
+}
+.talk-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.talk-x {
+  appearance: none;
+  border: 1px solid #22262c;
+  background: #14171b;
+  color: #eef0f2;
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+.talk-modes { display: flex; gap: 6px; }
+.talk-tab {
+  flex: 1;
+  appearance: none;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid #22262c;
+  background: #14171b;
+  color: #c9ced3;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.talk-tab.is-on {
+  background: #ffd700;
+  color: #07080a;
+  border-color: rgba(255, 215, 0, 0.8);
+}
+#talk-pane-talk[hidden],
+#talk-chat-pane[hidden] { display: none; }
+#talk-chat-pane { min-height: 180px; }
+.talk-camrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#talk-cam {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  background: #14171b;
+  color: #ffd700;
+  font-family: inherit;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+#talk-cam[aria-pressed="true"] {
+  border-color: rgba(255, 90, 106, 0.8);
+  color: #fff;
+  background: #3a1218;
+}
+.talk-self {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  background: #07080a;
+  flex: 0 0 auto;
+}
+.talk-self video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.talk-self.is-preview {
+  background: radial-gradient(circle at 35% 30%, #ffe38a, #1e5f3b 58%, #07080a);
+}
+@media (min-width: 800px) {
+  .talk-sheet {
+    left: auto;
+    width: min(400px, calc(100% - 32px));
+  }
+  .talk-log {
+    max-height: 260px;
+  }
+}
+@media (max-width: 700px) {
+  .talk-sheet {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  #talk-orb-stage {
+    width: 70vw;
+    height: 70vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talk-orb:before,
+  .talk-orb:after {
+    animation: none;
+  }
+}

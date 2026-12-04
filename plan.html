@@ -3,6 +3,10 @@
 <title>Infinite AI × ALIVE — The Plan</title>
 <link rel="icon" href="alive-white.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/talk.css">
+<link rel="stylesheet" href="assets/talk-chat.css">
+<script src="assets/talk-chat.js"></script>
+<script src="assets/talk.js" defer></script>
 <style>
 :root{--bg:#07080a;--panel:#0f1114;--panel2:#14171b;--line:#22262c;--gold:#FFD700;--green:#1E5F3B;--live:#3ddc84;--txt:#eef0f2;--mut:#8a929c;--pink:#ff4fb8}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Geist,system-ui,sans-serif}html{scroll-behavior:smooth;overflow-x:clip}
@@ -151,7 +155,7 @@ html.enh .rv:not(.in){opacity:0;transform:translateY(26px) scale(.985)}
 @media(max-width:700px){header .fm,header .pill.theirs{display:none}.inf{font-size:16px}.brand img{height:26px}html,body{overflow-x:hidden}}
 
 @media(max-width:1100px){.hero,.brainwrap{grid-template-columns:1fr}.flow1{grid-template-columns:repeat(4,1fr)}.tlm{grid-template-columns:1fr}.hero h1{font-size:32px}.f1:after{display:none}}
-</style></head><body><canvas id="stars"></canvas><div class="wrap">
+</style></head><body><div id="talk"></div><canvas id="stars"></canvas><div class="wrap">
 <header>
   <nav class="mininav" aria-label="Pages"><a href="index.html">Dashboard</a><span>·</span><a href="plan.html" class="on">The plan</a></nav>
   <div class="brand"><span class="inf">INFINITE AI</span><span class="x">×</span><img src="alive-white.png" alt="ALIVE"><span class="pill theirs">ALIVE's own</span><span class="fm">Force Multiplier</span></div>

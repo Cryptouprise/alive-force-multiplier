@@ -1,0 +1,202 @@
+/* Chat mode for Talk to Chase. Scoped to the mount, plus a page highlight and video lightbox. */
+.talk-chat, .talk-chat * { box-sizing: border-box; }
+.talk-chat {
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #07080a;
+  color: #eef0f2;
+  font-family: Geist, system-ui, sans-serif;
+  overflow: hidden;
+}
+.talk-chat .talk-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 8px;
+}
+.talk-chat .talk-empty {
+  margin: auto 8px;
+  color: #8a929c;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+.talk-chat .talk-row {
+  max-width: min(92%, 520px);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.talk-chat .talk-row.user {
+  align-self: flex-end;
+  background: #14171b;
+  border: 1px solid rgba(255, 215, 0, .5);
+}
+.talk-chat .talk-row.assistant {
+  align-self: flex-start;
+  background: #0f1114;
+  border: 1px solid rgba(61, 220, 132, .4);
+}
+.talk-chat .talk-row.error {
+  align-self: stretch;
+  max-width: none;
+  color: #FFD700;
+  background: rgba(255, 215, 0, .08);
+  border: 1px solid rgba(255, 215, 0, .35);
+  text-align: center;
+}
+.talk-chat .talk-row img, .talk-chat .talk-chat .talk-shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 180px;
+  border-radius: 10px;
+  margin-top: 8px;
+  object-fit: cover;
+}
+.talk-chat .talk-tool {
+  align-self: center;
+  color: #FFD700;
+  font-size: 12px;
+  letter-spacing: .2px;
+}
+.talk-chat .talk-compose {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  background: #0f1114;
+  border-top: 1px solid #22262c;
+  max-width: 100%;
+}
+.talk-chat .talk-shots {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  overflow: hidden;
+}
+.talk-chat .talk-shot {
+  position: relative;
+  flex: 0 0 auto;
+}
+.talk-shot img { margin: 0; width: 64px; height: 64px; object-fit: cover; border: 1px solid rgba(255, 215, 0, .4); }
+.talk-chat .talk-shot button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: #FFD700;
+  color: #111;
+  font-weight: 800;
+  line-height: 20px;
+  padding: 0;
+}
+.talk-chat .talk-input {
+  flex: 1 1 120px;
+  min-width: 0;
+  max-width: 100%;
+  background: #14171b;
+  color: #eef0f2;
+  border: 1px solid #22262c;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: 16px/1.35 Geist, system-ui, sans-serif;
+  resize: none;
+  max-height: 120px;
+  field-sizing: content;
+}
+.talk-chat .talk-input:focus { outline: 1px solid rgba(255, 215, 0, .7); }
+.talk-chat .talk-icon, .talk-chat .talk-send {
+  flex: 0 0 auto;
+  height: 42px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.talk-chat .talk-icon {
+  width: 42px;
+  background: transparent;
+  color: #FFD700;
+  border: 1px solid rgba(255, 215, 0, .5);
+  font-size: 18px;
+}
+.talk-chat .talk-send {
+  background: #FFD700;
+  color: #111;
+  border: 0;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.talk-chat .talk-send:disabled, .talk-chat .talk-icon:disabled { opacity: .45; cursor: default; }
+.talk-chat .talk-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.talk-glow {
+  scroll-margin-top: 96px;
+  scroll-margin-bottom: 40vh;
+  outline: 2px solid #FFD700 !important;
+  border-radius: 12px;
+  animation: talk-glow 2s ease;
+}
+@keyframes talk-glow {
+  0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, .85); }
+  35% { box-shadow: 0 0 0 6px rgba(255, 215, 0, .28), 0 0 36px 8px rgba(255, 215, 0, .7); }
+  100% { box-shadow: 0 0 0 2px rgba(255, 215, 0, .25), 0 0 18px rgba(255, 215, 0, .35); }
+}
+
+.talk-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(7, 8, 10, .92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow: hidden;
+}
+.talk-lb video {
+  width: min(960px, 100%);
+  max-height: calc(100vh - 72px);
+  max-height: calc(100dvh - 72px);
+  background: #000;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, .45);
+}
+.talk-lb-x {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 215, 0, .5);
+  background: #07080a;
+  color: #FFD700;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talk-glow { animation: none; box-shadow: 0 0 0 2px #FFD700, 0 0 24px rgba(255, 215, 0, .55); }
+}

@@ -196,12 +196,16 @@ function mount() {
   }
   root.appendChild(backdrop);
   root.appendChild(sheet);
-  btn.addEventListener("click", onLaunch);
+  btn.addEventListener("click", () => {
+    armAudio();
+    onLaunch();
+  });
   $("#talk-end", sheet).addEventListener("click", () => shutdown());
   $("#talk-x", sheet).addEventListener("click", () => shutdown());
   $("#talk-cam", sheet).addEventListener("click", toggleCamera);
   sheet.querySelectorAll(".talk-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
+      armAudio();
       const name = tab.getAttribute("data-pane");
       setPane(name);
       if (name === "talk") startVoice();
@@ -210,6 +214,21 @@ function mount() {
   backdrop.addEventListener("click", () => closeSheet());
   tryMountChat();
   TalkShared.endCall = shutdown;
+  TalkShared.speak = sayAloud;
+  document.addEventListener("touchmove", (event) => {
+    if (!document.documentElement.classList.contains("talk-open")) return;
+    const sheet = document.querySelector(".talk-sheet");
+    if (sheet && sheet.contains(event.target)) return;
+    event.preventDefault();
+  }, { passive: false });
+  if (!Element.prototype.__talkScroll) {
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.__talkScroll = true;
+    Element.prototype.scrollIntoView = function talkScroll(...args) {
+      if (document.documentElement.classList.contains("talk-open") && !(window.TalkShared && window.TalkShared.look)) return undefined;
+      return original.apply(this, args);
+    };
+  }
   startOrb();
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !sheet.hidden) endCall("user");
@@ -398,13 +417,14 @@ function startOrb() {
     const dock = $("#talk-dock");
     if (dock) dock.dataset.mood = mood;
     if (bigCanvas) bigCanvas.dataset.mood = mood;
-    const paint = (canvas) => {
-      if (!canvas) return;
-      fitCanvas(canvas);
-      paintOrb(canvas.getContext("2d"), canvas.width, now, level, mood, reduce, slow);
-    };
-    paint(dockCanvas);
-    paint(bigCanvas);
+    if (dockCanvas) {
+      fitCanvas(dockCanvas);
+      paintDock(dockCanvas.getContext("2d"), dockCanvas.width, now, level, reduce);
+    }
+    if (bigCanvas) {
+      fitCanvas(bigCanvas);
+      drawJarvis(bigCanvas, now, level, reduce, slow);
+    }
   };
   const loop = (now) => {
     draw(now);
@@ -413,104 +433,282 @@ function startOrb() {
   loop(0);
 }
 
-function shapeProfile(angle, which) {
-  if (which === 0) return 0.72 + 0.28 * Math.cos(angle * 3);
-  if (which === 1) return 0.88 + 0.12 * Math.cos(angle * 6);
-  if (which === 2) return 0.48 + 0.52 * Math.pow(Math.cos(angle * 2.5), 2);
-  return 0.84 + 0.12 * Math.sin(angle * 2) + 0.08 * Math.cos(angle * 5);
-}
-
-function morphRadius(angle, phase) {
-  const cycle = ((phase % 4) + 4) % 4;
-  const index = Math.floor(cycle);
-  const raw = cycle - index;
-  const blend = raw * raw * (3 - 2 * raw);
-  return shapeProfile(angle, index) * (1 - blend) + shapeProfile(angle, (index + 1) % 4) * blend;
-}
-
-function traceShape(ctx, radius, phase, rotation) {
-  const samples = 72;
-  ctx.beginPath();
-  for (let i = 0; i <= samples; i += 1) {
-    const a = rotation + (i / samples) * Math.PI * 2;
-    const r = radius * morphRadius(a, phase);
-    const x = Math.cos(a) * r;
-    const y = Math.sin(a) * r;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-}
-
-function paintOrb(ctx, size, now, level, mood, reduce, slow) {
-  const t = reduce ? 0.2 : now / 1000;
+function paintDock(ctx, size, now, level, reduce) {
+  const t = reduce ? 0 : now / 1000;
   const energy = Math.max(0, Math.min(1, level));
-  const tempo = reduce ? 0.15 : 0.35 + energy * 1.35;
-  const scale = 0.92 + energy * 0.42;
-  const glow = slow > 3 ? 8 : 16 + energy * 36;
-  const particles = slow > 2 ? 12 : 56;
   ctx.clearRect(0, 0, size, size);
   ctx.save();
   ctx.translate(size / 2, size / 2);
-  const breathe = 1 + Math.sin(t * (reduce ? 0.6 : 1.3)) * 0.06 + energy * 0.08;
-  const aura = ctx.createRadialGradient(0, 0, size * 0.08, 0, 0, size * 0.5 * breathe);
-  aura.addColorStop(0, "rgba(255,246,194,0.55)");
-  aura.addColorStop(0.28, "rgba(255,215,0,0.28)");
-  aura.addColorStop(0.55, "rgba(155,107,255,0.18)");
-  aura.addColorStop(0.78, "rgba(61,220,132,0.1)");
-  aura.addColorStop(1, "rgba(7,8,10,0)");
+  const breathe = 1 + Math.sin(t * 1.4) * 0.04 + energy * 0.08;
+  const aura = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.48 * breathe);
+  aura.addColorStop(0, "rgba(230,250,255,0.95)");
+  aura.addColorStop(0.18, "rgba(80,210,255,0.55)");
+  aura.addColorStop(0.45, "rgba(20,90,180,0.18)");
+  aura.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = aura;
   ctx.beginPath();
-  ctx.arc(0, 0, size * 0.5 * breathe, 0, Math.PI * 2);
+  ctx.arc(0, 0, size * 0.48 * breathe, 0, Math.PI * 2);
   ctx.fill();
-  ctx.globalCompositeOperation = "lighter";
-  const layers = [
-    { span: 0.44, speed: 0.18, spin: 0.22, hue: "255,215,0", phase: 0.1 },
-    { span: 0.34, speed: 0.32, spin: -0.31, hue: "61,220,132", phase: 1.3 },
-    { span: 0.26, speed: 0.47, spin: 0.46, hue: "255,79,184", phase: 2.2 },
-    { span: 0.18, speed: 0.63, spin: -0.58, hue: "167,139,250", phase: 3.1 },
-    { span: 0.12, speed: 0.84, spin: 0.72, hue: "255,246,194", phase: 0.7 },
-  ];
-  layers.forEach((layer) => {
-    const phase = layer.phase + t * layer.speed * tempo * 4;
-    const rotation = t * layer.spin * (0.6 + energy);
-    const radius = size * layer.span * scale;
-    traceShape(ctx, radius, phase, rotation);
-    const fill = ctx.createRadialGradient(0, 0, radius * 0.1, 0, 0, radius);
-    fill.addColorStop(0, "rgba(" + layer.hue + ",0.55)");
-    fill.addColorStop(0.55, "rgba(" + layer.hue + ",0.22)");
-    fill.addColorStop(1, "rgba(" + layer.hue + ",0.02)");
-    ctx.shadowColor = "rgba(" + layer.hue + ",0.95)";
-    ctx.shadowBlur = glow;
-    ctx.fillStyle = fill;
-    ctx.globalAlpha = 0.85;
-    ctx.fill();
-    ctx.lineWidth = 2 + energy * 3;
-    ctx.strokeStyle = "rgba(" + layer.hue + ",0.95)";
-    ctx.stroke();
-  });
-  ctx.shadowBlur = slow > 2 ? 0 : glow * 0.45;
-  for (let i = 0; i < particles; i += 1) {
-    const orbit = t * (0.4 + energy * 1.1) * (i % 2 ? 1 : -1) + (i / particles) * Math.PI * 2;
-    const ring = size * (0.16 + (i % 5) * 0.07) * scale;
-    const hue = i % 4 === 0 ? "255,215,0" : i % 4 === 1 ? "61,220,132" : i % 4 === 2 ? "255,79,184" : "167,139,250";
-    ctx.fillStyle = "rgba(" + hue + "," + (0.45 + energy * 0.5) + ")";
-    ctx.beginPath();
-    ctx.arc(Math.cos(orbit) * ring, Math.sin(orbit) * ring, 1.2 + energy * 3.2 + (i % 3), 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.shadowBlur = glow;
-  const core = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.18 * scale);
-  core.addColorStop(0, "#fff6c2");
-  core.addColorStop(0.35, mood === "user" ? "#3ddc84" : "#ffd700");
-  core.addColorStop(0.7, "rgba(167,139,250,0.45)");
-  core.addColorStop(1, "rgba(7,8,10,0)");
-  ctx.fillStyle = core;
-  ctx.globalAlpha = 1;
+  ctx.strokeStyle = "rgba(120,220,255,0.8)";
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.arc(0, 0, size * 0.18 * scale, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.ellipse(0, 0, size * 0.34, size * 0.12, t * 0.4, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.restore();
+}
+
+const JARVIS_MAX = 1200;
+const jarvis = { gl: null, canvas: null, count: JARVIS_MAX };
+
+function glShader(gl, type, source) {
+  const shader = gl.createShader(type);
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    console.warn(gl.getShaderInfoLog(shader));
+    return null;
+  }
+  return shader;
+}
+
+function glProgram(gl, vs, fs) {
+  const vert = glShader(gl, gl.VERTEX_SHADER, vs);
+  const frag = glShader(gl, gl.FRAGMENT_SHADER, fs);
+  if (!vert || !frag) return null;
+  const program = gl.createProgram();
+  gl.attachShader(program, vert);
+  gl.attachShader(program, frag);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.warn(gl.getProgramInfoLog(program));
+    return null;
+  }
+  return program;
+}
+
+function bufferData(gl, array, usage) {
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, array, usage || gl.STATIC_DRAW);
+  return buffer;
+}
+
+function ensureJarvis(canvas) {
+  if (jarvis.gl && jarvis.canvas === canvas) return jarvis.gl;
+  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) return null;
+  const quadVs = "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}";
+  const quadFs = [
+    "precision mediump float;",
+    "uniform vec2 uRes;uniform float uTime;uniform float uLevel;uniform float uReduce;",
+    "float jag(float ang){",
+    "return sin(ang*9.0+uTime*1.6)*0.42+sin(ang*21.0-uTime*2.2)*0.33+sin(ang*43.0+1.7)*0.25;",
+    "}",
+    "void main(){",
+    "vec2 p=(gl_FragCoord.xy-0.5*uRes)/min(uRes.x,uRes.y);",
+    "float r=length(p);float ang=atan(p.y,p.x);",
+    "float amp=0.012+uLevel*0.07;",
+    "vec3 col=vec3(0.0);",
+    "col+=vec3(1.0)*exp(-r*r*40.0)*1.15;",
+    "col+=vec3(0.45,0.9,1.0)*exp(-r*r*14.0)*0.55;",
+    "float inner=0.11+jag(ang*1.3)*amp*0.35;",
+    "col+=vec3(0.25,0.72,1.0)*exp(-abs(r-inner)*55.0)*0.9;",
+    "float rim=0.27+jag(ang)*amp;",
+    "col+=vec3(0.35,0.92,1.0)*exp(-abs(r-rim)*70.0)*(0.85+uLevel*1.4);",
+    "col+=vec3(0.05,0.28,0.6)*smoothstep(rim,0.05,r)*0.22;",
+    "float flare=exp(-abs(p.y)*52.0)*exp(-p.x*p.x*4.2);",
+    "col+=vec3(0.8,0.95,1.0)*flare;",
+    "float eq=length(vec2(p.x/0.46,p.y/0.04));",
+    "col+=vec3(0.75,0.9,1.0)*exp(-abs(eq-1.0)*28.0)*0.85;",
+    "float eq2=length(vec2(p.x/0.40,p.y/0.026));",
+    "col+=vec3(1.0,0.46,0.16)*exp(-abs(eq2-1.0)*36.0)*0.95;",
+    "float hud=exp(-abs(r-0.46)*160.0);",
+    "col+=vec3(0.72,0.86,1.0)*hud*0.8;",
+    "float tick=smoothstep(0.08,0.0,abs(fract(ang*36.0)-0.5)-0.36);",
+    "col+=vec3(0.8,0.9,1.0)*tick*exp(-abs(r-0.46)*48.0)*0.9;",
+    "vec2 gA=vec2(cos(2.25),sin(2.25))*0.46;",
+    "vec2 gB=vec2(cos(-0.85),sin(-0.85))*0.46;",
+    "col+=vec3(0.7,0.88,1.0)*(exp(-abs(length(p-gA)-0.045)*90.0)+exp(-abs(length(p-gB)-0.038)*90.0));",
+    "float dash=step(0.48,p.x)*step(p.x,0.62)*smoothstep(0.22,0.02,abs(fract(p.y*22.0)-0.5));",
+    "col+=vec3(0.65,0.85,1.0)*dash*step(0.08,abs(p.y))*0.55;",
+    "float leftArc=smoothstep(0.55,0.0,abs(ang-3.05))*exp(-abs(r-0.49)*55.0);",
+    "float lowArc=smoothstep(0.5,0.0,abs(ang+0.75))*exp(-abs(r-0.48)*55.0);",
+    "col+=vec3(1.0,0.42,0.12)*(leftArc+lowArc);",
+    "float wave=fract(uTime/3.2);",
+    "col+=vec3(0.45,0.9,1.0)*exp(-abs(r-(0.05+wave*0.42))*90.0)*(1.0-wave);",
+    "float a=clamp(max(col.r,max(col.g,col.b)),0.0,1.0);",
+    "gl_FragColor=vec4(col*a,a);",
+    "}",
+  ].join("");
+  const pointVs = [
+    "attribute vec3 aPos;attribute float aSeed;",
+    "uniform float uTime;uniform float uLevel;uniform float uFit;uniform float uSpin;",
+    "varying float vSeed;varying float vFade;",
+    "void main(){",
+    "float cy=cos(uSpin),sy=sin(uSpin);",
+    "vec3 p=vec3(cy*aPos.x+sy*aPos.z,aPos.y,-sy*aPos.x+cy*aPos.z);",
+    "float fade=0.25+0.75*abs(sin(uTime*1.3+aSeed*9.0));",
+    "float z=2.35+p.z*uFit;",
+    "gl_Position=vec4(p.xy*uFit/z,0.0,1.0);",
+    "gl_PointSize=clamp((2.4+uLevel*4.0+fade*2.2)*(6.5/z),1.0,16.0);",
+    "vSeed=aSeed;vFade=fade*(0.35+0.65*p.z);",
+    "}",
+  ].join("");
+  const pointFs = [
+    "precision mediump float;varying float vFade;",
+    "void main(){vec2 q=gl_PointCoord*2.0-1.0;float d=dot(q,q);if(d>1.0)discard;",
+    "float a=exp(-d*2.8)*vFade;gl_FragColor=vec4(vec3(0.62,0.92,1.0)*a,a);}",
+  ].join("");
+  const ringVs = [
+    "attribute vec3 aPos;attribute float aKind;",
+    "uniform float uSpin;uniform float uTilt;uniform float uYaw;uniform float uFit;uniform float uGrow;",
+    "varying float vKind;",
+    "void main(){",
+    "vec3 q=aPos*uGrow;",
+    "float c=cos(uSpin),s=sin(uSpin);",
+    "q=vec3(c*q.x-s*q.y,s*q.x+c*q.y,q.z);",
+    "float cx=cos(uTilt),sx=sin(uTilt);",
+    "q=vec3(q.x,cx*q.y-sx*q.z,sx*q.y+cx*q.z);",
+    "float cz=cos(uYaw),sz=sin(uYaw);",
+    "q=vec3(cz*q.x-sz*q.z,q.y,sz*q.x+cz*q.z);",
+    "float z=2.55+q.z;",
+    "gl_Position=vec4(q.x*uFit/z,q.y*uFit/z,0.0,1.0);",
+    "vKind=aKind;",
+    "}",
+  ].join("");
+  const ringFs = [
+    "precision mediump float;varying float vKind;uniform float uAlpha;",
+    "void main(){",
+    "vec3 col=vKind>0.5?vec3(1.0,0.5,0.18):vec3(0.86,0.93,1.0);",
+    "gl_FragColor=vec4(col*uAlpha,uAlpha);",
+    "}",
+  ].join("");
+  const glow = glProgram(gl, quadVs, quadFs);
+  const points = glProgram(gl, pointVs, pointFs);
+  const rings = glProgram(gl, ringVs, ringFs);
+  if (!glow || !points || !rings) return null;
+  const quad = bufferData(gl, new Float32Array([-1, -1, 3, -1, -1, 3]));
+  const seeds = new Float32Array(JARVIS_MAX);
+  const pos = new Float32Array(JARVIS_MAX * 3);
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < JARVIS_MAX; i += 1) {
+    const y = 1 - (i / (JARVIS_MAX - 1)) * 2;
+    const radius = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = golden * i;
+    pos[i * 3] = Math.cos(theta) * radius;
+    pos[i * 3 + 1] = y;
+    pos[i * 3 + 2] = Math.sin(theta) * radius;
+    seeds[i] = Math.random();
+  }
+  const specs = [
+    { r: 0.86, tilt: 0.72, yaw: 0.35, spin: 0.33, ticks: 28, orange: 0 },
+    { r: 1.02, tilt: 1.05, yaw: 1.15, spin: -0.22, ticks: 22, orange: 0 },
+    { r: 1.16, tilt: 0.48, yaw: 2.0, spin: 0.16, ticks: 18, orange: 0 },
+    { r: 1.34, tilt: 1.42, yaw: 0.05, spin: 0.1, ticks: 48, orange: 1 },
+  ];
+  specs.forEach((spec) => {
+    const seg = 160;
+    const line = new Float32Array((seg + 1) * 3);
+    const kind = new Float32Array(seg + 1);
+    const ticks = [];
+    for (let i = 0; i <= seg; i += 1) {
+      const a = (i / seg) * Math.PI * 2;
+      line[i * 3] = Math.cos(a) * spec.r;
+      line[i * 3 + 1] = Math.sin(a) * spec.r;
+      const orange = spec.orange && ((a > 0.45 && a < 1.25) || (a > 3.7 && a < 4.55));
+      kind[i] = orange ? 1 : 0;
+    }
+    for (let i = 0; i < spec.ticks; i += 1) {
+      const a = (i / spec.ticks) * Math.PI * 2;
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      const inner = i % 8 === 0 ? 0.9 : 0.96;
+      const outer = i % 8 === 0 ? 1.12 : 1.05;
+      ticks.push(c * spec.r * inner, s * spec.r * inner, 0, c * spec.r * outer, s * spec.r * outer, 0);
+    }
+    spec.line = bufferData(gl, line);
+    spec.kind = bufferData(gl, kind);
+    spec.ticks = bufferData(gl, new Float32Array(ticks));
+    spec.tickCount = ticks.length / 3;
+    spec.segments = seg;
+  });
+  jarvis.gl = gl;
+  jarvis.canvas = canvas;
+  jarvis.glow = glow;
+  jarvis.points = points;
+  jarvis.rings = rings;
+  jarvis.quad = quad;
+  jarvis.pos = bufferData(gl, pos);
+  jarvis.seeds = bufferData(gl, seeds);
+  jarvis.specs = specs;
+  return gl;
+}
+
+function bindFloat(gl, program, buffer, name, size) {
+  const loc = gl.getAttribLocation(program, name);
+  if (loc < 0) return;
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+}
+
+function drawJarvis(canvas, now, level, reduce, slow) {
+  const gl = ensureJarvis(canvas);
+  if (!gl) {
+    const ctx = canvas.getContext("2d");
+    if (ctx) paintDock(ctx, canvas.width, now, level, reduce);
+    return;
+  }
+  const t = reduce ? 0.4 : now / 1000;
+  const energy = Math.max(0, Math.min(1, level));
+  const fit = (0.86 + energy * 0.12) * (1 + Math.sin(t * 1.4) * (reduce ? 0.01 : 0.025));
+  const count = slow > 5 ? 140 : slow > 2 ? 360 : JARVIS_MAX;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE);
+  gl.useProgram(jarvis.points);
+  bindFloat(gl, jarvis.points, jarvis.pos, "aPos", 3);
+  bindFloat(gl, jarvis.points, jarvis.seeds, "aSeed", 1);
+  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uTime"), t);
+  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uLevel"), energy);
+  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uFit"), fit * 0.42);
+  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uSpin"), -t * (reduce ? 0.2 : 0.7 + energy));
+  gl.drawArrays(gl.POINTS, 0, Math.max(40, Math.floor(count * 0.4)));
+  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uFit"), fit * 0.72);
+  gl.uniform1f(gl.getUniformLocation(jarvis.points, "uSpin"), t * (reduce ? 0.12 : 0.4 + energy * 0.7));
+  gl.drawArrays(gl.POINTS, 0, count);
+  gl.useProgram(jarvis.rings);
+  const ringFit = fit * 1.05;
+  jarvis.specs.forEach((spec, index) => {
+    gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uSpin"), t * spec.spin * (reduce ? 0.25 : 1 + energy));
+    gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uTilt"), spec.tilt);
+    gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uYaw"), spec.yaw);
+    gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uFit"), ringFit);
+    [1.035, 1, 0.965].forEach((grow, pass) => {
+      gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uGrow"), grow);
+      gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uAlpha"), pass === 1 ? 0.85 : 0.28);
+      bindFloat(gl, jarvis.rings, spec.line, "aPos", 3);
+      bindFloat(gl, jarvis.rings, spec.kind, "aKind", 1);
+      gl.drawArrays(gl.LINE_STRIP, 0, spec.segments + 1);
+    });
+    if (index !== 1 || slow < 4) {
+      gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uGrow"), 1);
+      gl.uniform1f(gl.getUniformLocation(jarvis.rings, "uAlpha"), 0.7);
+      bindFloat(gl, jarvis.rings, spec.ticks, "aPos", 3);
+      gl.disableVertexAttribArray(gl.getAttribLocation(jarvis.rings, "aKind"));
+      gl.vertexAttrib1f(gl.getAttribLocation(jarvis.rings, "aKind"), 0);
+      gl.drawArrays(gl.LINES, 0, spec.tickCount);
+    }
+  });
+  gl.useProgram(jarvis.glow);
+  gl.uniform2f(gl.getUniformLocation(jarvis.glow, "uRes"), canvas.width, canvas.height);
+  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uTime"), t);
+  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uLevel"), energy);
+  gl.uniform1f(gl.getUniformLocation(jarvis.glow, "uReduce"), reduce ? 1 : 0);
+  bindFloat(gl, jarvis.glow, jarvis.quad, "a", 2);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 
 function showPreviewCamera() {
@@ -769,35 +967,82 @@ function commitLine(who, text, user) {
   renderLog();
 }
 
+const CAPTURE = params.get("capture") === "1";
+
 function unlockAudio() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
   if (!state.ctx) {
     state.ctx = new AC();
-    const buf = state.ctx.createBuffer(1, 1, state.ctx.sampleRate || 22050);
-    const src = state.ctx.createBufferSource();
-    src.buffer = buf;
-    src.connect(state.ctx.destination);
-    try { src.start(0); } catch (err) { /* already started */ }
-    state.mix = state.ctx.createGain();
     state.playGain = state.ctx.createGain();
-    state.silent = state.ctx.createGain();
-    state.silent.gain.value = 0;
-    state.analyser = state.ctx.createAnalyser();
-    state.analyser.fftSize = 256;
-    state.analyser.smoothingTimeConstant = 0.75;
     state.outAnalyser = state.ctx.createAnalyser();
     state.outAnalyser.fftSize = 256;
     state.outAnalyser.smoothingTimeConstant = 0.65;
     state.playGain.connect(state.outAnalyser);
-    state.outAnalyser.connect(state.mix);
-    state.mix.connect(state.analyser);
-    state.analyser.connect(state.silent);
-    state.silent.connect(state.ctx.destination);
+    state.outAnalyser.connect(state.ctx.destination);
+    if (CAPTURE) {
+      state.captureStream = state.ctx.createMediaStreamDestination();
+      state.playGain.connect(state.captureStream);
+      window.__talkCapture = state.captureStream.stream;
+      const proc = state.ctx.createScriptProcessor(4096, 1, 1);
+      const dump = [];
+      window.__talkSamples = dump;
+      proc.onaudioprocess = (event) => {
+        dump.push(new Float32Array(event.inputBuffer.getChannelData(0)));
+        event.outputBuffer.getChannelData(0).fill(0);
+      };
+      state.playGain.connect(proc);
+      const sink = state.ctx.createGain();
+      sink.gain.value = 0;
+      proc.connect(sink);
+      sink.connect(state.ctx.destination);
+      state.captureProc = proc;
+    }
+    window.__talkRate = state.ctx.sampleRate;
   }
+  const buf = state.ctx.createBuffer(1, 8, state.ctx.sampleRate);
+  const src = state.ctx.createBufferSource();
+  src.buffer = buf;
+  src.connect(state.ctx.destination);
+  try { src.start(0); } catch (err) { /* already started */ }
   const resume = state.ctx.resume();
   if (resume && typeof resume.catch === "function") resume.catch(() => {});
   return state.ctx;
+}
+
+function unlockTts() {
+  if (!window.speechSynthesis) return;
+  try {
+    const blip = new SpeechSynthesisUtterance(" ");
+    blip.volume = 0;
+    window.speechSynthesis.speak(blip);
+  } catch (err) { /* tts locked */ }
+}
+
+function armAudio() {
+  unlockAudio();
+  unlockTts();
+}
+
+function sayAloud(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean || !window.speechSynthesis) return;
+  try { window.speechSynthesis.cancel(); } catch (err) { /* none playing */ }
+  const utterance = new SpeechSynthesisUtterance(clean.slice(0, 420));
+  utterance.rate = 1;
+  window.speechSynthesis.speak(utterance);
+}
+
+function voiceFallback(message) {
+  if (state.voiceDown || state.ended) return;
+  state.voiceDown = true;
+  TalkShared.voiceDown = true;
+  clearTimeout(state.audioWatch);
+  try { if (state.ws) state.ws.close(); } catch (err) { /* already closed */ }
+  stopPlayback();
+  setStatus(message);
+  setPane("chat");
+  sayAloud(message);
 }
 
 function pauseTour() {
@@ -853,6 +1098,17 @@ function startVoice() {
   openSheet();
   setPane("talk");
   setStatus("Connecting");
+  state.heardAgent = false;
+  state.voiceDown = false;
+  state.socketOpen = false;
+  TalkShared.voiceDown = false;
+  clearTimeout(state.audioWatch);
+  clearTimeout(state.connectWatch);
+  state.connectWatch = setTimeout(() => {
+    if (!state.socketOpen && !state.heardAgent && !state.ended) {
+      voiceFallback("The voice connection failed. Switching to chat so you still hear a reply.");
+    }
+  }, 4000);
   state.mode = "connecting";
   state.ended = false;
   unlockAudio();
@@ -1250,12 +1506,18 @@ function connectSocket(secret, instructions) {
   state.ws = ws;
   ws.binaryType = "arraybuffer";
   const fail = () => {
-    if (!state.ended && state.mode === "connecting") setFallback();
+    if (!state.ended && !state.heardAgent) {
+      voiceFallback("The voice connection failed. Switching to chat so you still hear a reply.");
+    }
   };
   const openTimer = setTimeout(fail, 12000);
   ws.onerror = fail;
   ws.onclose = () => {
     clearTimeout(openTimer);
+    if (!state.ended && !state.heardAgent && !state.voiceDown) {
+      voiceFallback("The voice connection dropped. Switching to chat so you still hear a reply.");
+      return;
+    }
     if (!state.ended && state.mode === "live") {
       setStatus("The voice connection dropped.");
       $("#talk-end").textContent = "Close";
@@ -1263,8 +1525,16 @@ function connectSocket(secret, instructions) {
     }
   };
   ws.onopen = () => {
+    state.socketOpen = true;
+    clearTimeout(state.connectWatch);
     dbg("socket", "open");
     ws.send(JSON.stringify({ type: "session.update", session: voiceSession(instructions) }));
+    clearTimeout(state.audioWatch);
+    state.audioWatch = setTimeout(() => {
+      if (!state.heardAgent && !state.ended) {
+        voiceFallback("No voice audio yet. Switching to chat so you still hear a reply.");
+      }
+    }, 4000);
   };
   ws.onmessage = (event) => {
     if (state.ended) return;
@@ -1285,7 +1555,7 @@ function handleEvent(msg, secret, openTimer) {
     const becameReady = !state.sessionReady;
     state.sessionReady = true;
     state.mode = "live";
-    setStatus("Listening\u2026");
+    setStatus("Listening");
     if (becameReady) flushPending();
     dbg(type, "ready");
     startMeter();
@@ -1310,7 +1580,7 @@ function handleEvent(msg, secret, openTimer) {
     return;
   }
   if (type === "input_audio_buffer.speech_started") {
-    stopPlayback();
+    if (state.micLevel > 0.07) stopPlayback();
     state.heardTurn = false;
     const lastLine = state.lines[state.lines.length - 1];
     if (!lastLine || !lastLine.user) {
@@ -1318,11 +1588,12 @@ function handleEvent(msg, secret, openTimer) {
       state.userHist = null;
       state.userLive = "";
     }
-    setStatus("Listening\u2026");
+    setStatus("Listening");
     dbg("speech_started", "");
     return;
   }
   if (type === "input_audio_buffer.speech_stopped") {
+    if (!state.sources.size) setStatus("Thinking");
     dbg("speech_stopped", "");
     return;
   }
@@ -1361,7 +1632,7 @@ function handleEvent(msg, secret, openTimer) {
       state.assistantLive = "";
       renderLog();
     }
-    if (state.mode === "live") setStatus("Listening\u2026");
+    if (state.mode === "live" && !state.sources.size) setStatus("Listening");
     return;
   }
   if (type === "error") {
@@ -1388,25 +1659,74 @@ function b64ToPcm(b64) {
   return new Int16Array(bytes.buffer);
 }
 
+function resamplePcm(int16, inRate, outRate) {
+  const input = new Float32Array(int16.length);
+  for (let i = 0; i < int16.length; i += 1) input[i] = int16[i] / 32768;
+  if (!outRate || inRate === outRate) return input;
+  const outLen = Math.max(1, Math.round(input.length * outRate / inRate));
+  const out = new Float32Array(outLen);
+  const step = inRate / outRate;
+  for (let i = 0; i < outLen; i += 1) {
+    const pos = i * step;
+    const i0 = Math.floor(pos);
+    const i1 = Math.min(input.length - 1, i0 + 1);
+    const frac = pos - i0;
+    out[i] = input[i0] * (1 - frac) + input[i1] * frac;
+  }
+  return out;
+}
+
 function playPcm(int16) {
   const ctx = state.ctx;
-  if (!ctx || !int16.length) return;
-  const floats = new Float32Array(int16.length);
-  for (let i = 0; i < int16.length; i += 1) floats[i] = int16[i] / 32768;
-  const buffer = ctx.createBuffer(1, floats.length, SAMPLE_RATE);
-  buffer.copyToChannel(floats, 0);
+  if (!ctx || !int16 || !int16.length) return;
+  if (ctx.state === "suspended") {
+    const resume = ctx.resume();
+    if (resume && typeof resume.catch === "function") resume.catch(() => {});
+  }
+  if (!state.playQueue) state.playQueue = [];
+  state.playQueue.push(resamplePcm(int16, SAMPLE_RATE, ctx.sampleRate));
+  schedulePlayback();
+  state.heardAgent = true;
+  clearTimeout(state.audioWatch);
+  setStatus("Speaking");
+}
+
+function schedulePlayback() {
+  const ctx = state.ctx;
+  if (!ctx || !state.playQueue || !state.playQueue.length) return;
+  const queued = state.playQueue;
+  state.playQueue = [];
+  let total = 0;
+  queued.forEach((chunk) => { total += chunk.length; });
+  const merged = new Float32Array(total);
+  let offset = 0;
+  queued.forEach((chunk) => {
+    merged.set(chunk, offset);
+    offset += chunk.length;
+  });
+  const buffer = ctx.createBuffer(1, merged.length, ctx.sampleRate);
+  buffer.copyToChannel(merged, 0);
   const src = ctx.createBufferSource();
   src.buffer = buffer;
   src.connect(state.playGain);
   const now = ctx.currentTime;
-  if (state.playAt < now + 0.05) state.playAt = now + 0.06;
-  src.start(state.playAt);
+  if (state.playAt < now + 0.02) state.playAt = now + 0.03;
+  try {
+    src.start(state.playAt);
+  } catch (err) {
+    return;
+  }
   state.playAt += buffer.duration;
   state.sources.add(src);
-  src.onended = () => state.sources.delete(src);
+  src.onended = () => {
+    state.sources.delete(src);
+    if (!state.sources.size && state.playQueue && state.playQueue.length) schedulePlayback();
+    else if (!state.sources.size && state.mode === "live") setStatus("Listening");
+  };
 }
 
 function stopPlayback() {
+  state.playQueue = [];
   state.playAt = 0;
   state.sources.forEach((src) => {
     try { src.stop(); } catch (err) { /* already stopped */ }
@@ -1430,7 +1750,7 @@ function startMeter() {
         sum += v * v;
       }
       const level = Math.min(1, Math.sqrt(sum / data.length) * 4);
-      if (orb) orb.style.transform = "scale(" + (1 + level * 0.18).toFixed(3) + ")";
+      if (orb) orb.dataset.level = level.toFixed(2);
       bars.forEach((bar, i) => {
         const sample = data[(i * 8) % data.length] || 128;
         const h = 6 + Math.min(1, Math.abs(sample - 128) / 40) * 28;

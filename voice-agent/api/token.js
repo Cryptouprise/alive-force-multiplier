@@ -15,7 +15,7 @@ export function isAllowedOrigin(origin) {
 export const TOKEN_TTL_SECONDS = 600;
 
 /** Light cap so a refreshed phone cannot mint tokens without limit. */
-export const MAX_TOKENS_PER_HOUR = 10;
+export const MAX_TOKENS_PER_HOUR = 30;
 const WINDOW_MS = 60 * 60 * 1000;
 
 const hits = new Map();

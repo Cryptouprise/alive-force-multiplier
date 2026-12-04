@@ -159,6 +159,10 @@ test("CORS origin stays the GitHub Pages site", () => {
   assert.deepEqual(ALLOW_ORIGINS, [ORIGIN, NETLIFY_ORIGIN]);
 });
 
+test("allows thirty tokens an hour from one phone", () => {
+  assert.equal(MAX_TOKENS_PER_HOUR, 30);
+});
+
 test("allows the Netlify site origin", async () => {
   const fetchImpl = async () => new Response(JSON.stringify({ value: "tok", expires_at: 1 }), { status: 200 });
   const res = await call("POST", { origin: NETLIFY_ORIGIN, fetchImpl, env: { XAI_API_KEY: "test-key" } });

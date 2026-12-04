@@ -477,7 +477,10 @@
             });
           }
           shared.history.push(message);
-          if (!calls.length) return false;
+          if (!calls.length) {
+            if (shared.voiceDown && acc.content && typeof shared.speak === "function") shared.speak(acc.content);
+            return false;
+          }
           let chain = Promise.resolve();
           message.tool_calls.forEach(function (call) {
             chain = chain.then(function () {

@@ -1,15 +1,15 @@
 {
   "segment": "tour-demo",
-  "pillar": "Homing beacon (scrape / enrich data). Plan.html section 01 is 'Page one, step by step · the homing beacon agent'. This is not one of the 16 named channel pillars; it is the first agent tour-3 calls 'one pillar.' The dashboard's REAL hero is the Las Colinas scrape.",
+  "pillar": "Homing beacon (scrape / enrich data). Plan.html section 01 is 'The dashboard, step by step · the homing beacon agent'. This is not one of the 16 named channel pillars; it is the first agent tour-3 calls 'one pillar.' The dashboard's REAL hero is the Las Colinas scrape.",
   "placement": {
     "insert_after_clip": "tour-2",
     "scene": "#s-one / #flow1",
     "anchor": "#pillar-scrape",
     "split_word": "locks onto",
-    "split_end_time_s": 2.86,
+    "split_end_time_s": 3.36,
     "recommended_resume_word": "skip",
-    "recommended_resume_start_time_s": 5.10,
-    "note": "Pause tour-2 at the end of 'locks onto' (2.86s). Play tour-demo-1 through tour-demo-6. Resume tour-2 at 'skip traces the owner…' (5.10s), which skips 'every business around the studio,' already shown on the dashboard. If you instead resume immediately after the split, the next word is 'every' at 2.86s (same timestamp as the end of 'onto'; the comma-space after 'onto' ends at 2.87s)."
+    "recommended_resume_start_time_s": 5.70,
+    "note": "Pause tour-2 at the end of 'locks onto' (3.36s). Play tour-demo-1 through tour-demo-6. Resume tour-2 at 'skip traces the owner…' (5.70s), which skips 'every business around the studio,' already shown on the dashboard. If you instead resume immediately after the split, the next word is 'every' at 3.36s (same timestamp as the end of 'onto')."
   },
   "total_duration_s": 46.68,
   "word_count": 131,

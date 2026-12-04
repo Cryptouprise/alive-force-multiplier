@@ -228,7 +228,7 @@
         type: "function",
         function: {
           name: "show_infographic",
-          description: "Draw a branded card in the panel from knowledge you already have. Title plus 3 to 6 items. Every number must already be in the knowledge. Never invent a count, price, or date.",
+          description: "Draw a branded card in the panel from knowledge you already have. Title plus 3 to 6 items. Every number must already be in the knowledge. Never invent a count, price, or date. Month one of the partnership is build the system. Never write map and scaffold, or scaffold.",
           parameters: {
             type: "object",
             properties: {

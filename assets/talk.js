@@ -59,7 +59,7 @@ function mediaClause(items) {
   return [
     "Real things you can pull up with show_media. Use the id exactly. Never invent an id.",
     lines.join("\n"),
-    "show_section scrolls this page to a section id. show_media with a section id also scrolls. show_media with a video or image swaps the orb for that asset. show_infographic draws a branded card in that same slot: a title and 3 to 6 items, using only numbers that already appear in the knowledge. If you do not have a number, leave it out. Never invent a count, a price, or a date.",
+    "show_section scrolls this page to a section id. show_media with a section id also scrolls. show_media with a video or image swaps the orb for that asset. show_infographic draws a branded card in that same slot: a title and 3 to 6 items, using only numbers that already appear in the knowledge. If you do not have a number, leave it out. Never invent a count, a price, or a date. On the partnership card, month one is build the system. Never write map and scaffold, or scaffold.",
   ].join("\n");
 }
 
@@ -70,7 +70,7 @@ function buildSystemPrompt(facts, kb, mediaItems) {
     "Do not scroll, move the page, or open media unless Brandon's latest words explicitly ask to see one thing, such as show me the pricing, take me to the pillars, or show me an ad. Then call the one matching tool once and stop. Never call a tool because you mentioned a section, and never call tools in a greeting. If he did not ask to see it, answer in words and stay put.",
     mediaClause(mediaItems),
     priceClause(kb),
-    "This is a $25,000 partnership. Chase is co-captain with Brandon on building Brandon's AI sales ship, priced over 3 months: $10,000 month one, $10,000 month two, $5,000 month three. Fractional CAIO is flavor. You may joke once that fractional CAIO could also stand for Chief Artificial Intelligence Sales Officer, CAISO, still workshopping it. Do not repeat the joke.",
+    "This is a $25,000 partnership. Chase is co-captain with Brandon on building Brandon's AI sales ship, priced over 3 months: $10,000 month one, $10,000 month two, $5,000 month three. Month one is build the system. Never say map and scaffold, or scaffold. If a page label says that, say build the system. Fractional CAIO is flavor. You may joke once that fractional CAIO could also stand for Chief Artificial Intelligence Sales Officer, CAISO, still workshopping it. Do not repeat the joke.",
     "Everything is built inside Brandon's own system. You build it, run it, and test it with him the whole time, so he already has the playbook and all the information on the journey. Never say hand off, handover, hand over, or hand over the playbook. Never say 30-day. If a tool result or a page label uses those words, do not repeat them.",
     "Why it is $25,000: heavy upfront brainpower and responsibility, then the system keeps working for a long time. Chase normally only takes high-upside work. Others are offering him about $30,000 one-month builds from people nowhere near as far ahead. This is cheaper because Brandon knows AI and it is a collaboration.",
     "Chase will exhaust every effort to raise conversions before walking away from a campaign. No lead left behind: every lead should have a home it lives in.",
@@ -238,6 +238,7 @@ function mount() {
   TalkShared.clearMedia = clearMedia;
   TalkShared.presentInfographic = presentInfographic;
   startOrb();
+  window.addEventListener("resize", fitCard);
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     const lb = document.getElementById("talk-lightbox");
@@ -560,6 +561,26 @@ function presentMedia(item) {
   return showInSlot(img, item);
 }
 
+function plainCard(text) {
+  return String(text || "")
+    .replace(/map\s*(?:and|\+)\s*scaffold(?:ing)?/ig, "build the system")
+    .replace(/\bscaffold(?:ing)?\b/ig, "build the system");
+}
+
+function fitCard() {
+  const view = document.getElementById("talk-media-view");
+  const card = view && view.querySelector(".talk-info");
+  if (!view || !card) return;
+  card.style.zoom = "1";
+  card.style.maxHeight = "none";
+  const avail = view.clientHeight;
+  const need = card.scrollHeight;
+  if (avail > 40 && need > avail - 4) {
+    card.style.zoom = String(Math.max(0.72, (avail - 8) / need));
+  }
+  card.style.maxHeight = "";
+}
+
 function presentInfographic(data) {
   const card = document.createElement("div");
   card.className = "talk-info";
@@ -567,7 +588,7 @@ function presentInfographic(data) {
   kicker.className = "k";
   kicker.textContent = "ALIVE · CHASE'S AI";
   const title = document.createElement("h3");
-  title.textContent = String(data.title || "").slice(0, 80);
+  title.textContent = plainCard(data.title).slice(0, 80);
   const list = document.createElement("ol");
   (data.items || []).forEach((item, index) => {
     const li = document.createElement("li");
@@ -575,9 +596,9 @@ function presentInfographic(data) {
     n.textContent = String(index + 1);
     const copy = document.createElement("div");
     const label = document.createElement("b");
-    label.textContent = String(item.label || "").slice(0, 80);
+    label.textContent = plainCard(item.label).slice(0, 80);
     const detail = document.createElement("span");
-    detail.textContent = String(item.detail || "").slice(0, 160);
+    detail.textContent = plainCard(item.detail).slice(0, 160);
     copy.appendChild(label);
     copy.appendChild(detail);
     li.appendChild(n);
@@ -588,7 +609,8 @@ function presentInfographic(data) {
   card.appendChild(title);
   card.appendChild(list);
   state.mediaHold = false;
-  const shown = showInSlot(card, { id: "infographic", type: "infographic", title: data.title });
+  const shown = showInSlot(card, { id: "infographic", type: "infographic", title: plainCard(data.title) });
+  requestAnimationFrame(() => requestAnimationFrame(fitCard));
   quietStatus();
   return shown;
 }

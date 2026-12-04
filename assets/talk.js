@@ -176,8 +176,24 @@ function mount() {
   btn.className = "talk-dock";
   btn.id = "talk-dock";
   btn.setAttribute("aria-label", "Talk to my AI");
-  btn.innerHTML = '<span class="talk-dock-orb"><img id="talk-dock-art" alt="" width="800" height="800" src="assets/orb-base.webp" srcset="assets/orb-base.webp 1x, assets/orb-base@2x.webp 2x"><canvas id="talk-dock-canvas" width="600" height="600" aria-hidden="true"></canvas></span><span class="talk-dock-label">Talk to my AI</span>';
+  btn.innerHTML = '<span class="talk-dock-orb"><img id="talk-dock-art" alt="" width="800" height="800" src="assets/orb-base.webp" srcset="assets/orb-base.webp 1x, assets/orb-base@2x.webp 2x"><canvas id="talk-dock-canvas" width="240" height="240" aria-hidden="true"></canvas></span><span class="talk-dock-label">Talk to my AI</span>';
+  btn.classList.add("is-parked");
   root.appendChild(btn);
+  const heroBtn = document.createElement("button");
+  heroBtn.type = "button";
+  heroBtn.className = "talk-hero";
+  heroBtn.id = "talk-hero";
+  heroBtn.setAttribute("aria-label", "Talk to my AI");
+  heroBtn.innerHTML = '<span class="talk-hero-orb"><img id="talk-hero-art" alt="" width="800" height="800" src="assets/orb-base.webp" srcset="assets/orb-base.webp 1x, assets/orb-base@2x.webp 2x"><canvas id="talk-hero-canvas" width="600" height="600" aria-hidden="true"></canvas></span><span class="talk-hero-label">Talk to my AI</span>';
+  const heroCard = document.querySelector(".hero .card");
+  const stats = heroCard && heroCard.querySelector(".stats");
+  if (heroCard && stats) heroCard.insertBefore(heroBtn, stats);
+  else if (heroCard) heroCard.appendChild(heroBtn);
+  else root.appendChild(heroBtn);
+  heroBtn.addEventListener("click", () => {
+    armAudio();
+    onLaunch();
+  });
   const backdrop = document.createElement("div");
   backdrop.className = "talk-backdrop";
   backdrop.hidden = true;
@@ -275,7 +291,8 @@ function mount() {
   TalkShared.clearMedia = clearMedia;
   TalkShared.presentInfographic = presentInfographic;
   startOrb();
-  window.addEventListener("resize", fitCard);
+  window.addEventListener("resize", () => { fitCard(); placeDock(); });
+  window.addEventListener("scroll", () => placeDock(), { passive: true });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     const fs = document.getElementById("talk-fullscreen");
@@ -474,6 +491,8 @@ function exitFullscreen(fromPop) {
   const pushed = state.fsPushed;
   state.fsPushed = false;
   state.leavingFs = false;
+  const big = document.getElementById("talk-media-big");
+  if (big) big.textContent = "Expand";
   if (!fromPop && pushed) history.back();
 }
 
@@ -490,6 +509,8 @@ function enterFullscreen() {
   if (controls) shell.appendChild(controls);
   shell.hidden = false;
   shell.classList.add("is-on");
+  const big = document.getElementById("talk-media-big");
+  if (big) big.textContent = "Exit full screen";
   const req = shell.requestFullscreen || shell.webkitRequestFullscreen;
   if (typeof req === "function") {
     const pending = req.call(shell);
@@ -856,6 +877,11 @@ function startOrb() {
       const scale = mood === "agent" ? Math.min(1.08, 1 + level * 0.08) : 1;
       badge.style.transform = "scale(" + scale.toFixed(3) + ")";
     }
+    const heroCanvas = document.getElementById("talk-hero-canvas");
+    if (heroCanvas) {
+      fitCanvas(heroCanvas);
+      drawPlate(heroCanvas, now, level, mood, reduce, slow);
+    }
     if (dockCanvas) {
       fitCanvas(dockCanvas);
       drawPlate(dockCanvas, now, level, mood, reduce, slow);
@@ -945,7 +971,7 @@ function drawPlate(canvas, now, level, mood, reduce, slow) {
   const idle = 1.015 + (reduce ? 0 : Math.sin(t * 1.15) * 0.015);
   const scale = Math.min(1.08, idle + energy * 0.05);
   const filter = "brightness(" + (1 + Math.min(0.14, energy * 0.14)).toFixed(3) + ") saturate(" + (1 + Math.min(0.18, energy * 0.2)).toFixed(3) + ")";
-  ["talk-orb-art", "talk-dock-art"].forEach((id) => {
+  ["talk-orb-art", "talk-dock-art", "talk-hero-art"].forEach((id) => {
     const art = document.getElementById(id);
     if (!art) return;
     art.style.transform = "translate(-50%, -50%) scale(" + scale.toFixed(4) + ")";
@@ -960,37 +986,41 @@ function overlaps(a, b) {
   return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 }
 
-function fullDockRect() {
-  const wide = matchMedia("(min-width: 900px)").matches;
-  const size = wide ? 360 : 300;
-  const rightGap = 10;
-  const bottomGap = 10;
-  const right = window.innerWidth - rightGap;
-  const bottom = window.innerHeight - bottomGap;
-  return { left: right - size, right: right, top: bottom - size - 20, bottom: bottom, width: size, height: size + 20 };
+function floatRect() {
+  const size = 120;
+  const right = window.innerWidth - 10;
+  const bottom = window.innerHeight - 10;
+  return { left: right - size, right: right, top: bottom - size - 18, bottom: bottom, width: size, height: size + 18 };
 }
 
 function placeDock() {
   const dock = document.getElementById("talk-dock");
   if (!dock || dock.hidden) return;
+  const hero = document.getElementById("talk-hero");
+  const heroRect = hero && hero.getBoundingClientRect();
+  const onHero = !!(heroRect && heroRect.bottom > 72 && heroRect.top < window.innerHeight - 24);
+  dock.classList.toggle("is-parked", onHero);
+  if (onHero) {
+    dock.classList.remove("is-away", "is-shrunk");
+    return;
+  }
   const play = document.getElementById("play");
   const touring = !!(play && play.getAttribute("aria-pressed") === "true");
   const cc = document.getElementById("cc");
-  const orb = fullDockRect();
+  const orb = floatRect();
   const ninety = document.querySelector('[data-count="90"]');
-  const ninetyRect = ninety && ninety.getBoundingClientRect();
-  const onNinety = touring && overlaps(orb, ninetyRect);
-  const onPlay = overlaps(orb, play && play.getBoundingClientRect());
-  const onCaption = overlaps(orb, cc && cc.classList.contains("on") && cc.getBoundingClientRect());
+  const blocked = overlaps(orb, ninety && ninety.getBoundingClientRect())
+    || overlaps(orb, play && play.getBoundingClientRect())
+    || overlaps(orb, cc && cc.classList.contains("on") && cc.getBoundingClientRect());
   let onCard = false;
-  if (touring) {
+  if (touring && !blocked) {
     document.querySelectorAll(".card").forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.height > 80 && r.bottom > window.innerHeight * 0.55 && overlaps(orb, r)) onCard = true;
     });
   }
-  dock.classList.toggle("is-away", onNinety);
-  dock.classList.toggle("is-shrunk", !onNinety && (onPlay || onCaption || onCard));
+  dock.classList.toggle("is-away", blocked);
+  dock.classList.toggle("is-shrunk", !blocked && onCard);
 }
 
 function paintDock(ctx, size, now, level, reduce) {

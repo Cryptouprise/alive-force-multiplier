@@ -23,22 +23,20 @@
   align-items: center;
   gap: 2px;
 }
-.talk-dock-orb {
+.talk-dock-orb,
+.talk-hero-orb {
   position: relative;
-  width: 300px;
-  height: 300px;
   animation: talk-dock-pulse 3.2s ease-in-out infinite;
 }
-.talk-dock.is-shrunk .talk-dock-orb {
-  width: 104px;
-  height: 104px;
-}
-.talk-dock.is-away {
-  opacity: 0;
-  pointer-events: none;
-}
+.talk-dock-orb { width: 120px; height: 120px; }
+.talk-hero-orb { width: min(300px, 86vw); height: min(300px, 86vw); }
+.talk-dock.is-shrunk .talk-dock-orb { width: 72px; height: 72px; }
+.talk-dock.is-away,
+.talk-dock.is-parked { display: none !important; }
 #talk-dock-art,
-#talk-dock-canvas {
+#talk-dock-canvas,
+#talk-hero-art,
+#talk-hero-canvas {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -47,11 +45,13 @@
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-#talk-dock-art {
+#talk-dock-art,
+#talk-hero-art {
   object-fit: contain;
   mix-blend-mode: screen;
 }
-.talk-dock-label {
+.talk-dock-label,
+.talk-hero-label {
   color: #ffd700;
   font-size: 13px;
   font-weight: 800;
@@ -60,6 +60,36 @@
   line-height: 1;
 }
 .talk-dock.is-shrunk .talk-dock-label { font-size: 11px; }
+.talk-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 6px auto 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+@media (max-width: 1099px) {
+  .hero .card { display: flex; flex-direction: column; }
+  .hero .card > .talk-hero { order: -1; margin-top: 0; }
+}
+@media (min-width: 1100px) {
+  .hero .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 12px;
+    align-items: center;
+  }
+  .hero .card > .k { grid-column: 1; grid-row: 1; }
+  .hero .card > h1 { grid-column: 1; grid-row: 2; }
+  .hero .card > p { grid-column: 1; grid-row: 3; }
+  .hero .card > .talk-hero { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .hero .card > .stats,
+  .hero .card > .from1 { grid-column: 1 / -1; }
+}
 .talk-dock:focus-visible {
   outline: 2px solid #ffd700;
   outline-offset: 4px;
@@ -68,9 +98,6 @@
 .talk-dock.is-fallback { opacity: 0.72; }
 @keyframes talk-dock-pulse {
   50% { transform: scale(1.03); }
-}
-@media (min-width: 900px) {
-  .talk-dock-orb { width: 360px; height: 360px; }
 }
 .talk-lit {
   outline: 2px solid #ffd700 !important;
@@ -632,7 +659,8 @@
   .talk-orb:before,
   .talk-orb:after,
   #talk-orb-badge,
-  .talk-dock-orb {
+  .talk-dock-orb,
+  .talk-hero-orb {
     animation: none;
   }
   #talk-orb-stage,

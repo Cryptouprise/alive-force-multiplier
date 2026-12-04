@@ -1268,7 +1268,7 @@ function preload(){
 }
 const DETOURS=[
   {id:'scrape',anchor:'pillar-scrape',clip:'tour-2',split:3.36,resume:5.70,beats:'audio/beats.json',audio:['tour-demo-1','tour-demo-2','tour-demo-3','tour-demo-4','tour-demo-5','tour-demo-6']},
-  {id:'video',anchor:'pillar-video',clip:'tour-3',split:6.14,resume:6.14,beats:'audio/beats-demo2.json',audio:['tour-demo2-1','tour-demo2-2','tour-demo2-3','tour-demo2-4','tour-demo2-5']}
+  {id:'video',anchor:'pillar-video',clip:'tour-3',split:6.20,resume:6.20,beats:'audio/beats-demo2.json',audio:['tour-demo2-1','tour-demo2-2','tour-demo2-3','tour-demo2-4','tour-demo2-5']}
 ];
 function loadBeats(){
   return Promise.all(DETOURS.map(async d=>{
@@ -1401,7 +1401,7 @@ function playSegment(name,my,from,until,onFrame,nextName,nextAt){
 const SCROLL_CUES={
   'tour-2':[['that agent','pillar-scrape'],['locks onto','pillar-scrape'],['skip traces','f1'],['finds their email','f2'],['their socials','f4'],['like on social','f5'],['short email','f6'],['postcard','f7'],['knock on','f8'],['friendly call','f9']],
   'tour-3':[['swarm agents','swarm'],['green is','swarm']],
-  'tour-5':[['month one','m1'],['month two','m2'],['month three','m3']],
+  'tour-5':[['month one','m1'],['video is','m1'],['month two','m2'],['month three','m3']],
   'tour-6':[['one board','engine'],['cold email','engine-email'],['intent ads','engine-intent'],['social listening','engine-social'],['inbound','engine-in'],['outbound','engine-out'],['website widget','engine-widget'],['fresh video','engine-video'],['a brain','engine-brain']],
   'tour-7':[['ten thousand','pay'],['we meet','how-we-work'],['weekly scorecard','scorecard'],['you own','you-own'],['day ninety','after90'],["that's the plan",'close']]
 };

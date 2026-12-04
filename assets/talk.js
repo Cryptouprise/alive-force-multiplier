@@ -119,6 +119,8 @@ const state = {
   heardTurn: false,
   appends: 0,
   userLive: "",
+  userSlot: null,
+  userHist: null,
   assistantLive: "",
   lines: [],
   ended: false,
@@ -353,11 +355,28 @@ function levelOf(analyser) {
   return Math.min(1, Math.sqrt(sum / state.meterBuf.length) * 3.2);
 }
 
+function fitCanvas(canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(2, Math.round((rect.width || canvas.clientWidth || 160) * dpr));
+  const h = Math.max(2, Math.round((rect.height || canvas.clientHeight || 160) * dpr));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+}
+
 function startOrb() {
   const dockCanvas = document.getElementById("talk-dock-canvas");
   const bigCanvas = document.getElementById("talk-orb-canvas");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let last = 0;
+  let slow = 0;
   const draw = (now) => {
+    const dt = last ? now - last : 16;
+    last = now;
+    if (dt > 20) slow = Math.min(10, slow + 1);
+    else slow = Math.max(0, slow - 1);
     const user = levelOf(state.micAnalyser);
     const agent = levelOf(state.outAnalyser);
     let level = 0.08;
@@ -379,8 +398,13 @@ function startOrb() {
     const dock = $("#talk-dock");
     if (dock) dock.dataset.mood = mood;
     if (bigCanvas) bigCanvas.dataset.mood = mood;
-    if (dockCanvas) paintOrb(dockCanvas.getContext("2d"), dockCanvas.width, now, level, mood, reduce);
-    if (bigCanvas) paintOrb(bigCanvas.getContext("2d"), bigCanvas.width, now, level, mood, reduce);
+    const paint = (canvas) => {
+      if (!canvas) return;
+      fitCanvas(canvas);
+      paintOrb(canvas.getContext("2d"), canvas.width, now, level, mood, reduce, slow);
+    };
+    paint(dockCanvas);
+    paint(bigCanvas);
   };
   const loop = (now) => {
     draw(now);
@@ -389,59 +413,103 @@ function startOrb() {
   loop(0);
 }
 
-function paintOrb(ctx, size, now, level, mood, reduce) {
-  const t = reduce ? 0 : now / 1000;
-  const spin = reduce ? 0.4 : t * (mood === "agent" ? 0.9 : mood === "user" ? 1.25 : 0.35);
+function shapeProfile(angle, which) {
+  if (which === 0) return 0.72 + 0.28 * Math.cos(angle * 3);
+  if (which === 1) return 0.88 + 0.12 * Math.cos(angle * 6);
+  if (which === 2) return 0.48 + 0.52 * Math.pow(Math.cos(angle * 2.5), 2);
+  return 0.84 + 0.12 * Math.sin(angle * 2) + 0.08 * Math.cos(angle * 5);
+}
+
+function morphRadius(angle, phase) {
+  const cycle = ((phase % 4) + 4) % 4;
+  const index = Math.floor(cycle);
+  const raw = cycle - index;
+  const blend = raw * raw * (3 - 2 * raw);
+  return shapeProfile(angle, index) * (1 - blend) + shapeProfile(angle, (index + 1) % 4) * blend;
+}
+
+function traceShape(ctx, radius, phase, rotation) {
+  const samples = 72;
+  ctx.beginPath();
+  for (let i = 0; i <= samples; i += 1) {
+    const a = rotation + (i / samples) * Math.PI * 2;
+    const r = radius * morphRadius(a, phase);
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+}
+
+function paintOrb(ctx, size, now, level, mood, reduce, slow) {
+  const t = reduce ? 0.2 : now / 1000;
+  const energy = Math.max(0, Math.min(1, level));
+  const tempo = reduce ? 0.15 : 0.35 + energy * 1.35;
+  const scale = 0.92 + energy * 0.42;
+  const glow = slow > 3 ? 8 : 16 + energy * 36;
+  const particles = slow > 2 ? 12 : 56;
   ctx.clearRect(0, 0, size, size);
   ctx.save();
   ctx.translate(size / 2, size / 2);
-  const pulse = 1 + level * 0.55;
-  const ring = (radius, sides, rotation, color, width) => {
-    ctx.beginPath();
-    for (let i = 0; i <= sides; i += 1) {
-      const a = rotation + (i / sides) * Math.PI * 2;
-      const wobble = reduce ? 1 : 1 + Math.sin(a * 3 + t * 2) * 0.08 * pulse;
-      const r = radius * wobble;
-      const x = Math.cos(a) * r;
-      const y = Math.sin(a) * r;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.stroke();
-  };
+  const breathe = 1 + Math.sin(t * (reduce ? 0.6 : 1.3)) * 0.06 + energy * 0.08;
+  const aura = ctx.createRadialGradient(0, 0, size * 0.08, 0, 0, size * 0.5 * breathe);
+  aura.addColorStop(0, "rgba(255,246,194,0.55)");
+  aura.addColorStop(0.28, "rgba(255,215,0,0.28)");
+  aura.addColorStop(0.55, "rgba(155,107,255,0.18)");
+  aura.addColorStop(0.78, "rgba(61,220,132,0.1)");
+  aura.addColorStop(1, "rgba(7,8,10,0)");
+  ctx.fillStyle = aura;
+  ctx.beginPath();
+  ctx.arc(0, 0, size * 0.5 * breathe, 0, Math.PI * 2);
+  ctx.fill();
   ctx.globalCompositeOperation = "lighter";
-  ring(size * 0.42 * pulse, 64, spin, "rgba(255,215,0,0.85)", 2 + level * 4);
-  ring(size * 0.33 * pulse, 3, -spin * 1.4, "rgba(255,79,184,0.8)", 3);
-  ring(size * 0.26 * pulse, 6, spin * 0.7, "rgba(61,220,132,0.9)", 2.5);
-  ring(size * 0.18 * (1 + level), 5, -spin * 1.8, "rgba(255,246,194,0.95)", 2);
-  const dots = 18;
-  for (let i = 0; i < dots; i += 1) {
-    const a = spin * 1.6 + (i / dots) * Math.PI * 2;
-    const r = size * (0.12 + (i % 3) * 0.08) * pulse;
-    ctx.fillStyle = i % 3 === 0 ? "#ffd700" : i % 3 === 1 ? "#3ddc84" : "#ff4fb8";
-    ctx.globalAlpha = 0.55 + level * 0.45;
+  const layers = [
+    { span: 0.44, speed: 0.18, spin: 0.22, hue: "255,215,0", phase: 0.1 },
+    { span: 0.34, speed: 0.32, spin: -0.31, hue: "61,220,132", phase: 1.3 },
+    { span: 0.26, speed: 0.47, spin: 0.46, hue: "255,79,184", phase: 2.2 },
+    { span: 0.18, speed: 0.63, spin: -0.58, hue: "167,139,250", phase: 3.1 },
+    { span: 0.12, speed: 0.84, spin: 0.72, hue: "255,246,194", phase: 0.7 },
+  ];
+  layers.forEach((layer) => {
+    const phase = layer.phase + t * layer.speed * tempo * 4;
+    const rotation = t * layer.spin * (0.6 + energy);
+    const radius = size * layer.span * scale;
+    traceShape(ctx, radius, phase, rotation);
+    const fill = ctx.createRadialGradient(0, 0, radius * 0.1, 0, 0, radius);
+    fill.addColorStop(0, "rgba(" + layer.hue + ",0.55)");
+    fill.addColorStop(0.55, "rgba(" + layer.hue + ",0.22)");
+    fill.addColorStop(1, "rgba(" + layer.hue + ",0.02)");
+    ctx.shadowColor = "rgba(" + layer.hue + ",0.95)";
+    ctx.shadowBlur = glow;
+    ctx.fillStyle = fill;
+    ctx.globalAlpha = 0.85;
+    ctx.fill();
+    ctx.lineWidth = 2 + energy * 3;
+    ctx.strokeStyle = "rgba(" + layer.hue + ",0.95)";
+    ctx.stroke();
+  });
+  ctx.shadowBlur = slow > 2 ? 0 : glow * 0.45;
+  for (let i = 0; i < particles; i += 1) {
+    const orbit = t * (0.4 + energy * 1.1) * (i % 2 ? 1 : -1) + (i / particles) * Math.PI * 2;
+    const ring = size * (0.16 + (i % 5) * 0.07) * scale;
+    const hue = i % 4 === 0 ? "255,215,0" : i % 4 === 1 ? "61,220,132" : i % 4 === 2 ? "255,79,184" : "167,139,250";
+    ctx.fillStyle = "rgba(" + hue + "," + (0.45 + energy * 0.5) + ")";
     ctx.beginPath();
-    ctx.arc(Math.cos(a) * r, Math.sin(a) * r, 1.5 + level * 4, 0, Math.PI * 2);
+    ctx.arc(Math.cos(orbit) * ring, Math.sin(orbit) * ring, 1.2 + energy * 3.2 + (i % 3), 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.globalAlpha = 1;
-  const core = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.16 * pulse);
+  ctx.shadowBlur = glow;
+  const core = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.18 * scale);
   core.addColorStop(0, "#fff6c2");
-  core.addColorStop(0.45, mood === "user" ? "#3ddc84" : "#ffd700");
+  core.addColorStop(0.35, mood === "user" ? "#3ddc84" : "#ffd700");
+  core.addColorStop(0.7, "rgba(167,139,250,0.45)");
   core.addColorStop(1, "rgba(7,8,10,0)");
   ctx.fillStyle = core;
+  ctx.globalAlpha = 1;
   ctx.beginPath();
-  ctx.arc(0, 0, size * 0.16 * pulse, 0, Math.PI * 2);
+  ctx.arc(0, 0, size * 0.18 * scale, 0, Math.PI * 2);
   ctx.fill();
-  ctx.globalCompositeOperation = "source-over";
-  ctx.beginPath();
-  ctx.strokeStyle = "rgba(255,215,0,0.35)";
-  ctx.lineWidth = 6;
-  ctx.arc(0, 0, size * 0.46, -Math.PI / 2, -Math.PI / 2 + Math.min(1, level) * Math.PI * 2);
-  ctx.stroke();
   ctx.restore();
 }
 
@@ -592,7 +660,14 @@ function renderLog() {
   if (!log) return;
   log.replaceChildren();
   const rows = state.lines.slice(-8);
-  if (state.userLive) rows.push({ who: "Brandon", text: state.userLive, live: true, user: true });
+  if (state.userLive) {
+    const last = rows[rows.length - 1];
+    if (last && last.user && sameUtterance(last.text, state.userLive)) {
+      rows[rows.length - 1] = { who: "Brandon", text: state.userLive, live: true, user: true };
+    } else if (state.userSlot == null) {
+      rows.push({ who: "Brandon", text: state.userLive, live: true, user: true });
+    }
+  }
   if (state.assistantLive) rows.push({ who: "Chase's AI", text: state.assistantLive, live: true, user: false });
   rows.forEach((row) => {
     const p = document.createElement("p");
@@ -604,6 +679,57 @@ function renderLog() {
     log.appendChild(p);
   });
   log.scrollTop = log.scrollHeight;
+}
+
+function sameUtterance(a, b) {
+  const left = String(a || "").trim();
+  const right = String(b || "").trim();
+  if (!left || !right) return false;
+  if (left === right || right.startsWith(left) || left.startsWith(right)) return true;
+  const limit = Math.min(left.length, right.length);
+  let shared = 0;
+  while (shared < limit && left[shared] === right[shared]) shared += 1;
+  return shared >= 24;
+}
+
+function replaceUserTurn(text) {
+  const clean = String(text || "").trim();
+  if (!clean) return;
+  if (state.userSlot == null) {
+    const prev = state.lines[state.lines.length - 1];
+    if (prev && prev.user && sameUtterance(prev.text, clean)) {
+      state.userSlot = state.lines.length - 1;
+      for (let i = TalkShared.history.length - 1; i >= 0; i -= 1) {
+        if (TalkShared.history[i] && TalkShared.history[i].role === "user" && typeof TalkShared.history[i].content === "string") {
+          state.userHist = i;
+          break;
+        }
+      }
+    }
+  }
+  if (state.userSlot != null && state.lines[state.userSlot] && state.lines[state.userSlot].user) {
+    state.lines[state.userSlot].text = clean;
+    if (state.userHist != null && TalkShared.history[state.userHist]) TalkShared.history[state.userHist].content = clean;
+    TalkShared.look = wantsLook(clean);
+    state.userLive = "";
+    renderLog();
+    if (isExit(clean)) shutdown();
+    return;
+  }
+  commitLine("Brandon", clean, true);
+  state.userSlot = state.lines.length - 1;
+  state.userHist = TalkShared.history.length - 1;
+  state.userLive = "";
+}
+
+function liveTranscript(msg) {
+  if (!msg) return "";
+  if (typeof msg.transcript === "string" && msg.transcript) return msg.transcript;
+  if (typeof msg.delta === "string" && msg.delta) {
+    const prior = state.userLive || "";
+    return prior.endsWith(msg.delta) ? prior : prior + msg.delta;
+  }
+  return "";
 }
 
 function isExit(text) {
@@ -1186,6 +1312,12 @@ function handleEvent(msg, secret, openTimer) {
   if (type === "input_audio_buffer.speech_started") {
     stopPlayback();
     state.heardTurn = false;
+    const lastLine = state.lines[state.lines.length - 1];
+    if (!lastLine || !lastLine.user) {
+      state.userSlot = null;
+      state.userHist = null;
+      state.userLive = "";
+    }
     setStatus("Listening\u2026");
     dbg("speech_started", "");
     return;
@@ -1195,14 +1327,15 @@ function handleEvent(msg, secret, openTimer) {
     return;
   }
   if (type === "conversation.item.input_audio_transcription.updated") {
-    state.userLive = textOf(msg);
-    renderLog();
+    const text = liveTranscript(msg);
+    if (!text) return;
+    state.userLive = text;
+    if (state.userSlot != null) replaceUserTurn(text);
+    else renderLog();
     return;
   }
   if (type === "conversation.item.input_audio_transcription.completed") {
-    commitLine("Brandon", textOf(msg) || state.userLive, true);
-    state.userLive = "";
-    renderLog();
+    replaceUserTurn(textOf(msg) || liveTranscript(msg) || state.userLive);
     return;
   }
   if (type === "response.output_audio.delta" || type === "response.audio.delta") {

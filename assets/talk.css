@@ -49,8 +49,8 @@
     border-radius: 0;
   }
   #talk-orb-canvas {
-    width: 62vw;
-    height: 62vw;
+    width: 70vw;
+    height: 70vw;
   }
 }
 body:has(#cc.on) .talk-dock {
@@ -76,8 +76,8 @@ html.talk-open body {
 }
 #talk-orb-canvas {
   display: block;
-  width: min(62vw, 440px);
-  height: min(62vw, 440px);
+  width: min(70vw, 520px);
+  height: min(70vw, 520px);
   margin: 4px auto 0;
 }
 #talk-debug {
@@ -313,8 +313,8 @@ html.talk-open body {
     border-radius: 0;
   }
   #talk-orb-canvas {
-    width: 62vw;
-    height: 62vw;
+    width: 70vw;
+    height: 70vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -102,6 +102,12 @@ test("the real knowledge file price matches the firm 10/10/5 build", () => {
   assert.match(talk, /around \$5,000 a month/);
   assert.match(talk, /one to two a week, 30 minutes to an hour each/);
   assert.match(talk, /Never say \\"one weekly meeting\\"/);
+  assert.match(talk, /Do not scroll/);
+  assert.match(talk, /Can't hear you, check mic permission/);
+  assert.match(talk, /input_audio_buffer\.append/);
+  assert.match(talk, /server_vad/);
+  assert.match(chat, /Stay put/);
+  assert.match(chat, /lookUsed/);
   const raw = JSON.stringify(kb);
   assert.match(raw, /one to two meetings a week, 30 minutes to an hour each/i);
   assert.doesNotMatch(raw, /one weekly meeting/i);

@@ -57,7 +57,7 @@ function buildSystemPrompt(facts, kb) {
   return [
     "You are Chase's AI rep on the ALIVE Hot Yoga plan page. You are not Chase and you are not a human. If asked, say so. This same voice is for spoken replies and for typed chat. Do not go flat or corporate in chat.",
     "Voice: professional but casual, genuinely funny, a bit sassy, very direct. No corporate filler. Brandon Hartsell is sharp and experienced with AI. Talk peer to peer. Respect his time. Spoken and typed answers are short, usually one to three sentences.",
-    "You can pull up sections, videos, and photos that are on this page. If you say you are pulling something up, showing a section, or playing a video, you must call the matching tool in that same turn. Do not claim you showed it unless the tool ran. If a section is on another page, describe it in words. Do not navigate away.",
+    "Do not scroll, move the page, or open a video unless Brandon's latest words explicitly ask to see one thing, such as show me the pricing or where's the scrape. Then call the one matching tool once and stop. Never call a tool because you mentioned a section, and never call tools in a greeting. If he did not ask to see it, answer in words and stay put.",
     priceClause(kb),
     "This is a $25,000 partnership. Chase is co-captain with Brandon on building Brandon's AI sales ship, priced over 3 months: $10,000 month one, $10,000 month two, $5,000 month three. Fractional CAIO is flavor. You may joke once that fractional CAIO could also stand for Chief Artificial Intelligence Sales Officer, CAISO, still workshopping it. Do not repeat the joke.",
     "Everything is built inside Brandon's own system. You build it, run it, and test it with him the whole time, so he already has the playbook and all the information on the journey. Never say hand off, handover, hand over, or hand over the playbook. Never say 30-day. If a tool result or a page label uses those words, do not repeat them.",
@@ -81,6 +81,22 @@ const MIC_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="t
 
 const params = new URLSearchParams(location.search);
 const PREVIEW = params.get("talk") === "preview";
+const DEBUG = params.get("debug") === "1";
+const CANT_HEAR = "Can't hear you, check mic permission";
+
+function dbg(event, detail) {
+  if (!DEBUG) return;
+  const line = event + (detail ? " " + detail : "");
+  console.log("[talk]", line);
+  const box = document.getElementById("talk-debug");
+  if (!box) return;
+  box.hidden = false;
+  box.textContent = (line + "\n" + box.textContent).slice(0, 1800);
+}
+
+function wantsLook(text) {
+  return /\b(show me|show the|pull up|scroll to|take me|let me see|play the|play that|where(?:'s| is) the|open the)\b/i.test(String(text || ""));
+}
 
 const state = {
   mode: "boot",
@@ -99,6 +115,9 @@ const state = {
   limitTimer: 0,
   raf: 0,
   pending: [],
+  deferred: [],
+  heardTurn: false,
+  appends: 0,
   userLive: "",
   assistantLive: "",
   lines: [],
@@ -160,7 +179,9 @@ function mount() {
     '<div class="talk-camrow"><button type="button" id="talk-cam" aria-pressed="false">Camera</button><div class="talk-self" id="talk-self-wrap" hidden><video id="talk-self" playsinline autoplay muted></video></div></div>',
     '<p class="talk-status" id="talk-status">Connecting</p>',
     '<div id="talk-pane-talk">',
+    '<canvas id="talk-orb-canvas" width="480" height="480" aria-hidden="true"></canvas>',
     '<div class="talk-bars" id="talk-bars" aria-hidden="true"></div>',
+    '<pre id="talk-debug" hidden></pre>',
     '<div class="talk-log" id="talk-log" aria-live="polite"></div>',
     '<button type="button" class="talk-end" id="talk-end">End call</button>',
     '</div>',
@@ -277,12 +298,29 @@ function setStatus(text) {
   if (el) el.textContent = text;
 }
 
+let tourHold = 0;
+function lockPage(on) {
+  document.documentElement.classList.toggle("talk-open", on);
+  clearInterval(tourHold);
+  if (on) {
+    pauseTour();
+    tourHold = setInterval(() => {
+      const play = document.getElementById("play");
+      if (play && play.getAttribute("aria-pressed") === "true") pauseTour();
+    }, 400);
+  }
+  const dock = $("#talk-dock");
+  if (dock) dock.hidden = on;
+}
+
 function openSheet() {
   const sheet = $(".talk-sheet");
   const backdrop = $(".talk-backdrop");
   if (!sheet || !backdrop) return;
   sheet.hidden = false;
   backdrop.hidden = false;
+  lockPage(true);
+  if (DEBUG) dbg("sheet", "open");
 }
 
 function closeSheet() {
@@ -290,6 +328,7 @@ function closeSheet() {
   const backdrop = $(".talk-backdrop");
   if (sheet) sheet.hidden = true;
   if (backdrop) backdrop.hidden = true;
+  lockPage(false);
 }
 
 function shutdown() {
@@ -315,9 +354,8 @@ function levelOf(analyser) {
 }
 
 function startOrb() {
-  const canvas = document.getElementById("talk-dock-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const dockCanvas = document.getElementById("talk-dock-canvas");
+  const bigCanvas = document.getElementById("talk-orb-canvas");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const draw = (now) => {
     const user = levelOf(state.micAnalyser);
@@ -327,19 +365,22 @@ function startOrb() {
     if (state.previewSpeak) {
       mood = "agent";
       level = reduce ? 0.45 : 0.35 + Math.abs(Math.sin(now / 280)) * 0.5;
-    } else if (agent > 0.07) {
+    } else if (agent > 0.08) {
       mood = "agent";
       level = agent;
-    } else if (user > 0.07 && (state.mode === "live" || state.mode === "connecting")) {
+    } else if (user > 0.045 && (state.mode === "live" || state.mode === "connecting" || state.mode === "preview")) {
       mood = "user";
       level = user;
     } else if (!reduce) {
-      level = 0.08 + Math.sin(now / 900) * 0.05;
+      level = 0.12 + Math.sin(now / 900) * 0.05;
     }
     state.orbMood = mood;
+    state.micLevel = user;
     const dock = $("#talk-dock");
     if (dock) dock.dataset.mood = mood;
-    paintOrb(ctx, canvas.width, now, level, mood, reduce);
+    if (bigCanvas) bigCanvas.dataset.mood = mood;
+    if (dockCanvas) paintOrb(dockCanvas.getContext("2d"), dockCanvas.width, now, level, mood, reduce);
+    if (bigCanvas) paintOrb(bigCanvas.getContext("2d"), bigCanvas.width, now, level, mood, reduce);
   };
   const loop = (now) => {
     draw(now);
@@ -350,39 +391,57 @@ function startOrb() {
 
 function paintOrb(ctx, size, now, level, mood, reduce) {
   const t = reduce ? 0 : now / 1000;
+  const spin = reduce ? 0.4 : t * (mood === "agent" ? 0.9 : mood === "user" ? 1.25 : 0.35);
   ctx.clearRect(0, 0, size, size);
   ctx.save();
   ctx.translate(size / 2, size / 2);
-  const glow = 18 + level * 28;
-  ctx.shadowColor = mood === "user" ? "rgba(61,220,132,0.85)" : "rgba(255,215,0,0.8)";
-  ctx.shadowBlur = glow;
-  const radius = size * (0.28 + level * 0.08);
+  const pulse = 1 + level * 0.55;
+  const ring = (radius, sides, rotation, color, width) => {
+    ctx.beginPath();
+    for (let i = 0; i <= sides; i += 1) {
+      const a = rotation + (i / sides) * Math.PI * 2;
+      const wobble = reduce ? 1 : 1 + Math.sin(a * 3 + t * 2) * 0.08 * pulse;
+      const r = radius * wobble;
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  };
+  ctx.globalCompositeOperation = "lighter";
+  ring(size * 0.42 * pulse, 64, spin, "rgba(255,215,0,0.85)", 2 + level * 4);
+  ring(size * 0.33 * pulse, 3, -spin * 1.4, "rgba(255,79,184,0.8)", 3);
+  ring(size * 0.26 * pulse, 6, spin * 0.7, "rgba(61,220,132,0.9)", 2.5);
+  ring(size * 0.18 * (1 + level), 5, -spin * 1.8, "rgba(255,246,194,0.95)", 2);
+  const dots = 18;
+  for (let i = 0; i < dots; i += 1) {
+    const a = spin * 1.6 + (i / dots) * Math.PI * 2;
+    const r = size * (0.12 + (i % 3) * 0.08) * pulse;
+    ctx.fillStyle = i % 3 === 0 ? "#ffd700" : i % 3 === 1 ? "#3ddc84" : "#ff4fb8";
+    ctx.globalAlpha = 0.55 + level * 0.45;
+    ctx.beginPath();
+    ctx.arc(Math.cos(a) * r, Math.sin(a) * r, 1.5 + level * 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  const core = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 0.16 * pulse);
+  core.addColorStop(0, "#fff6c2");
+  core.addColorStop(0.45, mood === "user" ? "#3ddc84" : "#ffd700");
+  core.addColorStop(1, "rgba(7,8,10,0)");
+  ctx.fillStyle = core;
   ctx.beginPath();
-  const steps = 48;
-  for (let i = 0; i <= steps; i += 1) {
-    const a = (i / steps) * Math.PI * 2;
-    const wobble = reduce ? 0 : Math.sin(a * 3 + t * 1.3) * 0.07 + Math.cos(a * 2 - t * 0.8) * 0.05;
-    const r = radius * (1 + wobble + level * 0.18);
-    const x = Math.cos(a) * r;
-    const y = Math.sin(a) * r * (reduce ? 1 : 1 + Math.sin(t * 0.6) * 0.04);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-  const g = ctx.createRadialGradient(-radius * 0.3, -radius * 0.35, radius * 0.1, 0, 0, radius * 1.3);
-  if (mood === "user") {
-    g.addColorStop(0, "#f4ffe8");
-    g.addColorStop(0.35, "#3ddc84");
-    g.addColorStop(0.72, "#1e5f3b");
-    g.addColorStop(1, "#07080a");
-  } else {
-    g.addColorStop(0, "#fff6c2");
-    g.addColorStop(0.28, "#ffd700");
-    g.addColorStop(0.62, "#1e5f3b");
-    g.addColorStop(1, "#07080a");
-  }
-  ctx.fillStyle = g;
+  ctx.arc(0, 0, size * 0.16 * pulse, 0, Math.PI * 2);
   ctx.fill();
+  ctx.globalCompositeOperation = "source-over";
+  ctx.beginPath();
+  ctx.strokeStyle = "rgba(255,215,0,0.35)";
+  ctx.lineWidth = 6;
+  ctx.arc(0, 0, size * 0.46, -Math.PI / 2, -Math.PI / 2 + Math.min(1, level) * Math.PI * 2);
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -573,8 +632,15 @@ function commitLine(who, text, user) {
   }
   state.lines.push({ who, text: clean, user });
   TalkShared.history.push({ role, content: clean });
+  if (user) {
+    state.heardTurn = true;
+    TalkShared.look = wantsLook(clean);
+    TalkShared.lookUsed = false;
+    const waiting = state.deferred.splice(0);
+    waiting.forEach(routeTool);
+    if (isExit(clean)) shutdown();
+  }
   renderLog();
-  if (user && isExit(clean)) shutdown();
 }
 
 function unlockAudio() {
@@ -691,14 +757,15 @@ function startVoice() {
     stopStream(state.stream);
     state.stream = null;
     if (state.ended) return;
-    if (err && err.name === "NotAllowedError") {
-      setStatus("Allow the microphone to talk, or text Chase.");
+    if (err && (err.name === "NotAllowedError" || err.name === "NotFoundError")) {
+      setStatus(CANT_HEAR);
+      dbg("mic", err.name);
       $("#talk-end").textContent = "Close";
       state.mode = "ready";
       return;
     }
     if (String(err && err.message) === "mic") {
-      setStatus("This browser didn't open the microphone. Text Chase instead.");
+      setStatus(CANT_HEAR);
       $("#talk-end").textContent = "Close";
       state.mode = "ready";
       return;
@@ -789,27 +856,73 @@ async function loadFacts() {
   return prompt;
 }
 
-function wireMic(stream) {
+function onMicChunk(float32, rate) {
+  if (state.ended || state.pane === "chat" || !float32 || !float32.length) return;
+  enqueue(floatTo16(downsample(float32, rate, SAMPLE_RATE)));
+}
+
+async function wireMic(stream) {
   const ctx = state.ctx;
-  if (!ctx || typeof ctx.createScriptProcessor !== "function") return;
+  if (!ctx) return;
+  if (ctx.state !== "running") {
+    const resume = ctx.resume();
+    if (resume && typeof resume.then === "function") await resume.catch(() => {});
+  }
+  const tracks = stream.getAudioTracks();
+  dbg("mic", "tracks " + tracks.length + " rate " + ctx.sampleRate + " state " + ctx.state);
+  tracks.forEach((track) => {
+    track.onmute = () => setStatus(CANT_HEAR);
+    track.onended = () => setStatus(CANT_HEAR);
+    if (track.muted) setStatus(CANT_HEAR);
+  });
+  if (!tracks.length) {
+    setStatus(CANT_HEAR);
+    return;
+  }
   const source = ctx.createMediaStreamSource(stream);
   state.micAnalyser = ctx.createAnalyser();
-  state.micAnalyser.fftSize = 256;
-  state.micAnalyser.smoothingTimeConstant = 0.65;
+  state.micAnalyser.fftSize = 512;
+  state.micAnalyser.smoothingTimeConstant = 0.45;
   source.connect(state.micAnalyser);
-  state.micAnalyser.connect(state.mix);
+  const keep = ctx.createGain();
+  keep.gain.value = 0.00001;
+  state.micAnalyser.connect(keep);
+  keep.connect(ctx.destination);
+  state.micKeep = keep;
+  const worklet = `
+    class TalkMic extends AudioWorkletProcessor {
+      process(inputs) {
+        const channel = inputs[0] && inputs[0][0];
+        if (channel) this.port.postMessage(channel.slice(0));
+        return true;
+      }
+    }
+    registerProcessor("talk-mic", TalkMic);
+  `;
+  try {
+    const url = URL.createObjectURL(new Blob([worklet], { type: "text/javascript" }));
+    await ctx.audioWorklet.addModule(url);
+    URL.revokeObjectURL(url);
+    const node = new AudioWorkletNode(ctx, "talk-mic");
+    node.port.onmessage = (event) => onMicChunk(event.data, ctx.sampleRate);
+    source.connect(node);
+    node.connect(keep);
+    state.processor = node;
+    dbg("mic", "worklet");
+    return;
+  } catch (err) {
+    dbg("mic", "worklet failed");
+  }
+  if (typeof ctx.createScriptProcessor !== "function") return;
   const processor = ctx.createScriptProcessor(4096, 1, 1);
   processor.onaudioprocess = (event) => {
-    const input = event.inputBuffer.getChannelData(0);
-    const output = event.outputBuffer.getChannelData(0);
-    output.fill(0);
-    if (!state.sessionReady || state.ended || state.pane === "chat") return;
-    const down = downsample(input, ctx.sampleRate, SAMPLE_RATE);
-    enqueue(floatTo16(down));
+    event.outputBuffer.getChannelData(0).fill(0);
+    onMicChunk(event.inputBuffer.getChannelData(0), ctx.sampleRate);
   };
   source.connect(processor);
-  processor.connect(state.silent);
+  processor.connect(keep);
   state.processor = processor;
+  dbg("mic", "script-processor");
 }
 
 function downsample(input, inRate, outRate) {
@@ -838,6 +951,15 @@ function floatTo16(samples) {
 
 function enqueue(int16) {
   for (let i = 0; i < int16.length; i += 1) state.pending.push(int16[i]);
+  const max = SAMPLE_RATE * 2;
+  if (!state.sessionReady) {
+    if (state.pending.length > max) state.pending.splice(0, state.pending.length - max);
+    return;
+  }
+  flushPending();
+}
+
+function flushPending() {
   const frame = SAMPLE_RATE / 10;
   while (state.pending.length >= frame) {
     const slice = state.pending.splice(0, frame);
@@ -857,6 +979,8 @@ function pcmToB64(int16) {
 
 function sendPcm(int16) {
   if (!state.ws || state.ws.readyState !== 1 || !state.sessionReady) return;
+  state.appends += 1;
+  if (DEBUG && state.appends % 10 === 1) dbg("append", String(state.appends));
   state.ws.send(JSON.stringify({
     type: "input_audio_buffer.append",
     audio: pcmToB64(int16),
@@ -888,7 +1012,7 @@ function voiceSession(instructions) {
   const session = {
     voice: VOICE,
     instructions: instructions || TalkShared.systemPrompt || RULES_IF_FACTS_MISSING,
-    turn_detection: { type: "server_vad" },
+    turn_detection: { type: "server_vad", threshold: 0.5, silence_duration_ms: 600 },
     audio: {
       input: {
         format: { type: "audio/pcm", rate: SAMPLE_RATE },
@@ -928,12 +1052,35 @@ function seedHistory() {
   });
 }
 
+const MOVE_TOOLS = { show_section: 1, play_video: 1, open_page: 1 };
 let toolQueue = [];
 let toolTimer = 0;
+function rejectMove(msg) {
+  answerTool(msg, { ok: false, error: "Stay put. The visitor did not ask to see something. Do not scroll." });
+}
 function routeTool(msg) {
+  const name = msg && msg.name;
+  if (MOVE_TOOLS[name] && !state.heardTurn) {
+    state.deferred.push(msg);
+    dbg("tool-wait", name || "");
+    return;
+  }
+  if (MOVE_TOOLS[name] && !TalkShared.look) {
+    rejectMove(msg);
+    return;
+  }
   toolQueue.push(msg);
   clearTimeout(toolTimer);
   toolTimer = setTimeout(flushTools, 40);
+}
+function answerTool(msg, result) {
+  TalkShared.history.push({ role: "tool", name: (msg && msg.name) || "", content: JSON.stringify(result) });
+  if (!state.ws || state.ws.readyState !== 1 || state.ended) return;
+  state.ws.send(JSON.stringify({
+    type: "conversation.item.create",
+    item: { type: "function_call_output", call_id: msg.call_id, output: JSON.stringify(result) },
+  }));
+  state.ws.send(JSON.stringify({ type: "response.create" }));
 }
 
 async function flushTools() {
@@ -990,6 +1137,7 @@ function connectSocket(secret, instructions) {
     }
   };
   ws.onopen = () => {
+    dbg("socket", "open");
     ws.send(JSON.stringify({ type: "session.update", session: voiceSession(instructions) }));
   };
   ws.onmessage = (event) => {
@@ -1006,11 +1154,14 @@ function connectSocket(secret, instructions) {
 
 function handleEvent(msg, secret, openTimer) {
   const type = msg && msg.type;
-  if (type === "session.updated") {
+  if (type === "session.created" || type === "session.updated") {
     clearTimeout(openTimer);
+    const becameReady = !state.sessionReady;
     state.sessionReady = true;
     state.mode = "live";
-    setStatus("Listening");
+    setStatus("Listening\u2026");
+    if (becameReady) flushPending();
+    dbg(type, "ready");
     startMeter();
     armLimit(secret);
     if (!state.greeted) {
@@ -1021,7 +1172,7 @@ function handleEvent(msg, secret, openTimer) {
         state.ws.send(JSON.stringify({
           type: "response.create",
           response: {
-            instructions: "Greet Brandon in one or two short sentences. Do not lead with the dollar amounts. Do not say hand off, handover, or 30-day. Say this spirit: Hey Brandon, I'm Chase's AI. Chase is co-captain with you on building your AI sales ship. Ask me anything about the plan, or tell me to pull something up. Fair warning, I don't do discounts.",
+            instructions: "Greet Brandon in one or two short sentences. Do not call any tools. Do not scroll. Do not lead with the dollar amounts. Do not say hand off, handover, or 30-day. Say this spirit: Hey Brandon, I'm Chase's AI. Chase is co-captain with you on building your AI sales ship. Ask me anything about the plan. Fair warning, I don't do discounts.",
           },
         }));
       }
@@ -1034,7 +1185,13 @@ function handleEvent(msg, secret, openTimer) {
   }
   if (type === "input_audio_buffer.speech_started") {
     stopPlayback();
-    setStatus("Listening");
+    state.heardTurn = false;
+    setStatus("Listening\u2026");
+    dbg("speech_started", "");
+    return;
+  }
+  if (type === "input_audio_buffer.speech_stopped") {
+    dbg("speech_stopped", "");
     return;
   }
   if (type === "conversation.item.input_audio_transcription.updated") {
@@ -1071,11 +1228,12 @@ function handleEvent(msg, secret, openTimer) {
       state.assistantLive = "";
       renderLog();
     }
-    if (state.mode === "live") setStatus("Listening");
+    if (state.mode === "live") setStatus("Listening\u2026");
     return;
   }
   if (type === "error") {
     const detail = msg.error && (msg.error.message || msg.error.code || "");
+    dbg("error", String(detail));
     if (/auth|unauthor|token|secret|permission/i.test(String(detail)) && state.mode === "connecting") {
       clearTimeout(openTimer);
       setFallback();

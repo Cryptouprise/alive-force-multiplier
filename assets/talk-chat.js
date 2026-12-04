@@ -26,7 +26,17 @@
     return name || "index.html";
   }
 
+  function allowMove() {
+    const shared = window.TalkShared;
+    if (!shared || shared.look !== true || shared.lookUsed) return false;
+    shared.lookUsed = true;
+    return true;
+  }
+
   function showSection(args) {
+    if (!allowMove()) {
+      return { ok: false, error: "Stay put. The visitor did not just ask to see one thing." };
+    }
     const id = String((args && args.id) || "").replace(/^#/, "");
     const el = id && document.getElementById(id);
     if (el) {
@@ -63,6 +73,9 @@
   }
 
   function playVideo(args) {
+    if (!allowMove()) {
+      return { ok: false, error: "Stay put. The visitor did not just ask to see a video." };
+    }
     const path = String((args && args.path) || "");
     closeLightbox();
     const lb = document.createElement("div");
@@ -94,11 +107,7 @@
   function openPage(args) {
     const page = args && (args.page === "index.html" || args.page === "plan.html") ? args.page : "";
     if (!page) return { ok: false, error: "page must be index.html or plan.html" };
-    if (currentPage() === page) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return { ok: true, page: page, stayed: true };
-    }
-    return { ok: false, error: "Stay on this page. Describe the other page in words instead." };
+    return { ok: false, error: "Stay on this page. Describe it in words. Do not scroll." };
   }
 
   function listItems(args) {
@@ -122,7 +131,7 @@
         type: "function",
         function: {
           name: "show_section",
-          description: "Scroll to a section on THIS page only and highlight it. If you tell the visitor you are pulling something up, you must call this tool in the same turn. Do not use an id from another page. Valid ids on this page: " + ids.join(", "),
+          description: "Scroll once, smoothly, to one section on THIS page, and only when the visitor just asked to see it. Do not call this because you mentioned the section. Do not use an id from another page. Valid ids on this page: " + ids.join(", "),
           parameters: { type: "object", properties: { id: idProp }, required: ["id"] }
         }
       },
@@ -487,6 +496,10 @@
       const shared = ensureShared();
       const text = input.value.trim();
       if (!text && !pending.length) return;
+      if (window.TalkShared) {
+        window.TalkShared.look = /\b(show me|show the|pull up|scroll to|take me|let me see|play the|play that|where(?:'s| is) the|open the)\b/i.test(text);
+        window.TalkShared.lookUsed = false;
+      }
       if (/^(exit|stop|bye|goodbye)(\s|$)/i.test(text) && !pending.length) {
         input.value = "";
         if (typeof shared.endCall === "function") shared.endCall();

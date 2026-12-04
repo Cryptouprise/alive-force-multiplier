@@ -340,6 +340,31 @@ for (const file of pages) {
   }
 }
 
+function speakable(value) {
+  return value
+    .replace(/TUNE \+ HAND OFF/g, "TUNE + RUN WITH HIM")
+    .replace(/,?\s*whether that's continuing or handing the system to (?:your|the) team with [^.]*/gi, ". It is built inside his system. We build it, run it, and test it with him the whole time, so he already has the playbook and all the information on the journey")
+    .replace(/handing the system to (?:your|the) team with [^.]*/gi, "keeping it in his system, since we build it, run it, and test it with him the whole time, so he already has the playbook")
+    .replace(/\bhand(?:ing)? off\b/gi, "run with him")
+    .replace(/\bhandover\b/gi, "built in his system")
+    .replace(/\bhand over the playbook\b/gi, "he already has the playbook")
+    .replace(/\bhand over\b/gi, "keep it with him")
+    .replace(/,?\s*playbooks written/gi, ". He already has the playbook")
+    .replace(/\b30-day\b/gi, "first stretch")
+    .replace(/the first 30 days of real results/gi, "the real results so far");
+}
+
+function walkSpeak(node) {
+  if (typeof node === "string") return speakable(node);
+  if (Array.isArray(node)) return node.map(walkSpeak);
+  if (node && typeof node === "object") {
+    const out = {};
+    for (const [key, value] of Object.entries(node)) out[key] = walkSpeak(value);
+    return out;
+  }
+  return node;
+}
+
 kb.sections = dedupeSections(kb.sections);
 const seenVid = new Set();
 kb.videos = kb.videos.filter((v) => {
@@ -348,6 +373,8 @@ kb.videos = kb.videos.filter((v) => {
   seenVid.add(key);
   return true;
 });
+
+Object.assign(kb, walkSpeak(kb));
 
 const outDir = path.join(root, "agent");
 fs.mkdirSync(outDir, { recursive: true });

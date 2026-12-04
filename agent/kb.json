@@ -2,7 +2,8 @@
   "pages": [
     "index.html",
     "package.html",
-    "plan.html"
+    "plan.html",
+    "voice-agent/public/index.html"
   ],
   "sections": [
     {
@@ -158,7 +159,7 @@
     {
       "id": "s-90",
       "heading": "The 90 days",
-      "summary": "The 90 days DAY 0 DAYS 1–30 · MAP + SCAFFOLD Find everything All 16 pillars researched and scored Top 3 picked with you Agents, data and first creative built Inboxes start warming DAYS 31–60 · BUILD + LAUNCH Turn it on Top 3 pillars go live, stacked Voice agents answering and calling New ads every month, 3 studios Weekly scorecard on the board DAYS 61–90 · TUNE + HAND OFF Make it yours Cut what's",
+      "summary": "The 90 days DAY 0 DAYS 1–30 · MAP + SCAFFOLD Find everything All 16 pillars researched and scored Top 3 picked with you Agents, data and first creative built Inboxes start warming DAYS 31–60 · BUILD + LAUNCH Turn it on Top 3 pillars go live, stacked Voice agents answering and calling New ads every month, 3 studios Weekly scorecard on the board DAYS 61–90 · TUNE + RUN WITH HIM Make it yours Cut what's",
       "page": "plan.html"
     },
     {
@@ -212,7 +213,7 @@
     {
       "id": "after90",
       "heading": "After day 90",
-      "summary": "After day 90 On day 60 we review the first 30 days of real results and decide together what comes next, whether that's continuing or handing the system to your team with everything they need to run it. Continue the build $3,000 to $10,000 a month, depending on scope. Content, social and video ads are what move the number. Revboo video engine Revboo is short for Revenue Boost. From $2,000 a month",
+      "summary": "After day 90 On day 60 we review the real results so far and decide together what comes next. It is built inside his system. We build it, run it, and test it with him the whole time, so he already has the playbook and all the information on the journey. Continue the build $3,000 to $10,000 a month, depending on scope. Content, social and video ads are what move the number. Revboo video engine Revboo is short for Revenue Boost. From $2,000 a month",
       "page": "plan.html"
     },
     {
@@ -790,12 +791,12 @@
         "note": "Pillars go live one by one and get stacked on each other."
       },
       {
-        "label": "MONTH 3 · TUNE + HAND OFF",
+        "label": "MONTH 3 · TUNE + RUN WITH HIM",
         "amount": "$5,000",
-        "note": "Cut what's weak, double what works, playbooks written."
+        "note": "Cut what's weak, double what works. He already has the playbook."
       }
     ],
-    "asShown": "MONTH 1 · MAP + SCAFFOLD $10,000. MONTH 2 · BUILD + LAUNCH $10,000. MONTH 3 · TUNE + HAND OFF $5,000. Total for the 90-day build $25,000",
+    "asShown": "MONTH 1 · MAP + SCAFFOLD $10,000. MONTH 2 · BUILD + LAUNCH $10,000. MONTH 3 · TUNE + RUN WITH HIM $5,000. Total for the 90-day build $25,000",
     "afterDay90": [
       "$3,000 to $10,000 a month, depending on scope. Content, social and video ads are what move the number.",
       "From $2,000 a month for 20 fresh video ads, delivered every week.",

@@ -17,6 +17,12 @@ test("facts keep the firm price and the smaller job as a different offer", () =>
   assert.match(facts, /none of the system/);
   assert.match(facts, /CAISO/);
   assert.match(facts, /No lead left behind/);
+  assert.match(facts, /co-captain with Brandon/);
+  assert.match(facts, /inside Brandon's own system/);
+  assert.match(facts, /Never say hand off/);
+  assert.match(facts, /Never say 30-day/);
+  assert.doesNotMatch(facts, /tune and hand off/i);
+  assert.doesNotMatch(facts, /30-day build/i);
 });
 
 test("facts include the scale proof and forbid the private lines", () => {
@@ -57,4 +63,10 @@ test("the real knowledge file price matches the firm 10/10/5 build", () => {
   assert.equal(num(kb.price.total), 25000);
   assert.match(talk, /price\.months/);
   assert.doesNotMatch(talk, /price\.month1/);
+  assert.match(talk, /co-captain with Brandon/);
+  assert.match(talk, /Never say hand off/);
+  assert.match(talk, /Never say 30-day/);
+  const raw = JSON.stringify(kb);
+  assert.doesNotMatch(raw, /HAND OFF|handover|hand over|30-day/i);
+  assert.match(raw, /RUN WITH HIM/);
 });

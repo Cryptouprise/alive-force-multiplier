@@ -17,7 +17,7 @@
     {
       "file": "tour-demo-1",
       "duration_s": 9.40,
-      "selector": "#open-dashboard",
+      "selector": "#kpis",
       "also": ["#pillar-scrape"],
       "text": "Here's this pillar actually working. Watch, I'll click Dashboard. This is a mock-up of what your dashboard could look like, and what would actually be happening."
     },

@@ -49,3 +49,29 @@ test("the panel does not black out the page and the phone audio path stays", () 
   assert.match(chat, /Stay put/);
   assert.match(chat, /lookUsed/);
 });
+
+test("fullscreen controls and the big launcher orb", () => {
+  assert.match(talk, /requestFullscreen/);
+  assert.match(talk, /webkitRequestFullscreen/);
+  assert.match(talk, /pushState/);
+  assert.match(talk, /popstate/);
+  assert.match(talk, /exitFullscreen/);
+  assert.match(talk, /function stopMedia/);
+  assert.match(talk, /function showAgain/);
+  assert.match(talk, /function toggleMute/);
+  assert.match(talk, /function replayMedia/);
+  assert.match(talk, /function playNext/);
+  assert.match(talk, /talk-scrub/);
+  assert.match(talk, /Show again/);
+  assert.match(talk, /Talk to my AI/);
+  assert.match(talk, /orb-base\.webp/);
+  assert.match(talk, /data-count="90"/);
+  assert.match(talk, /is-shrunk/);
+  assert.match(talk, /is-away/);
+  assert.match(css, /width:\s*300px/);
+  assert.match(css, /min-height:\s*44px/);
+  assert.match(css, /safe-area-inset-bottom/);
+  assert.match(css, /100dvh/);
+  assert.match(talk, /swipeY/);
+  assert.match(talk, /Escape/);
+});

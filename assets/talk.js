@@ -146,6 +146,12 @@ const state = {
   meterBuf: null,
   mediaHold: false,
   mediaId: "",
+  queue: [],
+  currentItem: null,
+  fsPushed: false,
+  leavingFs: false,
+  scrubbing: false,
+  wantMuted: false,
 };
 
 function $(sel, root) {
@@ -169,12 +175,8 @@ function mount() {
   btn.type = "button";
   btn.className = "talk-dock";
   btn.id = "talk-dock";
-  btn.setAttribute("aria-label", "Talk to Chase's AI");
-  const canvas = document.createElement("canvas");
-  canvas.id = "talk-dock-canvas";
-  canvas.width = 160;
-  canvas.height = 160;
-  btn.appendChild(canvas);
+  btn.setAttribute("aria-label", "Talk to my AI");
+  btn.innerHTML = '<span class="talk-dock-orb"><img id="talk-dock-art" alt="" width="800" height="800" src="assets/orb-base.webp" srcset="assets/orb-base.webp 1x, assets/orb-base@2x.webp 2x"><canvas id="talk-dock-canvas" width="600" height="600" aria-hidden="true"></canvas></span><span class="talk-dock-label">Talk to my AI</span>';
   root.appendChild(btn);
   const backdrop = document.createElement("div");
   backdrop.className = "talk-backdrop";
@@ -192,8 +194,9 @@ function mount() {
     '</div>',
     '<div id="talk-stage">',
     '<div id="talk-orb-stage"><img id="talk-orb-art" alt="" width="800" height="800" src="assets/orb-base.webp" srcset="assets/orb-base.webp 1x, assets/orb-base@2x.webp 2x"><canvas id="talk-orb-canvas" width="480" height="480" aria-hidden="true"></canvas></div>',
-    '<div id="talk-media" hidden><div id="talk-media-view"></div><img id="talk-orb-badge" alt="" src="assets/orb-base.webp"><div class="talk-media-bar"><button type="button" id="talk-media-play" hidden>Pause</button><button type="button" id="talk-media-big">Enlarge</button><button type="button" id="talk-media-orb">Orb</button><button type="button" id="talk-media-x">Close</button></div></div>',
+    '<div id="talk-media" hidden><div id="talk-media-view"></div><img id="talk-orb-badge" alt="" src="assets/orb-base.webp"><div class="talk-media-controls"><input id="talk-scrub" class="talk-scrub" type="range" min="0" max="1000" value="0" aria-label="Seek"><div class="talk-media-bar"><button type="button" id="talk-media-play">Pause</button><button type="button" id="talk-media-mute">Mute</button><button type="button" id="talk-media-replay">Replay</button><button type="button" id="talk-media-next" hidden>Next</button><button type="button" id="talk-media-big">Expand</button><button type="button" id="talk-media-stop">Stop</button></div></div></div>',
     '</div>',
+    '<button type="button" id="talk-show-again" hidden>Show again</button>',
     '<div class="talk-camrow"><button type="button" id="talk-cam" aria-pressed="false">Camera</button><div class="talk-self" id="talk-self-wrap" hidden><video id="talk-self" playsinline autoplay muted></video></div></div>',
     '<p class="talk-status" id="talk-status">Connecting</p>',
     '<div id="talk-pane-talk">',
@@ -219,9 +222,43 @@ function mount() {
   $("#talk-x", sheet).addEventListener("click", () => shutdown());
   $("#talk-min", sheet).addEventListener("click", () => minimizePanel());
   $("#talk-media-play", sheet).addEventListener("click", () => toggleMediaPlay());
+  $("#talk-media-mute", sheet).addEventListener("click", () => toggleMute());
+  $("#talk-media-replay", sheet).addEventListener("click", () => replayMedia());
+  $("#talk-media-next", sheet).addEventListener("click", () => playNext());
   $("#talk-media-big", sheet).addEventListener("click", () => toggleEnlarge());
-  $("#talk-media-orb", sheet).addEventListener("click", () => clearMedia("closed"));
-  $("#talk-media-x", sheet).addEventListener("click", () => clearMedia("closed"));
+  $("#talk-media-stop", sheet).addEventListener("click", () => stopMedia());
+  $("#talk-show-again", sheet).addEventListener("click", () => showAgain());
+  const scrub = $("#talk-scrub", sheet);
+  if (scrub) {
+    scrub.addEventListener("input", () => {
+      state.scrubbing = true;
+      const video = mediaNode();
+      if (video && video.tagName === "VIDEO" && video.duration) video.currentTime = (Number(scrub.value) / 1000) * video.duration;
+    });
+    scrub.addEventListener("change", () => { state.scrubbing = false; });
+  }
+  const shell = document.createElement("div");
+  shell.id = "talk-fullscreen";
+  shell.hidden = true;
+  shell.innerHTML = '<button type="button" id="talk-fs-back">Back</button><div class="talk-fs-stage"></div>';
+  root.appendChild(shell);
+  $("#talk-fs-back", shell).addEventListener("click", () => exitFullscreen(false));
+  let swipeY = 0;
+  shell.addEventListener("touchstart", (event) => {
+    swipeY = event.touches && event.touches[0] ? event.touches[0].clientY : 0;
+  }, { passive: true });
+  shell.addEventListener("touchend", (event) => {
+    const y = event.changedTouches && event.changedTouches[0] ? event.changedTouches[0].clientY : swipeY;
+    if (y - swipeY > 72) exitFullscreen(false);
+  }, { passive: true });
+  window.addEventListener("popstate", () => {
+    if (document.getElementById("talk-fullscreen") && document.getElementById("talk-fullscreen").classList.contains("is-on")) exitFullscreen(true);
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const fs = document.getElementById("talk-fullscreen");
+    if (!fs || !fs.classList.contains("is-on")) return;
+    if (!document.fullscreenElement && !fs.classList.contains("is-fallback")) exitFullscreen(false);
+  });
   $("#talk-cam", sheet).addEventListener("click", toggleCamera);
   sheet.querySelectorAll(".talk-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -241,6 +278,11 @@ function mount() {
   window.addEventListener("resize", fitCard);
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    const fs = document.getElementById("talk-fullscreen");
+    if (fs && fs.classList.contains("is-on")) {
+      exitFullscreen(false);
+      return;
+    }
     const lb = document.getElementById("talk-lightbox");
     if (lb && lb.classList.contains("is-on")) {
       shrinkMedia();
@@ -366,10 +408,27 @@ function closeSheet() {
 }
 
 function mediaNode() {
-  const lb = document.getElementById("talk-lightbox");
-  if (lb && lb.classList.contains("is-on")) return lb.querySelector("video, img, .talk-info");
+  const shell = document.getElementById("talk-fullscreen");
+  if (shell && shell.classList.contains("is-on")) {
+    const node = shell.querySelector("video, img, .talk-info");
+    if (node) return node;
+  }
   const view = document.getElementById("talk-media-view");
   return view ? view.querySelector("video, img, .talk-info") : null;
+}
+
+function updateNext() {
+  const btn = document.getElementById("talk-media-next");
+  if (btn) btn.hidden = !state.queue.length;
+}
+
+function videoChrome(on) {
+  ["talk-media-play", "talk-media-mute", "talk-media-replay"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = !on;
+  });
+  const scrub = document.getElementById("talk-scrub");
+  if (scrub) scrub.hidden = !on;
 }
 
 function holdForVideo() {
@@ -392,58 +451,71 @@ function resumeAfterMedia(reason) {
   }));
 }
 
-function shrinkMedia() {
-  const lb = document.getElementById("talk-lightbox");
+function exitFullscreen(fromPop) {
+  const shell = document.getElementById("talk-fullscreen");
+  if (!shell || !shell.classList.contains("is-on") || state.leavingFs) return;
+  state.leavingFs = true;
+  const node = shell.querySelector(".talk-fs-stage video, .talk-fs-stage img, .talk-fs-stage .talk-info");
   const view = document.getElementById("talk-media-view");
-  if (!lb || !view) return;
-  const node = lb.querySelector("video, img, .talk-info");
-  if (node) view.appendChild(node);
-  lb.classList.remove("is-on");
-  const big = document.getElementById("talk-media-big");
-  if (big) big.textContent = "Enlarge";
+  const box = document.getElementById("talk-media");
+  if (node && view) view.appendChild(node);
+  const controls = shell.querySelector(".talk-media-controls");
+  if (controls && box) box.appendChild(controls);
+  shell.classList.remove("is-on", "is-fallback");
+  shell.hidden = true;
+  const active = document.fullscreenElement || document.webkitFullscreenElement;
+  if (active === shell) {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) {
+      const done = exit.call(document);
+      if (done && typeof done.catch === "function") done.catch(() => {});
+    }
+  }
+  const pushed = state.fsPushed;
+  state.fsPushed = false;
+  state.leavingFs = false;
+  if (!fromPop && pushed) history.back();
 }
 
-function ensureLightbox() {
-  let lb = document.getElementById("talk-lightbox");
-  if (lb) return lb;
-  lb = document.createElement("div");
-  lb.id = "talk-lightbox";
-  lb.className = "talk-lightbox";
-  const bar = document.createElement("div");
-  bar.className = "talk-lightbox-bar";
-  const shrink = document.createElement("button");
-  shrink.type = "button";
-  shrink.id = "talk-lightbox-shrink";
-  shrink.textContent = "Shrink";
-  shrink.addEventListener("click", (event) => {
-    event.stopPropagation();
-    shrinkMedia();
-  });
-  bar.appendChild(shrink);
-  lb.appendChild(bar);
-  lb.addEventListener("click", (event) => {
-    if (event.target === lb) shrinkMedia();
-  });
-  document.body.appendChild(lb);
-  return lb;
+function enterFullscreen() {
+  const shell = document.getElementById("talk-fullscreen");
+  const view = document.getElementById("talk-media-view");
+  const box = document.getElementById("talk-media");
+  if (!shell || !view) return;
+  const node = view.querySelector("video, img, .talk-info");
+  if (!node) return;
+  const stage = shell.querySelector(".talk-fs-stage");
+  if (stage) stage.appendChild(node);
+  const controls = box && box.querySelector(".talk-media-controls");
+  if (controls) shell.appendChild(controls);
+  shell.hidden = false;
+  shell.classList.add("is-on");
+  const req = shell.requestFullscreen || shell.webkitRequestFullscreen;
+  if (typeof req === "function") {
+    const pending = req.call(shell);
+    if (pending && typeof pending.catch === "function") {
+      pending.catch(() => shell.classList.add("is-fallback"));
+    }
+  } else {
+    shell.classList.add("is-fallback");
+  }
+  if (!state.fsPushed) {
+    history.pushState({ talkFs: 1 }, "");
+    state.fsPushed = true;
+  }
+}
+
+function shrinkMedia() {
+  exitFullscreen(false);
 }
 
 function toggleEnlarge() {
-  const view = document.getElementById("talk-media-view");
-  if (!view || !view.querySelector("video, img, .talk-info")) {
-    if (document.getElementById("talk-lightbox") && document.getElementById("talk-lightbox").classList.contains("is-on")) shrinkMedia();
+  const shell = document.getElementById("talk-fullscreen");
+  if (shell && shell.classList.contains("is-on")) {
+    exitFullscreen(false);
     return;
   }
-  const lb = ensureLightbox();
-  if (lb.classList.contains("is-on")) {
-    shrinkMedia();
-    return;
-  }
-  const node = view.querySelector("video, img, .talk-info");
-  if (node) lb.appendChild(node);
-  lb.classList.add("is-on");
-  const big = document.getElementById("talk-media-big");
-  if (big) big.textContent = "Shrink";
+  enterFullscreen();
 }
 
 function toggleMediaPlay() {
@@ -451,7 +523,7 @@ function toggleMediaPlay() {
   if (!video || video.tagName !== "VIDEO") return;
   const btn = document.getElementById("talk-media-play");
   if (video.paused) {
-    video.muted = false;
+    video.muted = state.wantMuted === true;
     const play = video.play();
     if (play && typeof play.then === "function") {
       play.then(() => {
@@ -463,6 +535,69 @@ function toggleMediaPlay() {
   }
   video.pause();
   if (btn) btn.textContent = "Play";
+}
+
+function toggleMute() {
+  const video = mediaNode();
+  if (!video || video.tagName !== "VIDEO") return;
+  video.muted = !video.muted;
+  state.wantMuted = video.muted;
+  const btn = document.getElementById("talk-media-mute");
+  if (btn) btn.textContent = video.muted ? "Unmute" : "Mute";
+}
+
+function replayMedia() {
+  const video = mediaNode();
+  if (!video || video.tagName !== "VIDEO") return;
+  video.currentTime = 0;
+  video.muted = state.wantMuted === true;
+  const play = video.play();
+  if (play && typeof play.then === "function") play.then(() => holdForVideo()).catch(() => setStatus("Tap play"));
+  const btn = document.getElementById("talk-media-play");
+  if (btn) btn.textContent = "Pause";
+}
+
+function stopMedia() {
+  exitFullscreen(false);
+  const video = document.querySelector("#talk-media-view video, #talk-fullscreen video");
+  if (video) {
+    video.pause();
+    video.muted = true;
+  }
+  const stage = document.getElementById("talk-stage");
+  const box = document.getElementById("talk-media");
+  if (stage) stage.classList.remove("is-media");
+  if (box) box.hidden = true;
+  const chip = document.getElementById("talk-show-again");
+  if (chip) chip.hidden = !state.currentItem;
+  const wasHold = state.mediaHold;
+  state.mediaHold = false;
+  if (wasHold) resumeAfterMedia("stopped");
+  if (state.mode === "live") setStatus("Listening");
+}
+
+function showAgain() {
+  const box = document.getElementById("talk-media");
+  const stage = document.getElementById("talk-stage");
+  const chip = document.getElementById("talk-show-again");
+  if (!state.currentItem || !box || !stage) return;
+  box.hidden = false;
+  stage.classList.add("is-media");
+  if (chip) chip.hidden = true;
+  const video = document.querySelector("#talk-media-view video");
+  if (video) {
+    video.muted = state.wantMuted === true;
+    const btn = document.getElementById("talk-media-mute");
+    if (btn) btn.textContent = video.muted ? "Unmute" : "Mute";
+  }
+}
+
+function playNext() {
+  const item = state.queue.shift();
+  updateNext();
+  if (!item) return;
+  state.mediaId = "";
+  presentMedia(item);
 }
 
 function clearMedia(reason) {
@@ -503,18 +638,28 @@ function showInSlot(node, item) {
   box.hidden = false;
   stage.classList.add("is-media");
   state.mediaId = item && item.id ? item.id : "";
+  state.currentItem = item || null;
+  const chip = document.getElementById("talk-show-again");
+  if (chip) chip.hidden = true;
+  const isVideo = node.tagName === "VIDEO";
+  videoChrome(isVideo);
   const play = document.getElementById("talk-media-play");
-  if (play) {
-    play.hidden = !(node.tagName === "VIDEO");
-    play.textContent = "Pause";
-  }
+  if (play) play.textContent = "Pause";
   const big = document.getElementById("talk-media-big");
-  if (big) big.textContent = "Enlarge";
+  if (big) big.textContent = "Expand";
+  updateNext();
   return { ok: true, id: state.mediaId, type: item && item.type, title: item && item.title };
 }
 
 function presentMedia(item) {
   if (!item || !item.src) return { ok: false, error: "Missing media." };
+  const stage = document.getElementById("talk-stage");
+  const showing = stage && stage.classList.contains("is-media") && state.mediaId && item.id !== state.mediaId;
+  if (showing && item.type !== "section") {
+    state.queue.push(item);
+    updateNext();
+    return { ok: true, queued: true, id: item.id, ahead: state.queue.length };
+  }
   if (item.type === "section") {
     const id = String(item.src || "").replace(/^#/, "");
     const el = document.getElementById(id);
@@ -528,12 +673,18 @@ function presentMedia(item) {
   if (item.type === "video") {
     const video = document.createElement("video");
     video.playsInline = true;
+    video.preload = "auto";
     video.setAttribute("playsinline", "");
     video.poster = item.poster || "";
     video.src = item.src;
-    video.muted = false;
+    video.muted = state.wantMuted === true;
     const shown = showInSlot(video, item);
     holdForVideo();
+    video.addEventListener("timeupdate", () => {
+      const bar = document.getElementById("talk-scrub");
+      if (!bar || state.scrubbing || !video.duration) return;
+      bar.value = String(Math.round((video.currentTime / video.duration) * 1000));
+    });
     video.addEventListener("ended", () => {
       const btn = document.getElementById("talk-media-play");
       if (btn) btn.textContent = "Play";
@@ -707,12 +858,15 @@ function startOrb() {
     }
     if (dockCanvas) {
       fitCanvas(dockCanvas);
-      paintDock(dockCanvas.getContext("2d"), dockCanvas.width, now, level, reduce);
+      drawPlate(dockCanvas, now, level, mood, reduce, slow);
     }
     if (bigCanvas) {
       fitCanvas(bigCanvas);
       drawPlate(bigCanvas, now, level, mood, reduce, slow);
     }
+    if (!state.placeTick) state.placeTick = 0;
+    state.placeTick += 1;
+    if (state.placeTick % 12 === 0) placeDock();
   };
   const loop = (now) => {
     draw(now);
@@ -788,12 +942,55 @@ function drawPlate(canvas, now, level, mood, reduce, slow) {
   ctx.arc(0, 0, size * 0.07, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
-  const art = document.getElementById("talk-orb-art");
-  if (!art) return;
   const idle = 1.015 + (reduce ? 0 : Math.sin(t * 1.15) * 0.015);
   const scale = Math.min(1.08, idle + energy * 0.05);
-  art.style.transform = "translate(-50%, -50%) scale(" + scale.toFixed(4) + ")";
-  art.style.filter = "brightness(" + (1 + Math.min(0.14, energy * 0.14)).toFixed(3) + ") saturate(" + (1 + Math.min(0.18, energy * 0.2)).toFixed(3) + ")";
+  const filter = "brightness(" + (1 + Math.min(0.14, energy * 0.14)).toFixed(3) + ") saturate(" + (1 + Math.min(0.18, energy * 0.2)).toFixed(3) + ")";
+  ["talk-orb-art", "talk-dock-art"].forEach((id) => {
+    const art = document.getElementById(id);
+    if (!art) return;
+    art.style.transform = "translate(-50%, -50%) scale(" + scale.toFixed(4) + ")";
+    art.style.filter = filter;
+  });
+}
+
+function overlaps(a, b) {
+  if (!a || !b) return false;
+  if (b.width < 4 || b.height < 4) return false;
+  if (b.bottom < 0 || b.top > window.innerHeight) return false;
+  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+}
+
+function fullDockRect() {
+  const wide = matchMedia("(min-width: 900px)").matches;
+  const size = wide ? 360 : 300;
+  const rightGap = 10;
+  const bottomGap = 10;
+  const right = window.innerWidth - rightGap;
+  const bottom = window.innerHeight - bottomGap;
+  return { left: right - size, right: right, top: bottom - size - 20, bottom: bottom, width: size, height: size + 20 };
+}
+
+function placeDock() {
+  const dock = document.getElementById("talk-dock");
+  if (!dock || dock.hidden) return;
+  const play = document.getElementById("play");
+  const touring = !!(play && play.getAttribute("aria-pressed") === "true");
+  const cc = document.getElementById("cc");
+  const orb = fullDockRect();
+  const ninety = document.querySelector('[data-count="90"]');
+  const ninetyRect = ninety && ninety.getBoundingClientRect();
+  const onNinety = touring && overlaps(orb, ninetyRect);
+  const onPlay = overlaps(orb, play && play.getBoundingClientRect());
+  const onCaption = overlaps(orb, cc && cc.classList.contains("on") && cc.getBoundingClientRect());
+  let onCard = false;
+  if (touring) {
+    document.querySelectorAll(".card").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.height > 80 && r.bottom > window.innerHeight * 0.55 && overlaps(orb, r)) onCard = true;
+    });
+  }
+  dock.classList.toggle("is-away", onNinety);
+  dock.classList.toggle("is-shrunk", !onNinety && (onPlay || onCaption || onCard));
 }
 
 function paintDock(ctx, size, now, level, reduce) {

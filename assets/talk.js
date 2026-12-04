@@ -311,7 +311,7 @@ function mount() {
     scrollFade = setTimeout(() => {
       const el = document.getElementById("talk-dock");
       if (el) el.classList.remove("is-scrolling");
-    }, 180);
+    }, 650);
     placeDock();
   }, { passive: true });
   document.addEventListener("keydown", (event) => {

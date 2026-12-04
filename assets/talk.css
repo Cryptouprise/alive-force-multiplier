@@ -31,7 +31,13 @@
   animation: talk-dock-pulse 3.2s ease-in-out infinite;
 }
 .talk-dock-orb { width: 84px; height: 84px; }
-.talk-dock.is-scrolling { opacity: 0.35; }
+.talk-dock { transition: opacity 0.22s ease, transform 0.22s ease; }
+.talk-dock.is-scrolling { opacity: 0; transform: translateX(36px); pointer-events: none; }
+@media (max-width: 600px) {
+  .talk-dock { right: calc(-24px + env(safe-area-inset-right)); }
+  .talk-dock-orb { width: 68px; height: 68px; }
+  .talk-dock.is-shrunk .talk-dock-orb { width: 60px; height: 60px; }
+}
 .talk-hero-orb { width: min(300px, 86vw); height: min(300px, 86vw); }
 .talk-dock.is-shrunk .talk-dock-orb { width: 72px; height: 72px; }
 .talk-dock.is-away,

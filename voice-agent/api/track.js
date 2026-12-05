@@ -86,6 +86,7 @@ function cleanSnap(b) {
     sections, details: mapObj(b.details, 40), links: mapObj(b.links, 40), videos: mapObj(b.videos, 20),
     pdf: num(b.pdf, 1000), tour: t, tour_btn: num(b.tour_btn, 1000),
     ai: { opened: num(ai.opened, 1000), voice_tapped: num(ai.voice_tapped, 1000), voice_started: !!ai.voice_started, chat_msgs: num(ai.chat_msgs, 1000) },
+    ua: str(b.ua, 300), touch: b.touch === true, scr: Array.isArray(b.scr) ? b.scr.slice(0, 5).map((n) => num(n, 20000)) : [],
   };
 }
 
@@ -121,10 +122,37 @@ const hm = (ms, tz) => {
 const dur = (s) => (s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`);
 const place = (g) => [g.city, g.region, g.country].filter(Boolean).join(", ") || "unknown location";
 
+/** 'skip' = definite fetcher UA (safe to drop). 'label' = Linux/Chrome ~980px no-touch fingerprint, do not drop. */
+export function previewBotHint(meta = {}, snap = {}) {
+  const ua = String(meta.ua || snap.ua || "");
+  if (/HeadlessChrome|Google-PageRenderer|Chrome-Lighthouse|PhantomJS|prerender/i.test(ua)) return "skip";
+  const scr = meta.scr || snap.scr || [];
+  const w = +scr[2] || 0;
+  const linuxChrome = /Linux/i.test(ua) && /Chrome\//i.test(ua) && !/Android|Mobile|iPhone|iPad/i.test(ua);
+  const width980 = w >= 960 && w <= 1024;
+  const noTouch = meta.touch !== true && snap.touch !== true;
+  if (linuxChrome && width980 && noTouch) return "label";
+  return "";
+}
+
+/** Atomically claim the one open webhook for this session. onlyIfNew returns modified:false if we lost the race. */
+export async function claimOpen(store, sid, now) {
+  const key = `o/${sid}`;
+  if (typeof store.setJSON === "function") {
+    const result = await store.setJSON(key, { at: now }, { onlyIfNew: true });
+    if (result && typeof result === "object" && result.modified === false) return false;
+  } else if (typeof store.set === "function") {
+    const result = await store.set(key, JSON.stringify({ at: now }), { onlyIfNew: true });
+    if (result && typeof result === "object" && result.modified === false) return false;
+  }
+  return true;
+}
+
 export function openPayload(meta, event = "open") {
-  const text = `👀 ${meta.page_first} opened — ${place(meta.geo)} · ${meta.device} · visit #${meta.n} from this visitor · ${hm(meta.start)} MT`
+  let text = `👀 ${meta.page_first} opened — ${place(meta.geo)} · ${meta.device} · visit #${meta.n} from this visitor · ${hm(meta.start)} MT`
     + (meta.ref ? ` · from ${meta.ref}` : "");
-  return { event, text, visitor_id: meta.vid, session_id: meta.sid, session_number: meta.n, page: meta.page_first, start: new Date(meta.start).toISOString(), device: meta.device, geo: meta.geo, referrer: meta.ref || "" };
+  if (meta.previewHint === "label") text += " · possible preview bot";
+  return { event, text, visitor_id: meta.vid, session_id: meta.sid, session_number: meta.n, page: meta.page_first, start: new Date(meta.start).toISOString(), device: meta.device, geo: meta.geo, referrer: meta.ref || "", preview_bot: meta.previewHint === "label" };
 }
 
 export function buildSummary(meta, pvs, extra = {}) {
@@ -156,6 +184,7 @@ export function buildSummary(meta, pvs, extra = {}) {
   const dk = Object.keys(details); if (dk.length) lines.push("Opened: " + dk.join(", "));
   const lk = Object.keys(links); if (lk.length) lines.push("Links clicked: " + lk.join(", "));
   const vk = Object.keys(videos); if (vk.length) lines.push("Videos played: " + vk.join(", "));
+  if (meta.previewHint === "label") lines.push("Note: possible preview bot (Linux Chrome ~980px, no touch) — may not be a real phone visit.");
   if (extra.update) lines.push("(updated summary — he came back)");
   return {
     event: "session_summary", text: lines.join("\n"), visitor_id: meta.vid, session_id: meta.sid, session_number: meta.n,
@@ -181,29 +210,42 @@ export async function handleTrackRequest(request, deps = {}) {
     const snap = cleanSnap(b);
     const isTest = b.test === true;
 
-    let meta = await store.get(`s/${sid}`, { type: "json" });
-    let created = false;
+    const read = { type: "json", consistency: "strong" };
+    let meta = await store.get(`s/${sid}`, read);
     if (!meta) {
-      created = true;
-      const v = (await store.get(`v/${vid}`, { type: "json" })) || { count: 0, first: now };
-      v.count += 1; v.last = now;
-      await store.setJSON(`v/${vid}`, v);
+      const v = (await store.get(`v/${vid}`, read)) || { count: 0, first: now };
+      const next = { count: (v.count || 0) + 1, first: v.first || now, last: now };
       meta = {
-        sid, vid, n: v.count, start: snap.t0 || now, geo: geoFrom(deps.context, request.headers),
+        sid, vid, n: next.count, start: snap.t0 || now, geo: geoFrom(deps.context, request.headers),
         device: deviceFrom(str(b.ua, 300), b), ref: str(b.ref, 200), page_first: snap.page || "page", lang: str(b.lang, 20),
-        test: isTest,
+        test: isTest, ua: str(b.ua, 300), touch: b.touch === true, scr: snap.scr || [],
       };
-      await store.setJSON(`s/${sid}`, meta);
+      meta.previewHint = previewBotHint(meta, b);
+      const created = await store.setJSON(`s/${sid}`, meta, { onlyIfNew: true });
+      if (created && created.modified === false) {
+        meta = (await store.get(`s/${sid}`, read)) || meta;
+      } else {
+        await store.setJSON(`v/${vid}`, next);
+      }
     }
+    if (!meta.previewHint) meta.previewHint = previewBotHint(meta, b);
     snap.t1 = snap.t1 || now;
     await store.setJSON(`pv/${sid}/${pv}`, snap);
     await store.setJSON(`p/${sid}`, { ts: now });
 
-    if (created && !isTest) {
-      const r = await sendWebhook(openPayload(meta, "open"), deps);
-      await store.setJSON(`m/${sid}`, { openSent: r.ok, openStatus: r.status, ts: now });
-    } else if (created && isTest) {
+    // Open webhook is claimed atomically, independent of whether we just created meta
+    // (a later snap can miss an eventually-consistent s/ write and must still not ping).
+    if (meta.previewHint === "skip") {
+      await store.setJSON(`m/${sid}`, { openSent: false, openStatus: 0, skipped: "fetcher", ts: now });
+    } else if (isTest) {
+      await claimOpen(store, sid, now);
       await store.setJSON(`m/${sid}`, { openSent: false, openStatus: 0, skipped: "test", ts: now });
+    } else {
+      const claimed = await claimOpen(store, sid, now);
+      if (claimed) {
+        const r = await sendWebhook(openPayload(meta, "open"), deps);
+        await store.setJSON(`m/${sid}`, { openSent: r.ok, openStatus: r.status, ts: now });
+      }
     }
     return new Response(null, { status: 204, headers: cors(origin) });
   } catch (e) {

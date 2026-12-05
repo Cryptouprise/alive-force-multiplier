@@ -1,13 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { handleTrackRequest, sweep, buildSummary, geoFrom, MIN_SUMMARY_GAP_MS } from "./track.js";
+import { handleTrackRequest, sweep, buildSummary, geoFrom, MIN_SUMMARY_GAP_MS, previewBotHint } from "./track.js";
 
 function memStore() {
   const m = new Map();
   return {
     m,
     async get(k) { return m.has(k) ? JSON.parse(m.get(k)) : null; },
-    async setJSON(k, v) { m.set(k, JSON.stringify(v)); },
+    async setJSON(k, v, opts) {
+      if (opts && opts.onlyIfNew && m.has(k)) return { modified: false };
+      m.set(k, JSON.stringify(v));
+      return { modified: true };
+    },
     async delete(k) { m.delete(k); },
     async list({ prefix }) { return { blobs: [...m.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }; },
   };
@@ -87,4 +91,35 @@ test("geo falls back to x-nf-geo header; summary never contains the secret", () 
   assert.equal(geoFrom(null, h).city, "Provo");
   const p = buildSummary({ start: 1, geo: {}, device: "d", n: 1, page_first: "plan", vid: "v", sid: "s" }, []);
   assert.equal(JSON.stringify(p).includes("Bearer"), false);
+});
+
+test("a second open or snap with the same sid never sends a second webhook, even if session meta is missing", async () => {
+  const s = memStore();
+  const calls = [];
+  const fetchImpl = async (u, i) => { calls.push(i); return new Response("{}", { status: 200 }); };
+  const deps = { store: s, fetchImpl, secret: "k", now: () => 9_000_000 };
+  const sid = "abababababababab";
+  assert.equal((await handleTrackRequest(req(body({ sid, type: "open" })), deps)).status, 204);
+  assert.equal((await handleTrackRequest(req(body({ sid, type: "open" })), deps)).status, 204);
+  // simulate Blobs lag: session key vanished but the open claim remains
+  s.m.delete("s/" + sid);
+  assert.equal((await handleTrackRequest(req(body({ sid, type: "snap", active: 20 })), deps)).status, 204);
+  assert.equal(calls.length, 1);
+});
+
+test("Linux Chrome at ~980px with no touch is labeled, not dropped; HeadlessChrome is skipped", async () => {
+  assert.equal(previewBotHint({ ua: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", scr: [980, 1747, 980, 1747, 1], touch: false }), "label");
+  assert.equal(previewBotHint({ ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Version/18.1 Mobile/15E148 Safari/604.1", scr: [390, 844, 390, 844, 3], touch: true }), "");
+  assert.equal(previewBotHint({ ua: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", scr: [1440, 900, 1440, 900, 1], touch: false }), "");
+  assert.equal(previewBotHint({ ua: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36", scr: [980, 1747, 980, 1747, 1] }), "skip");
+  const store = memStore();
+  const calls = [];
+  const fetchImpl = async (u, i) => { calls.push(i); return new Response("{}", { status: 200 }); };
+  const linux = body({ sid: "1212121212121212", ua: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", scr: [980, 1747, 980, 1747, 1], touch: false, ref: "" });
+  await handleTrackRequest(req(linux), { store, fetchImpl, secret: "k", now: () => 10_000_000 });
+  assert.equal(calls.length, 1);
+  assert.match(JSON.parse(calls[0].body).text, /possible preview bot/);
+  const headless = body({ sid: "1313131313131313", ua: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 HeadlessChrome/131 Safari/537.36", scr: [980, 1747, 980, 1747, 1] });
+  await handleTrackRequest(req(headless), { store: memStore(), fetchImpl, secret: "k", now: () => 11_000_000 });
+  assert.equal(calls.length, 1); // unchanged
 });

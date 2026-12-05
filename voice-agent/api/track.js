@@ -25,6 +25,18 @@ function cors(origin) {
   return h;
 }
 
+/** Browser Origin, or Referer origin when Origin is missing / "null" (some iOS sendBeacon / in-app cases). */
+export function allowedRequestOrigin(request) {
+  const raw = request.headers.get("origin");
+  if (raw && raw !== "null" && isAllowedOrigin(raw)) return raw;
+  const referer = request.headers.get("referer") || request.headers.get("referrer") || "";
+  try {
+    const inferred = new URL(referer).origin;
+    if (isAllowedOrigin(inferred)) return inferred;
+  } catch (e) { /* no usable referer */ }
+  return "";
+}
+
 const id = (v) => (typeof v === "string" && /^[a-f0-9]{8,40}$/.test(v) ? v : "");
 const num = (v, max = 1e9) => (Number.isFinite(+v) ? Math.max(0, Math.min(max, +v)) : 0);
 const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
@@ -154,10 +166,10 @@ export function buildSummary(meta, pvs, extra = {}) {
 }
 
 export async function handleTrackRequest(request, deps = {}) {
-  const origin = request.headers.get("origin");
+  const origin = allowedRequestOrigin(request);
   const store = deps.store;
   const now = deps.now ? deps.now() : Date.now();
-  if (!origin || !isAllowedOrigin(origin)) return new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
+  if (!origin) return new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(origin), "Access-Control-Max-Age": "86400" } });
   if (request.method !== "POST") return new Response(null, { status: 405, headers: cors(origin) });
   try {
@@ -187,9 +199,11 @@ export async function handleTrackRequest(request, deps = {}) {
     await store.setJSON(`pv/${sid}/${pv}`, snap);
     await store.setJSON(`p/${sid}`, { ts: now });
 
-    if (created) {
-      const r = await sendWebhook(openPayload(meta, meta.test ? "open_TEST" : "open"), deps);
+    if (created && !isTest) {
+      const r = await sendWebhook(openPayload(meta, "open"), deps);
       await store.setJSON(`m/${sid}`, { openSent: r.ok, openStatus: r.status, ts: now });
+    } else if (created && isTest) {
+      await store.setJSON(`m/${sid}`, { openSent: false, openStatus: 0, skipped: "test", ts: now });
     }
     return new Response(null, { status: 204, headers: cors(origin) });
   } catch (e) {

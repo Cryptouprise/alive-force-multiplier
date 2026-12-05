@@ -55,7 +55,7 @@ test("open sends one webhook with bearer secret; summary is quiet-gated, once pe
   assert.equal(calls.length, 3);
 });
 
-test("summaries under 5 active seconds are skipped; test sessions never summarize", async () => {
+test("summaries under 5 active seconds are skipped; test:true never sends a webhook", async () => {
   const s = memStore();
   const calls = [];
   const fetchImpl = async (u, i) => { calls.push(i); return new Response("{}", { status: 200 }); };
@@ -63,10 +63,23 @@ test("summaries under 5 active seconds are skipped; test sessions never summariz
   const deps = { store: s, fetchImpl, secret: "k", now: () => t };
   await handleTrackRequest(req(body({ sid: "dddddddd44", active: 3 })), deps);
   await handleTrackRequest(req(body({ sid: "eeeeeeee55", active: 99, test: true })), deps);
-  assert.equal(JSON.parse(calls[1].body).event, "open_TEST");
   t += 400_000;
   assert.equal((await sweep(deps)).sent, 0);
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 1); // only the non-test short session's open; test session is silent
+});
+
+test("accepts a missing or null Origin when Referer is the GitHub Pages site", async () => {
+  const s = memStore();
+  const calls = [];
+  const fetchImpl = async (u, i) => { calls.push(i); return new Response("{}", { status: 200 }); };
+  const deps = { store: s, fetchImpl, secret: "k", now: () => 8_000_000 };
+  const make = (headers) => new Request("https://x.test/api/track", { method: "POST", headers, body: body({ sid: "ffffffff66" }) });
+  const noOrigin = await handleTrackRequest(make({ "content-type": "text/plain", referer: "https://cryptouprise.github.io/alive-force-multiplier/plan.html" }), deps);
+  assert.equal(noOrigin.status, 204);
+  const nul = await handleTrackRequest(make({ "content-type": "text/plain", origin: "null", referer: "https://cryptouprise.github.io/alive-force-multiplier/plan.html", }), { ...deps, store: memStore() });
+  assert.equal(nul.status, 204);
+  const blocked = await handleTrackRequest(make({ "content-type": "text/plain", referer: "https://evil.test/" }), { ...deps, store: memStore() });
+  assert.equal(blocked.status, 403);
 });
 
 test("geo falls back to x-nf-geo header; summary never contains the secret", () => {

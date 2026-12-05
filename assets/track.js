@@ -12,9 +12,17 @@
     try { qs = new URLSearchParams(location.search).get("notrack"); } catch (e) {}
     if (qs === "1") { try { ls && ls.setItem("alive_notrack", "1"); } catch (e) {} }
     if (qs === "0") { try { ls && ls.removeItem("alive_notrack"); } catch (e) {} }
-    if (ls && ls.getItem("alive_notrack") === "1") return;
-    if (window.top !== window.self) return; // the dashboard demo iframe inside the tour
-    if (navigator.webdriver || /HeadlessChrome|bot|crawl|spider|preview/i.test(navigator.userAgent || "")) return;
+    try { if (ls && ls.getItem("alive_notrack") === "1") return; } catch (e) {}
+    // Skip the dashboard iframe inside the tour, but never throw (cross-origin top).
+    try { if (window.top !== window.self) return; } catch (e) {}
+    // Real iPhone Safari / WhatsApp WKWebView must never be treated as a bot.
+    // WhatsApp's link-preview fetcher (WhatsApp/2.x, no JS) is not this path.
+    (function () {
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/i.test(ua)) return;
+      if (navigator.webdriver) throw new Error("skip");
+      if (/HeadlessChrome|Googlebot|bingbot|facebookexternalhit|Facebot|Twitterbot|Slackbot|LinkedInBot|\bbot\b|crawl|spider/i.test(ua)) throw new Error("skip");
+    })();
 
     function rid() {
       var a = "";
@@ -215,9 +223,18 @@
     function send(type) {
       try {
         var body = JSON.stringify(snap(type));
-        var ok = false;
-        if (navigator.sendBeacon) { try { ok = navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain;charset=UTF-8" })); } catch (e) {} }
-        if (!ok && window.fetch) fetch(ENDPOINT, { method: "POST", body: body, headers: { "Content-Type": "text/plain;charset=UTF-8" }, keepalive: true, mode: "cors", credentials: "omit" }).catch(function () {});
+        // text/plain with NO charset: a charset parameter can trigger a CORS
+        // preflight, and iOS/WKWebView sendBeacon then returns true but drops the POST.
+        var blob = new Blob([body], { type: "text/plain" });
+        // Prefer fetch+keepalive for "open" so a false-success sendBeacon cannot
+        // swallow the first ping. On hide/pagehide, send both (server is idempotent).
+        var hide = type !== "open";
+        if (window.fetch) {
+          fetch(ENDPOINT, { method: "POST", body: body, headers: { "Content-Type": "text/plain" }, keepalive: true, mode: "cors", credentials: "omit" }).catch(function () {});
+        } else if (navigator.sendBeacon) {
+          try { navigator.sendBeacon(ENDPOINT, blob); } catch (e) {}
+        }
+        if (hide && navigator.sendBeacon) { try { navigator.sendBeacon(ENDPOINT, blob); } catch (e) {} }
         dirty = false;
       } catch (e) {}
     }
@@ -233,7 +250,12 @@
       // late-mounted bits (talk panel mounts after load)
       var tries = 0; var iv = setInterval(function () { tries++; if (watchStatus() || tries > 20) clearInterval(iv); }, 1500);
     }
-    if (document.readyState === "complete") setTimeout(start, 300);
-    else window.addEventListener("load", function () { setTimeout(start, 300); });
+    // Defer scripts run after the document is parsed. Do not wait for window.load:
+    // fonts, images or audio hanging (common in WhatsApp's in-app browser) would
+    // delay or prevent the open ping forever.
+    start();
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", function () { try { setupSections(); onScroll(); } catch (e) {} });
+    }
   } catch (e) { /* never break the page */ }
 })();
